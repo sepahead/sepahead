@@ -2,26 +2,34 @@
 # Sepehr Mahmoudian
 
 > Senior Research Scientist in Berlin with more than ten years of work across
-> formal verification (Lean, SMT), computational neuroscience, and applied AI.
-> Builds domain-specific AI agents and custom harnesses, knowledge graphs,
-> Graph RAG, and evaluation tools for LLMs, VLMs, VLAs, world models, and
-> multimodal 3D systems. GitHub member since 2014.
+> formal verification (Lean, SMT/Z3/cvc5), computational neuroscience, and
+> applied AI. Builds domain-specific AI agents and custom harnesses, knowledge
+> graphs, Graph RAG, synthetic 3D data generation pipelines, and evaluation
+> tools for LLMs, VLMs, VLAs, world models, and multimodal 3D systems in Rust,
+> Python, and TypeScript, alongside peer-reviewed open-source contributions
+> (NESTML, NEST). GitHub member since 2014.
 
 ## Focus
-Formal methods and verification (Lean, SMT), domain-specific AI agents and
-custom harnesses, LLM/VLM and world-model evaluation, AI traceability and
-observability (Langfuse), knowledge graphs, Graph RAG, Partial Information
-Decomposition (PID), information-theoretic representation analysis,
-computational neuroscience, robotics, multimodal 3D perception, data
-provenance, model validation, Rust and Python.
+Formal methods and verification (Lean 4, SMT: Z3, cvc5), domain-specific AI
+agents and custom harnesses, LLM/VLM and world-model evaluation, AI traceability
+and observability (Langfuse), knowledge graphs, Graph RAG, Partial Information
+Decomposition (PID — discrete, continuous, and curved-space/hyperbolic),
+information-theoretic representation analysis, computational neuroscience,
+robotics, synthetic 3D data generation pipelines, multimodal 3D perception, data
+provenance, model validation, multi-cloud and edge computing (Cloudflare
+Workers, GCP, AWS, Azure), peer-reviewed open-source scientific software
+(NESTML, NEST), Rust, Python, and TypeScript.
 
 ## Current research
-PhD dissertation at Technische Universität Darmstadt: "Partial Information
-Decomposition and Closed-Loop Simulation of Neural and Embodied Systems on
-Formally Verified Foundations." The thesis combines new PID theory and
-finite-sample bounds, Lean and SMT checks on selected mathematical results and
-protocol models, and reproducible neural/embodied simulation tools including
-Engram, pid-rs, NCP, and CREBAIN.
+PhD dissertation at Technische Universität Darmstadt (Supervisor: Michael
+Wibral): "Partial Information Decomposition and Closed-Loop Simulation of Neural
+and Embodied Systems on Formally Verified Foundations." The thesis develops
+discrete, continuous, and hyperbolic curved-space PID extensions (51 proved
+results — 25 theorems, 16 propositions, 4 lemmas, 6 corollaries — across 15
+technical reports), finite-sample estimation bounds, Lean 4 and SMT (Z3, cvc5)
+checks on selected mathematical results and protocol models, and reproducible
+closed-loop neural/embodied simulation tools including Engram (rubric-graded,
+budgeted closed-loop paper-to-NEST/NESTML modeling), pid-rs, NCP, and CREBAIN.
 
 ## Unlisted mural archive
 The animated mural system is intentionally omitted from the visible GitHub
@@ -33,12 +41,12 @@ profile and Pages homepage. Its complete archive remains directly accessible:
 ## Selected work
 
 ### Featured projects and datasets
-- [engram](https://github.com/sepahead/engram): Engram turns neuroscience papers into a knowledge graph and runnable NEST models using an AI agent and custom harness. Instead of silently guessing missing parameters, it separates source facts, inferences, and abstentions, and tracks model sources, simulation inputs, and results. An optional NCP controller links its biophysical and functional neural models to the CREBAIN simulation. The public repository remains a placeholder pending source publication; the source lives in the private Paper2Brain repository.
-- [pid-rs](https://github.com/sepahead/pid-rs): pid-rs is a memory-safe Rust library with Python bindings for Partial Information Decomposition and mutual information. It replaces opaque floating-point heuristics with exact sign checks, finite-sample error bounds, and Lean proofs for selected mathematical results. Version 0.9.0 is a GitHub-only source prerelease; continuous estimation remains opt-in and experimental.
+- [engram](https://github.com/sepahead/engram): Engram turns neuroscience papers and equations into a knowledge graph and runnable NEST/NESTML models using an AI agent and custom harness with rubric-graded, budgeted closed-loop healing (re-extracting, regenerating, and recompiling failures). Instead of silently guessing missing parameters, it separates source facts, inferences, and abstentions, and tracks model sources, simulation inputs, and results. An optional NCP controller links its biophysical and functional neural models to the CREBAIN simulation. The public repository remains a placeholder pending source publication; the source lives in the private Paper2Brain repository.
+- [pid-rs](https://github.com/sepahead/pid-rs): pid-rs is a memory-safe Rust library (pid-core / pid-runlog) with Python bindings for Partial Information Decomposition and mutual information, backed by 15 technical reports establishing 51 proved results (25 theorems, 16 propositions, 4 lemmas, 6 corollaries). It covers categorical MGW shared-exclusion PID (2–4 sources), experimental continuous Ehrlich kNN PID, curved-space (hyperbolic small-ball) extensions, research Lorentz-model hyperbolic KSG, KSG mutual information, and Williams-Beer I_min, replacing opaque floating-point heuristics with exact count-to-atom sign arithmetic, finite-sample error bounds, and Lean 4 + SMT (Z3, cvc5) proofs for selected results. Version 0.9.0 is a GitHub-only source prerelease; continuous and hyperbolic estimators remain opt-in and experimental.
 - [NCP](https://github.com/sepahead/NCP): Neuro-Cybernetic Protocol (NCP) couples separate simulators, neural controllers, sensor monitors, and experiment recorders in lockstep while each keeps its own process and state. Unlike generic transports, it blocks duplicate steps, reports truthful failure states, and hashes runs. Engram, CREBAIN, Prisoma, and Galadriel use the released ncp-local SDK 1.0.1 (no application qualification claimed); Haldir speaks the separate unreleased wire 1.0 candidate. NCP 2.0.0 is prepared with Lean proofs over its owner model and tested Rust/Python SDKs.
 - [crebain](https://github.com/sepahead/crebain): CREBAIN is a standalone 3D city drone simulator generating aligned camera, audio, and thermal sensor feeds for sensor-fusion research. You can branch rival controllers from one exact saved world state to compare them fairly. Optional NCP adapters connect it to Engram neural controllers, Prisoma experiment capture, and Galadriel sensor checks; scenes can load meshes from cobot-atlas and relief-atlas or Gaussian splats converted by Melkor.
-- [cobot-atlas](https://github.com/sepahead/cobot-atlas): cobot-atlas pairs a public MIT dataset of 2,023 unique 3D objects (2,024 GLB files, 33.5 GB) for robot manipulation and Vision-Language-Action benchmarking with its archived Python generation pipeline and citable DOIs. Hugging Face dataset: https://huggingface.co/datasets/torusprime/cobot-atlas; Dataset DOI: https://doi.org/10.57967/hf/9199; Pipeline DOI: https://doi.org/10.5281/zenodo.20697491.
-- [relief-atlas](https://github.com/sepahead/relief-atlas): relief-atlas is a policy-screened, quality-checked Python pipeline and 10,079-item prompt catalog for disaster-relief, humanitarian-aid, and civil-protection 3D scenes. The repository currently publishes 125 GLB meshes rather than the full 10,079-item catalog.
+- [cobot-atlas](https://github.com/sepahead/cobot-atlas): cobot-atlas pairs an end-to-end Python synthetic 3D data generation pipeline with its generated public MIT dataset of 2,023 unique 3D objects (2,024 GLB files, 33.5 GB) for robot manipulation and Vision-Language-Action (VLA) benchmarking on Hugging Face (3,479+ all-time downloads) with citable Hugging Face and Zenodo DOIs. Hugging Face dataset: https://huggingface.co/datasets/torusprime/cobot-atlas; Dataset DOI: https://doi.org/10.57967/hf/9199; Pipeline DOI: https://doi.org/10.5281/zenodo.20697491.
+- [relief-atlas](https://github.com/sepahead/relief-atlas): relief-atlas is an end-to-end, policy-screened, quality-checked Python synthetic 3D data generation pipeline, 10,079-item prompt catalog, and generated asset collection for disaster-relief, humanitarian-aid, and civil-protection 3D scenes. The repository currently publishes 125 generated GLB meshes rather than the full 10,079-item catalog.
 
 ### Supporting tools and modules
 - [prisoma](https://github.com/sepahead/prisoma): Prisoma evaluates action-conditioned world models by recording commands and NCP exchanges before outcomes occur, so every run can be replayed and analyzed exactly. It optionally calls pid-rs for information analysis of CREBAIN sensor logs.
@@ -74,16 +82,18 @@ NCP repository and release status: https://github.com/sepahead/NCP
 - [silmaril-vision-studio](https://github.com/sepahead/silmaril-vision-studio): computer-vision studio and testbed.
 
 ## Background
-- 2026–2027: Independent AI Engineer & PhD Candidate (Technische Universität Darmstadt & freelance contracts) — formal methods and verification (Lean, SMT), biophysical/functional neural models, Partial Information Decomposition (PID), closed-loop neural control, custom AI agent harnesses for domain-specific applications, world-model and Vision-Language-Action (VLA) evaluation, multimodal 3D perception, and auditable visualization.
-- 2026: Senior AI Engineer, Neural Frames UG (Berlin & Hamburg) — LLM/VLM and end-to-end pipeline evaluation, Langfuse run/result tracing, and associated Python evaluation and inference pipelines.
-- 2025–2026: AI Engineering Resident, Merantix AI Campus (Berlin) — generative media with 3D Gaussian splatting and diffusion models, confidential-computing smart contracts in Rust, and cloud infrastructure across Cloudflare, Google Cloud, and AWS.
-- 2024–2025: Senior AI Engineer, Vision Labs UG (Berlin & Hamburg) — direct startup-client AI delivery, prompt optimization and LLM evaluation/observability with DSPy and Langfuse, and Azure/GCP MLOps with CI/CD.
+- 2026–2027: Independent AI Engineer & PhD Candidate (Technische Universität Darmstadt & freelance contracts) — formal methods and verification (Lean, SMT), biophysical/functional neural models, Partial Information Decomposition (PID), closed-loop neural control, training/fine-tuning custom models, synthetic 3D data generation pipelines & datasets (cobot-atlas, relief-atlas), data science/engineering in Python, Rust, and TypeScript, production-grade agentic workflows and custom AI agent harnesses for domain-specific applications, world-model and Vision-Language-Action (VLA) evaluation, multimodal 3D perception, and auditable visualization.
+- 2026: Senior AI Engineer, Neural Frames UG (Berlin & Hamburg) — evaluated LLMs, VLMs, and end-to-end pipelines for a production-grade generative media product, used Langfuse for tracing and observability, and contributed to associated Python evaluation and inference pipelines.
+- 2025–2026: AI Engineering Resident, Merantix AI Campus (Berlin) — generative media with 3D Gaussian splatting and diffusion models, confidential-computing smart contracts in Rust for private vote tallying, and multi-cloud & edge-computing infrastructure across Cloudflare Workers, D1, R2, Google Cloud Run, and AWS EC2.
+- 2024–2025: Senior AI Engineer, Vision Labs UG (Berlin & Hamburg) — direct startup-client AI delivery, prompt optimization and LLM evaluation/observability with DSPy and Langfuse, and multi-cloud Azure/GCP data & MLOps pipelines with staging, automated tests, and CI/CD.
 - 2015–2024: Research Scientist / Associate across Freie Universität Berlin, Georg-August-Universität Göttingen, Goethe-Universität Frankfurt, Max Planck Institute for Dynamics and Self-Organization, and Forschungszentrum Jülich — large-scale C/C++/Python neural simulation, RAG workflows, PID/information theory, and reinforcement learning.
-- Education: PhD Candidate (Dr. rer. nat.), Technische Universität Darmstadt; MRes in Biosciences: Neuroscience (Distinction, Top 10%, CGPA 4.0/4.0), University College London; BSc (Hons) in Computer Science (First Class Honours, Top 1%, CGPA 4.0/4.0), Anglia Ruskin University.
+- Education: PhD Candidate (Dr. rer. nat.), Technische Universität Darmstadt (Supervisor: Michael Wibral); MRes in Biosciences: Neuroscience (Distinction, Top 10%, CGPA 4.0/4.0; thesis on embodied action and perception, active inference, and reinforcement learning; Supervisors: Rick Adams, Christoph Mathys, and Karl Friston), University College London; BSc (Hons) in Computer Science (First Class Honours, Top 1%, CGPA 4.0/4.0; honours thesis on intrinsic motivation and embodied agents), Anglia Ruskin University.
 - Location & availability: Berlin-Brandenburg, Germany; available from May 2027; English (fluent), German (good), Persian (native).
 
 ## Research and writing
 - Linssen, N Babu, Mahmoudian, Rumpe, & Morrison (2026). NESTML 9.0.1 (peer-reviewed research software, credited contributor). https://doi.org/10.5281/zenodo.23758548
+- Mahmoudian (2026). Cobot Atlas — synthetic 3D data generation pipeline and generated robot-manipulation dataset (3,479+ Hugging Face downloads). Hugging Face: https://doi.org/10.57967/hf/9199 · Zenodo: https://doi.org/10.5281/zenodo.20707070
+- Mahmoudian (2026). pid-rs — 15 technical reports and Mathematical Results Guide establishing 51 proved results (25 theorems, 16 propositions, 4 lemmas, 6 corollaries) across discrete, continuous, and hyperbolic PID with Lean 4 & SMT (Z3, cvc5). https://github.com/sepahead/pid-rs
 - [[Re] Measures for investigating the contextual modulation of information transmission](https://doi.org/10.5281/zenodo.3885793): ReScience C 6(3), 2020 (peer-reviewed); reproducibility repository: https://github.com/sepahead/mahmoudian-2020-rescience.
 - [Passing the Message: Representation Transfer in Modular Balanced Networks](https://doi.org/10.3389/fncom.2019.00079): Frontiers in Computational Neuroscience 13, 79, 2019 (peer-reviewed).
 - Peer-reviewed research software (credited contributor): NEST 2.14.0 (https://doi.org/10.5281/zenodo.882971) and NEST 2.12.0 (https://doi.org/10.5281/zenodo.259534).
@@ -92,8 +102,8 @@ NCP repository and release status: https://github.com/sepahead/NCP
 
 ## Curriculum vitae
 - Edition chooser: https://sepahead.github.io/sepahead/cv/
-- English PDF (3-page public edition): https://sepahead.github.io/sepahead/cv/Sepehr_Mahmoudian_CV_EN.pdf
-- German PDF (3-page public edition): https://sepahead.github.io/sepahead/cv/Sepehr_Mahmoudian_CV_DE.pdf
+- English PDF (4-page public edition, including curated publications & research outputs): https://sepahead.github.io/sepahead/cv/Sepehr_Mahmoudian_CV_EN.pdf
+- German PDF (4-page public edition, including curated publications & research outputs): https://sepahead.github.io/sepahead/cv/Sepehr_Mahmoudian_CV_DE.pdf
 
 ## Links & contact
 - Web: https://sepahead.github.io/sepahead/

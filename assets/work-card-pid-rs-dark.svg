@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 395 150" width="395" height="150" role="img" aria-label="pid-rs (15 stars): Safe Rust library for Partial Information Decomposition: exact sign checks, error bounds, and Lean proofs instead of float guesswork.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 395 150" width="395" height="150" role="img" aria-label="pid-rs (15 stars): Safe Rust PID library: 51 proved results, discrete/continuous/hyperbolic analyses, exact signs, Lean and SMT.">
   <defs>
     <radialGradient id="wash0" cx="8%" cy="0%" r="120%"><stop offset="0%" stop-color="#06281d" stop-opacity="0.9"/><stop offset="60%" stop-color="#06281d" stop-opacity="0"/></radialGradient>
   </defs>
@@ -21,11 +21,11 @@
     <text x="23" y="38" class="title c0" textLength="78" lengthAdjust="spacingAndGlyphs">pid-rs</text>
     <rect x="23" y="46" width="34" height="2.5" rx="1.25" class="rule c0"/>
     <polygon points="370.0,16.0 371.5,20.0 375.7,20.1 372.4,22.8 373.5,26.9 370.0,24.5 366.5,26.9 367.6,22.8 364.3,20.1 368.5,20.0" class="glyph-fill c0"/><text x="360" y="27" text-anchor="end" class="badge c0">15</text>
-    <text x="23" y="63" class="desc">Safe Rust library for Partial Information</text>
-    <text x="23" y="80" class="desc">Decomposition: exact sign checks, error bounds,</text>
-    <text x="23" y="97" class="desc">and Lean proofs instead of float guesswork.</text>
+    <text x="23" y="63" class="desc">Safe Rust PID library: 51 proved results,</text>
+    <text x="23" y="80" class="desc">discrete/continuous/hyperbolic analyses, exact</text>
+    <text x="23" y="97" class="desc">signs, Lean and SMT.</text>
     <g><rect x="23" y="110" width="50" height="22" rx="6" class="chip c0"/><text x="48" y="125" text-anchor="middle" class="chip-label c0">Rust</text></g>
     <g><rect x="81" y="110" width="66" height="22" rx="6" class="chip c0"/><text x="114" y="125" text-anchor="middle" class="chip-label c0">Python</text></g>
-    <g><rect x="155" y="110" width="50" height="22" rx="6" class="chip c0"/><text x="180" y="125" text-anchor="middle" class="chip-label c0">Lean</text></g>
+    <g><rect x="155" y="110" width="98" height="22" rx="6" class="chip c0"/><text x="204" y="125" text-anchor="middle" class="chip-label c0">Lean / SMT</text></g>
   </g>
 </svg>

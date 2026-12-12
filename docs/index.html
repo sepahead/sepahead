@@ -652,7 +652,7 @@
       "@id": "https://sepahead.github.io/sepahead/#profilepage",
       "url": "https://sepahead.github.io/sepahead/",
       "name": "Sepehr Mahmoudian — Senior Research Scientist in Berlin",
-      "description": "Profile of Sepehr Mahmoudian, a Senior Research Scientist in Berlin working across formal verification (Lean, SMT), computational neuroscience, and applied AI: domain-specific AI agents and custom harnesses, knowledge graphs, Graph RAG, LLM/VLM and world-model evaluation, and multimodal 3D perception.",
+      "description": "Profile of Sepehr Mahmoudian, a Senior Research Scientist in Berlin working across formal verification (Lean, SMT/Z3/cvc5), computational neuroscience, and applied AI: domain-specific AI agents and custom harnesses, knowledge graphs, Graph RAG, LLM/VLM and world-model evaluation, synthetic 3D data pipelines, multimodal 3D perception, and peer-reviewed open-source software (NESTML, NEST).",
       "dateCreated": "2026-06-21",
       "inLanguage": "en",
       "isPartOf": {
@@ -716,7 +716,7 @@
       },
       "image": "https://github.com/sepahead.png",
       "jobTitle": "Senior Research Scientist",
-      "description": "Senior Research Scientist in Berlin working across formal verification (Lean, SMT), computational neuroscience, and applied AI: domain-specific AI agents and custom harnesses, knowledge graphs, Graph RAG, LLM/VLM and world-model evaluation, and multimodal 3D perception.",
+      "description": "Senior Research Scientist in Berlin working across formal verification (Lean, SMT/Z3/cvc5), computational neuroscience, and applied AI: domain-specific AI agents and custom harnesses, knowledge graphs, Graph RAG, LLM/VLM and world-model evaluation, synthetic 3D data pipelines, multimodal 3D perception, and peer-reviewed open-source software (NESTML, NEST).",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Berlin",
@@ -763,6 +763,8 @@
         "Formal methods and verification",
         "Lean",
         "SMT",
+        "Z3",
+        "cvc5",
         "Model checking",
         "Domain-specific AI agents and custom harnesses",
         "LLM and VLM evaluation",
@@ -777,12 +779,17 @@
         "Partial Information Decomposition",
         "Information-theoretic representation analysis",
         "Robotics",
+        "Synthetic 3D data generation pipelines",
         "Multimodal 3D perception",
         "3D Gaussian splatting",
         "Data provenance",
         "Model validation",
+        "Multi-cloud and edge computing",
+        "Cloudflare Workers",
+        "Peer-reviewed open-source scientific software",
         "Rust",
         "Python",
+        "TypeScript",
         "C++"
       ],
       "sameAs": [
@@ -918,7 +925,7 @@
       "@id": "https://github.com/sepahead/engram#project",
       "name": "engram",
       "url": "https://github.com/sepahead/engram",
-      "description": "Engram turns neuroscience papers into a knowledge graph and runnable NEST models using an AI agent and custom harness. Instead of silently guessing missing parameters, it separates source facts, inferences, and abstentions, and tracks model sources, simulation inputs, and results. An optional NCP controller links its biophysical and functional neural models to the CREBAIN simulation. The public repository remains a placeholder pending source publication; the source lives in the private Paper2Brain repository.",
+      "description": "Engram turns neuroscience papers and equations into a knowledge graph and runnable NEST/NESTML models using an AI agent and custom harness with rubric-graded, budgeted closed-loop healing (re-extracting, regenerating, and recompiling failures). Instead of silently guessing missing parameters, it separates source facts, inferences, and abstentions, and tracks model sources, simulation inputs, and results. An optional NCP controller links its biophysical and functional neural models to the CREBAIN simulation. The public repository remains a placeholder pending source publication; the source lives in the private Paper2Brain repository.",
       "creativeWorkStatus": "Research prototype. Public source pending.",
       "alternateName": "Engram Neural Modeling Labs",
       "author": {
@@ -930,8 +937,8 @@
       "@id": "https://github.com/sepahead/pid-rs#project",
       "name": "pid-rs",
       "url": "https://github.com/sepahead/pid-rs",
-      "description": "pid-rs is a memory-safe Rust library with Python bindings for Partial Information Decomposition and mutual information. It replaces opaque floating-point heuristics with exact sign checks, finite-sample error bounds, and Lean proofs for selected mathematical results. Version 0.9.0 is a GitHub-only source prerelease; continuous estimation remains opt-in and experimental.",
-      "creativeWorkStatus": "v0.9.0 GitHub-only source prerelease; continuous estimation remains opt-in and experimental.",
+      "description": "pid-rs is a memory-safe Rust library (pid-core / pid-runlog) with Python bindings for Partial Information Decomposition and mutual information, backed by 15 technical reports establishing 51 proved results (25 theorems, 16 propositions, 4 lemmas, 6 corollaries). It covers categorical MGW shared-exclusion PID (2–4 sources), experimental continuous Ehrlich kNN PID, curved-space (hyperbolic small-ball) extensions, research Lorentz-model hyperbolic KSG, KSG mutual information, and Williams-Beer I_min, replacing opaque floating-point heuristics with exact count-to-atom sign arithmetic, finite-sample error bounds, and Lean 4 + SMT (Z3, cvc5) proofs for selected results. Version 0.9.0 is a GitHub-only source prerelease; continuous and hyperbolic estimators remain opt-in and experimental.",
+      "creativeWorkStatus": "v0.9.0 GitHub-only source prerelease; continuous and hyperbolic estimators remain opt-in and experimental.",
       "author": {
         "@id": "https://sepahead.github.io/sepahead/#person"
       },
@@ -995,8 +1002,8 @@
       "@id": "https://github.com/sepahead/cobot-atlas#project",
       "name": "cobot-atlas",
       "url": "https://github.com/sepahead/cobot-atlas",
-      "description": "cobot-atlas pairs a public MIT dataset of 2,023 unique 3D objects (2,024 GLB files, 33.5 GB) for robot manipulation and Vision-Language-Action benchmarking with its archived Python generation pipeline and citable DOIs.",
-      "creativeWorkStatus": "Public MIT dataset on Hugging Face with dataset and pipeline DOIs.",
+      "description": "cobot-atlas pairs an end-to-end Python synthetic 3D data generation pipeline with its generated public MIT dataset of 2,023 unique 3D objects (2,024 GLB files, 33.5 GB) for robot manipulation and Vision-Language-Action (VLA) benchmarking on Hugging Face (3,479+ all-time downloads) with citable Hugging Face and Zenodo DOIs.",
+      "creativeWorkStatus": "Public synthetic 3D generation pipeline and MIT dataset on Hugging Face with dataset and pipeline DOIs.",
       "creator": {
         "@id": "https://sepahead.github.io/sepahead/#person"
       },
@@ -1013,8 +1020,8 @@
       "@id": "https://github.com/sepahead/relief-atlas#project",
       "name": "relief-atlas",
       "url": "https://github.com/sepahead/relief-atlas",
-      "description": "relief-atlas is a policy-screened, quality-checked Python pipeline and 10,079-item prompt catalog for disaster-relief, humanitarian-aid, and civil-protection 3D scenes. The repository currently publishes 125 GLB meshes rather than the full 10,079-item catalog.",
-      "creativeWorkStatus": "Public generation pipeline and prompt catalog; 125 GLBs currently present; asset-level licensing is not recorded in metadata.",
+      "description": "relief-atlas is an end-to-end, policy-screened, quality-checked Python synthetic 3D data generation pipeline, 10,079-item prompt catalog, and generated asset collection for disaster-relief, humanitarian-aid, and civil-protection 3D scenes. The repository currently publishes 125 generated GLB meshes rather than the full 10,079-item catalog.",
+      "creativeWorkStatus": "Public synthetic 3D generation pipeline and prompt catalog; 125 generated GLBs currently present; asset-level licensing is not recorded in metadata.",
       "creator": {
         "@id": "https://sepahead.github.io/sepahead/#person"
       }
@@ -1181,7 +1188,7 @@
           "name": "Who is Sepehr Mahmoudian?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sepehr Mahmoudian is a Senior Research Scientist in Berlin with more than ten years of work across formal verification (Lean, SMT), computational neuroscience, and applied AI. He combines doctoral research at Technische Universität Darmstadt with industry engineering in LLM/VLM evaluation, world models, knowledge graphs, and domain-specific AI agent harnesses in Rust and Python."
+            "text": "Sepehr Mahmoudian is a Senior Research Scientist in Berlin with more than ten years of work across formal verification (Lean, SMT/Z3/cvc5), computational neuroscience, and applied AI. He combines doctoral research at Technische Universität Darmstadt with industry engineering in LLM/VLM evaluation, world models, knowledge graphs, synthetic 3D data pipelines, and domain-specific AI agent harnesses in Rust, Python, and TypeScript, alongside peer-reviewed open-source contributions (NESTML, NEST)."
           }
         },
         {
@@ -1189,7 +1196,7 @@
           "name": "What is Sepehr Mahmoudian's PhD dissertation about?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "His doctoral thesis at Technische Universität Darmstadt, Partial Information Decomposition and Closed-Loop Simulation of Neural and Embodied Systems on Formally Verified Foundations, combines new PID theory and finite-sample estimation bounds with Lean and SMT verification and reproducible neural/embodied simulation tools including Engram, pid-rs, NCP, and CREBAIN."
+            "text": "Supervised by Michael Wibral at Technische Universität Darmstadt, his doctoral thesis — Partial Information Decomposition and Closed-Loop Simulation of Neural and Embodied Systems on Formally Verified Foundations — develops discrete, continuous, and curved-space (hyperbolic) PID extensions with 51 proved results across 15 technical reports, finite-sample estimation bounds, Lean 4 and SMT (Z3, cvc5) verification, and reproducible closed-loop neural/embodied simulation tools including Engram, pid-rs, NCP, and CREBAIN."
           }
         },
         {
@@ -1197,7 +1204,7 @@
           "name": "What are his main open-source projects and datasets?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "His highlighted work centers on six repositories: Engram (evidence-linked neural modeling from papers), pid-rs (verifiable Partial Information Decomposition in safe Rust), NCP (lockstep simulation protocol), CREBAIN (3D city drone and sensor simulator), cobot-atlas (2,023 MIT-licensed 3D robot-manipulation objects on Hugging Face with DOIs), and relief-atlas (disaster-relief 3D asset pipeline and catalog), supported by focused tools for world-model replay, airspace tracking, Gaussian-splat validation, sensor monitoring, scientific figures, and command gating."
+            "text": "His highlighted work centers on six repositories: Engram (evidence-linked paper-to-NEST/NESTML modeling with budgeted closed-loop healing), pid-rs (verifiable Partial Information Decomposition in safe Rust with 51 proved results), NCP (lockstep simulation protocol), CREBAIN (3D city drone and sensor simulator), cobot-atlas (end-to-end synthetic 3D data generation pipeline and 2,023 MIT robot-manipulation objects on Hugging Face with 3,479+ downloads and Hugging Face/Zenodo DOIs), and relief-atlas (synthetic 3D data generation pipeline and disaster-relief asset catalog), supported by focused tools for world-model replay, airspace tracking, Gaussian-splat validation, sensor monitoring, scientific figures, and command gating."
           }
         },
         {
@@ -1205,7 +1212,7 @@
           "name": "Where has he worked and studied?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "He has worked at Neural Frames UG, Merantix AI Campus, Vision Labs UG, Freie Universität Berlin, Georg-August-Universität Göttingen, Goethe-Universität Frankfurt, the Max Planck Institute for Dynamics and Self-Organization, and Forschungszentrum Jülich. He is a PhD candidate (Dr. rer. nat.) at Technische Universität Darmstadt, holds an MRes in Neuroscience with Distinction (Top 10%) from University College London, and a BSc (Hons) in Computer Science with First Class Honours (Top 1%) from Anglia Ruskin University."
+            "text": "He has worked at Neural Frames UG, Merantix AI Campus, Vision Labs UG, Freie Universität Berlin, Georg-August-Universität Göttingen, Goethe-Universität Frankfurt, the Max Planck Institute for Dynamics and Self-Organization, and Forschungszentrum Jülich. He is a PhD candidate (Dr. rer. nat.) at Technische Universität Darmstadt (supervised by Michael Wibral), holds an MRes in Biosciences: Neuroscience with Distinction (Top 10%, CGPA 4.0/4.0; thesis on embodied action and perception, active inference, and reinforcement learning, supervised by Rick Adams, Christoph Mathys, and Karl Friston) from University College London, and a BSc (Hons) in Computer Science with First Class Honours (Top 1%, CGPA 4.0/4.0; honours thesis on intrinsic motivation and embodied agents) from Anglia Ruskin University."
           }
         }
       ]
@@ -1242,10 +1249,10 @@
       <span>Computational Neuroscience</span>
     </div>
     <p class="lede">
-      I work at the intersection of <strong>formal verification</strong> (Lean, SMT),
+      I work at the intersection of <strong>formal verification</strong> (Lean, SMT/Z3/cvc5),
       computational neuroscience, and applied AI. I build <strong>domain-specific AI agents and custom harnesses</strong>,
-      knowledge graphs, Graph RAG, and evaluation tools for LLMs, VLMs, VLAs, and world models,
-      alongside Partial Information Decomposition (PID) and 3D simulation in Rust and Python.
+      knowledge graphs, Graph RAG, synthetic 3D data pipelines, and evaluation tools for LLMs, VLMs, VLAs, and world models,
+      alongside Partial Information Decomposition (PID), 3D simulation in Rust, Python, and TypeScript, and peer-reviewed open-source software (NESTML, NEST).
     </p>
     <div class="action-bar">
       <a class="btn btn-primary" href="https://sepahead.github.io/sepahead/cv/Sepehr_Mahmoudian_CV_EN.pdf" type="application/pdf">English CV (PDF)</a>
@@ -1277,7 +1284,7 @@
         <span class="work-badge">Research prototype</span>
       </div>
       <div class="work-headline">Evidence-linked neural modeling from papers</div>
-      <p class="work-summary"><span>Engram turns neuroscience papers into a knowledge graph and runnable NEST models using an AI agent and custom harness. Instead of silently guessing missing parameters, it separates source facts, inferences, and abstentions, and tracks model sources, simulation inputs, and results. An optional NCP controller links its biophysical and functional neural models to the CREBAIN simulation. The public repository remains a placeholder pending source publication; the source lives in the private Paper2Brain repository.</span></p>
+      <p class="work-summary"><span>Engram turns neuroscience papers and equations into a knowledge graph and runnable NEST/NESTML models using an AI agent and custom harness with rubric-graded, budgeted closed-loop healing (re-extracting, regenerating, and recompiling failures). Instead of silently guessing missing parameters, it separates source facts, inferences, and abstentions, and tracks model sources, simulation inputs, and results. An optional NCP controller links its biophysical and functional neural models to the CREBAIN simulation. The public repository remains a placeholder pending source publication; the source lives in the private Paper2Brain repository.</span></p>
       <div class="work-foot">
         <div class="chip-row"><span class="chip">AI Agent</span><span class="chip">NEST</span><span class="chip">Knowledge Graph</span></div>
       </div>
@@ -1288,9 +1295,9 @@
         <span class="work-badge">Core system</span>
       </div>
       <div class="work-headline">Verifiable Partial Information Decomposition in Rust</div>
-      <p class="work-summary"><span>pid-rs is a memory-safe Rust library with Python bindings for Partial Information Decomposition and mutual information. It replaces opaque floating-point heuristics with exact sign checks, finite-sample error bounds, and Lean proofs for selected mathematical results. Version 0.9.0 is a GitHub-only source prerelease; continuous estimation remains opt-in and experimental.</span></p>
+      <p class="work-summary"><span>pid-rs is a memory-safe Rust library (pid-core / pid-runlog) with Python bindings for Partial Information Decomposition and mutual information, backed by 15 technical reports establishing 51 proved results (25 theorems, 16 propositions, 4 lemmas, 6 corollaries). It covers categorical MGW shared-exclusion PID (2–4 sources), experimental continuous Ehrlich kNN PID, curved-space (hyperbolic small-ball) extensions, research Lorentz-model hyperbolic KSG, KSG mutual information, and Williams-Beer I_min, replacing opaque floating-point heuristics with exact count-to-atom sign arithmetic, finite-sample error bounds, and Lean 4 + SMT (Z3, cvc5) proofs for selected results. Version 0.9.0 is a GitHub-only source prerelease; continuous and hyperbolic estimators remain opt-in and experimental.</span></p>
       <div class="work-foot">
-        <div class="chip-row"><span class="chip">Rust</span><span class="chip">Python</span><span class="chip">Lean</span></div>
+        <div class="chip-row"><span class="chip">Rust</span><span class="chip">Python</span><span class="chip">Lean / SMT</span></div>
       </div>
     </article>
     <article class="work-card proj" id="work-ncp" style="--card-accent-d:#fbbf24;--card-accent-l:#b45309">
@@ -1320,10 +1327,10 @@
         <a class="work-title" href="https://github.com/sepahead/cobot-atlas"><b>cobot-atlas</b></a>
         <span class="work-badge">Dataset</span>
       </div>
-      <div class="work-headline">Open 3D object dataset for robot manipulation</div>
-      <p class="work-summary"><span>cobot-atlas pairs a public MIT dataset of 2,023 unique 3D objects (2,024 GLB files, 33.5 GB) for robot manipulation and Vision-Language-Action benchmarking with its archived Python generation pipeline and citable DOIs.</span></p>
+      <div class="work-headline">Synthetic 3D data pipeline &amp; robot-manipulation dataset</div>
+      <p class="work-summary"><span>cobot-atlas pairs an end-to-end Python synthetic 3D data generation pipeline with its generated public MIT dataset of 2,023 unique 3D objects (2,024 GLB files, 33.5 GB) for robot manipulation and Vision-Language-Action (VLA) benchmarking on Hugging Face (3,479+ all-time downloads) with citable Hugging Face and Zenodo DOIs.</span></p>
       <div class="work-foot">
-        <div class="chip-row"><span class="chip">Python</span><span class="chip">3D / VLA</span><span class="chip">glTF</span></div>
+        <div class="chip-row"><span class="chip">Python</span><span class="chip">Synthetic 3D</span><span class="chip">VLA / glTF</span></div>
         <div class="ext-row"><a class="ext-link" href="https://huggingface.co/datasets/torusprime/cobot-atlas">Hugging Face dataset</a><a class="ext-link" href="https://doi.org/10.57967/hf/9199">Dataset DOI</a><a class="ext-link" href="https://doi.org/10.5281/zenodo.20697491">Pipeline DOI</a></div>
       </div>
     </article>
@@ -1332,10 +1339,10 @@
         <a class="work-title" href="https://github.com/sepahead/relief-atlas"><b>relief-atlas</b></a>
         <span class="work-badge">Dataset</span>
       </div>
-      <div class="work-headline">Disaster-relief 3D asset pipeline and catalog</div>
-      <p class="work-summary"><span>relief-atlas is a policy-screened, quality-checked Python pipeline and 10,079-item prompt catalog for disaster-relief, humanitarian-aid, and civil-protection 3D scenes. The repository currently publishes 125 GLB meshes rather than the full 10,079-item catalog.</span></p>
+      <div class="work-headline">Synthetic 3D data pipeline &amp; disaster-relief asset catalog</div>
+      <p class="work-summary"><span>relief-atlas is an end-to-end, policy-screened, quality-checked Python synthetic 3D data generation pipeline, 10,079-item prompt catalog, and generated asset collection for disaster-relief, humanitarian-aid, and civil-protection 3D scenes. The repository currently publishes 125 generated GLB meshes rather than the full 10,079-item catalog.</span></p>
       <div class="work-foot">
-        <div class="chip-row"><span class="chip">Python</span><span class="chip">3D Assets</span><span class="chip">glTF</span></div>
+        <div class="chip-row"><span class="chip">Python</span><span class="chip">Synthetic 3D</span><span class="chip">glTF</span></div>
       </div>
     </article>
   </div>
@@ -1431,10 +1438,10 @@
     </div>
 
     <article class="thesis-card">
-      <div class="thesis-eyebrow">Doctoral Dissertation · Technische Universität Darmstadt</div>
+      <div class="thesis-eyebrow">Doctoral Dissertation · Technische Universität Darmstadt · Supervisor: Michael Wibral</div>
       <h3 class="thesis-title">Partial Information Decomposition and Closed-Loop Simulation of Neural and Embodied Systems on Formally Verified Foundations</h3>
       <p class="thesis-desc">
-        Develops new Partial Information Decomposition (PID) theory, finite-sample estimation bounds, and information-theoretic representation analysis with Lean and SMT verification of selected results and protocol models, paired with reproducible closed-loop neural and embodied simulation tools.
+        Develops discrete, continuous, and hyperbolic curved-space Partial Information Decomposition (PID) extensions (51 proved results across 15 technical reports), finite-sample estimation bounds, and information-theoretic representation analysis with Lean 4 and SMT (Z3, cvc5) verification, paired with reproducible closed-loop neural and embodied simulation tools (Engram, pid-rs, NCP, CREBAIN).
       </p>
     </article>
 
@@ -1449,8 +1456,16 @@
       <li class="pub-item">
         <span class="pub-year">2026</span>
         <span class="pub-body">
-          <strong>Mahmoudian, S.</strong> <em>Cobot Atlas</em>: open 3D object library and archived generation pipeline for robot manipulation and VLA benchmarking.
+          <strong>Mahmoudian, S.</strong> <em>Cobot Atlas</em>: end-to-end synthetic 3D data generation pipeline and generated robot-manipulation dataset (2,023 MIT objects; 3,479+ Hugging Face downloads).
           <a class="pub-doi" href="https://doi.org/10.57967/hf/9199">doi:10.57967/hf/9199</a>
+          <a class="pub-doi" href="https://doi.org/10.5281/zenodo.20707070">doi:10.5281/zenodo.20707070</a>
+        </span>
+      </li>
+      <li class="pub-item">
+        <span class="pub-year">2026</span>
+        <span class="pub-body">
+          <strong>Mahmoudian, S.</strong> <em>pid-rs</em>: 15 technical reports and Mathematical Results Guide establishing 51 proved results (25 theorems, 16 propositions, 4 lemmas, 6 corollaries) across discrete, continuous, and hyperbolic PID with Lean 4 &amp; SMT (Z3, cvc5).
+          <a class="pub-doi" href="https://github.com/sepahead/pid-rs">github.com/sepahead/pid-rs</a>
         </span>
       </li>
       <li class="pub-item">
@@ -1471,6 +1486,7 @@
         <span class="pub-body">
           Peyser, A., et al. &amp; Kunkel, S., et al. <em>NEST 2.14.0</em> &amp; <em>NEST 2.12.0</em> (peer-reviewed research software, credited contributor).
           <a class="pub-doi" href="https://doi.org/10.5281/zenodo.882971">doi:10.5281/zenodo.882971</a>
+          <a class="pub-doi" href="https://doi.org/10.5281/zenodo.259534">doi:10.5281/zenodo.259534</a>
         </span>
       </li>
     </ol>
@@ -1488,7 +1504,7 @@
         <div>
           <div class="tl-role">Independent AI Engineer &amp; PhD Candidate</div>
           <div class="tl-org">Technische Universität Darmstadt · Freelance contracts</div>
-          <p class="tl-desc">Doctoral research applying formal methods and verification (Lean, SMT) to biophysical/functional neural models, PID, and closed-loop neural control; freelance engineering delivering custom AI agent harnesses for domain-specific applications, multimodal 3D perception, auditable visualization, and world-model / VLA evaluation.</p>
+          <p class="tl-desc">Doctoral research applying formal methods and verification (Lean, SMT) to biophysical/functional neural models, PID, and closed-loop neural control, alongside custom model training/fine-tuning, synthetic 3D data pipelines &amp; datasets (cobot-atlas, relief-atlas), and data science/engineering in Python, Rust, and TypeScript; freelance engineering shipping production-grade agentic workflows, custom AI agent harnesses for domain-specific applications, multimodal 3D perception, auditable visualization, and world-model / VLA evaluation.</p>
         </div>
       </li>
       <li class="tl-item">
@@ -1496,7 +1512,7 @@
         <div>
           <div class="tl-role">Senior AI Engineer</div>
           <div class="tl-org">Neural Frames UG · Berlin &amp; Hamburg</div>
-          <p class="tl-desc">Evaluated LLMs, VLMs, and end-to-end pipelines with Langfuse run/result tracing, and contributed to associated Python evaluation and inference pipelines.</p>
+          <p class="tl-desc">Evaluated LLMs, VLMs, and end-to-end pipelines for a production-grade generative media product, used Langfuse for tracing and observability, and contributed to associated Python evaluation and inference pipelines.</p>
         </div>
       </li>
       <li class="tl-item">
@@ -1504,7 +1520,7 @@
         <div>
           <div class="tl-role">AI Engineering Resident</div>
           <div class="tl-org">Merantix AI Campus (Hacker Room) · Berlin</div>
-          <p class="tl-desc">Built generative-media systems using 3D Gaussian splatting and diffusion models, implemented confidential-computing smart contracts in Rust, and deployed services across Cloudflare, Google Cloud, and AWS.</p>
+          <p class="tl-desc">Built generative-media systems using 3D Gaussian splatting and diffusion models, implemented confidential-computing smart contracts in Rust for private vote tallying, and deployed multi-cloud &amp; edge-computing services across Cloudflare Workers, D1, R2, Google Cloud Run, and AWS EC2.</p>
         </div>
       </li>
       <li class="tl-item">
@@ -1512,7 +1528,7 @@
         <div>
           <div class="tl-role">Senior AI Engineer</div>
           <div class="tl-org">Vision Labs UG · Berlin &amp; Hamburg</div>
-          <p class="tl-desc">Partnered directly with startup clients to scope and deliver tailored AI systems; built prompt optimization, LLM evaluation, and observability workflows with DSPy and Langfuse on Azure and Google Cloud.</p>
+          <p class="tl-desc">Partnered directly with startup clients to scope and deliver tailored AI solutions; built prompt optimization, LLM evaluation, and observability workflows with DSPy and Langfuse alongside multi-cloud data and MLOps pipelines on Azure and Google Cloud.</p>
         </div>
       </li>
       <li class="tl-item">
@@ -1529,23 +1545,23 @@
       <div class="edu-card">
         <div class="edu-deg">PhD Candidate (Dr. rer. nat.)</div>
         <div class="edu-inst">TU Darmstadt</div>
-        <div class="edu-note">PID, closed-loop neural &amp; embodied simulation, formal verification</div>
+        <div class="edu-note">Supervisor: Michael Wibral · PID, closed-loop neural &amp; embodied simulation, formal verification</div>
       </div>
       <div class="edu-card">
         <div class="edu-deg">MRes in Neuroscience</div>
         <div class="edu-inst">University College London</div>
-        <div class="edu-note">Distinction · Top 10% · CGPA 4.0/4.0</div>
+        <div class="edu-note">Distinction · Top 10% · CGPA 4.0/4.0 · Thesis on embodied action &amp; perception, active inference &amp; RL (Rick Adams, Christoph Mathys, Karl Friston)</div>
       </div>
       <div class="edu-card">
         <div class="edu-deg">BSc (Hons) Computer Science</div>
         <div class="edu-inst">Anglia Ruskin University</div>
-        <div class="edu-note">First Class Honours · Top 1% · CGPA 4.0/4.0</div>
+        <div class="edu-note">First Class Honours · Top 1% · CGPA 4.0/4.0 · Honours thesis on intrinsic motivation &amp; embodied agents</div>
       </div>
     </div>
 
     <div class="tags" aria-label="Core technical areas">
       <span class="tag">Formal verification</span>
-      <span class="tag">Lean &amp; SMT</span>
+      <span class="tag">Lean &amp; SMT (Z3 / cvc5)</span>
       <span class="tag">Domain-specific agent harnesses</span>
       <span class="tag">Knowledge graphs</span>
       <span class="tag">Graph RAG</span>
@@ -1554,11 +1570,14 @@
       <span class="tag">AI traceability &amp; Langfuse</span>
       <span class="tag">Partial Information Decomposition</span>
       <span class="tag">Computational neuroscience</span>
+      <span class="tag">Synthetic 3D data pipelines</span>
       <span class="tag">Robotics &amp; 3D simulation</span>
       <span class="tag">Data provenance</span>
       <span class="tag">Model validation</span>
+      <span class="tag">Multi-cloud &amp; Cloudflare Workers</span>
       <span class="tag">Rust</span>
       <span class="tag">Python</span>
+      <span class="tag">TypeScript</span>
       <span class="tag">C++</span>
     </div>
   </section>
@@ -1566,16 +1585,16 @@
   <section id="cv" aria-labelledby="cv-heading">
     <div class="sec-head">
       <h2 id="cv-heading">Curriculum vitae</h2>
-      <span class="sec-note">Public three-page editions · PDF</span>
+      <span class="sec-note">Public four-page editions · PDF</span>
     </div>
     <div class="cv-grid">
       <a class="cv-card" href="https://sepahead.github.io/sepahead/cv/Sepehr_Mahmoudian_CV_EN.pdf" type="application/pdf" hreflang="en">
         <strong>English Curriculum Vitae</strong>
-        <span>Three-page public edition · PDF →</span>
+        <span>Four-page public edition · incl. publications · PDF →</span>
       </a>
       <a class="cv-card" href="https://sepahead.github.io/sepahead/cv/Sepehr_Mahmoudian_CV_DE.pdf" type="application/pdf" hreflang="de" lang="de">
         <strong>Deutscher Lebenslauf</strong>
-        <span>Öffentliche Fassung · 3 Seiten · PDF →</span>
+        <span>Öffentliche Fassung · 4 Seiten · inkl. Publikationen · PDF →</span>
       </a>
     </div>
   </section>
@@ -1621,19 +1640,19 @@
     </div>
     <details>
       <summary>Who is Sepehr Mahmoudian?</summary>
-      <p>A Senior Research Scientist in Berlin with more than ten years of work across formal verification (Lean, SMT), computational neuroscience, and applied AI. He combines doctoral research at Technische Universität Darmstadt with industry engineering in LLM/VLM evaluation, world models, knowledge graphs, and domain-specific AI agent harnesses in Rust and Python.</p>
+      <p>A Senior Research Scientist in Berlin with more than ten years of work across formal verification (Lean, SMT/Z3/cvc5), computational neuroscience, and applied AI. He combines doctoral research at Technische Universität Darmstadt with industry engineering in LLM/VLM evaluation, world models, knowledge graphs, synthetic 3D data pipelines, and domain-specific AI agent harnesses in Rust, Python, and TypeScript, alongside peer-reviewed open-source contributions (NESTML, NEST).</p>
     </details>
     <details>
       <summary>What is his PhD dissertation about?</summary>
-      <p>His doctoral thesis at Technische Universität Darmstadt, <em>Partial Information Decomposition and Closed-Loop Simulation of Neural and Embodied Systems on Formally Verified Foundations</em>, combines new PID theory and finite-sample estimation bounds with Lean and SMT verification and reproducible neural/embodied simulation tools including Engram, pid-rs, NCP, and CREBAIN.</p>
+      <p>Supervised by Michael Wibral at Technische Universität Darmstadt, his doctoral thesis — <em>Partial Information Decomposition and Closed-Loop Simulation of Neural and Embodied Systems on Formally Verified Foundations</em> — develops discrete, continuous, and curved-space (hyperbolic) PID extensions with 51 proved results across 15 technical reports, finite-sample estimation bounds, Lean 4 and SMT (Z3, cvc5) verification, and reproducible closed-loop neural/embodied simulation tools including Engram, pid-rs, NCP, and CREBAIN.</p>
     </details>
     <details>
       <summary>What are his main open-source projects and datasets?</summary>
-      <p>His highlighted work centers on six repositories: Engram (evidence-linked neural modeling from papers), pid-rs (verifiable Partial Information Decomposition in safe Rust), NCP (lockstep simulation protocol), CREBAIN (3D city drone and sensor simulator), cobot-atlas (2,023 MIT-licensed 3D robot-manipulation objects on Hugging Face with DOIs), and relief-atlas (disaster-relief 3D asset pipeline and catalog), supported by focused tools for world-model replay, airspace tracking, Gaussian-splat validation, sensor monitoring, scientific figures, and command gating.</p>
+      <p>His highlighted work centers on six repositories: Engram (evidence-linked paper-to-NEST/NESTML modeling with budgeted closed-loop healing), pid-rs (verifiable Partial Information Decomposition in safe Rust with 51 proved results), NCP (lockstep simulation protocol), CREBAIN (3D city drone and sensor simulator), cobot-atlas (end-to-end synthetic 3D data generation pipeline and 2,023 MIT robot-manipulation objects on Hugging Face with 3,479+ downloads and Hugging Face/Zenodo DOIs), and relief-atlas (synthetic 3D data generation pipeline and disaster-relief asset catalog), supported by focused tools for world-model replay, airspace tracking, Gaussian-splat validation, sensor monitoring, scientific figures, and command gating.</p>
     </details>
     <details>
       <summary>Where has he worked and studied?</summary>
-      <p>He has worked at Neural Frames UG, Merantix AI Campus, Vision Labs UG, Freie Universität Berlin, Georg-August-Universität Göttingen, Goethe-Universität Frankfurt, the Max Planck Institute for Dynamics and Self-Organization, and Forschungszentrum Jülich. He is a PhD candidate (Dr. rer. nat.) at Technische Universität Darmstadt, holds an MRes in Neuroscience with Distinction (Top 10%) from University College London, and a BSc (Hons) in Computer Science with First Class Honours (Top 1%) from Anglia Ruskin University.</p>
+      <p>He has worked at Neural Frames UG, Merantix AI Campus, Vision Labs UG, Freie Universität Berlin, Georg-August-Universität Göttingen, Goethe-Universität Frankfurt, the Max Planck Institute for Dynamics and Self-Organization, and Forschungszentrum Jülich. He is a PhD candidate (Dr. rer. nat.) at Technische Universität Darmstadt (supervised by Michael Wibral), holds an MRes in Biosciences: Neuroscience with Distinction (Top 10%, CGPA 4.0/4.0; thesis on embodied action and perception, active inference, and reinforcement learning, supervised by Rick Adams, Christoph Mathys, and Karl Friston) from University College London, and a BSc (Hons) in Computer Science with First Class Honours (Top 1%, CGPA 4.0/4.0; honours thesis on intrinsic motivation and embodied agents) from Anglia Ruskin University.</p>
     </details>
   </section>
 
