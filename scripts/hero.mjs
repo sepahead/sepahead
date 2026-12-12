@@ -3,11 +3,11 @@ import { writeFileSync } from "node:fs";
 import { escapeXML, MONO } from "./tokens.mjs";
 
 const lines = [
-  "Domain-specific AI Agents · Custom Harnesses · LLM/VLM Evaluation",
-  "Knowledge Graphs · Graph RAG · Data Provenance · Model Validation",
-  "PID · Computational Neuroscience · Robotics · Multimodal 3D Perception",
+  "Formal Verification · Knowledge Graphs · Agent Harnesses",
+  "LLM/VLM Evaluation · World Models · Data Provenance",
+  "PID · Computational Neuroscience · Robotics · 3D",
 ];
-const description = "Sepehr Mahmoudian is a Senior AI Engineer in Berlin, Germany, building domain-specific AI agents and custom harnesses, with work spanning LLM/VLM evaluation and AI traceability, knowledge graphs, Graph RAG, data provenance, model validation, Partial Information Decomposition, computational neuroscience, robotics and multimodal 3D perception. Primary languages: Rust and Python. Building on GitHub since 2014.";
+const description = "Sepehr Mahmoudian is a Senior Research Scientist in Berlin working across formal methods and verification (Lean, SMT), computational neuroscience, and applied AI: domain-specific AI agents and custom harnesses, knowledge graphs, Graph RAG, LLM/VLM and world-model evaluation, Partial Information Decomposition, data provenance, model validation, robotics, and multimodal 3D perception. Primary languages: Rust and Python. Building on GitHub since 2014.";
 const advance = 11;
 
 function render(theme) {
@@ -50,7 +50,7 @@ function render(theme) {
   <rect x="${40 + width}" y="108" width="9" height="20" rx="1" visibility="hidden" class="role-cur cur${n}"/>`;
   }).join("\n");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 176" width="860" height="176" role="img" aria-label="${escapeXML(description)}">
-  <title>Sepehr Mahmoudian — Senior AI Engineer, Berlin</title>
+  <title>Sepehr Mahmoudian — Senior Research Scientist, Berlin</title>
   <desc>${escapeXML(description)}</desc>
   <style>
     .wordmark { font: 700 40px ${MONO}; fill: ${accent}; letter-spacing: -1px; }

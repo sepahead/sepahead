@@ -27,8 +27,8 @@ const MURAL_URL = `${SITE_URL}mural/`;
 const MURAL_ATLAS_URL = `${MURAL_URL}atlas/`;
 const CV_EN_URL = `${CV_URL}Sepehr_Mahmoudian_CV_EN.pdf`;
 const CV_DE_URL = `${CV_URL}Sepehr_Mahmoudian_CV_DE.pdf`;
-const PROFESSIONAL_TITLE = "Senior AI Engineer";
-const PROFILE_DESCRIPTION = "Berlin-based Senior AI Engineer building domain-specific AI agents and custom harnesses, with work spanning LLM/VLM evaluation and traceability, knowledge graphs, Graph RAG, computational neuroscience and multimodal 3D perception.";
+const PROFESSIONAL_TITLE = "Senior Research Scientist";
+const PROFILE_DESCRIPTION = "Senior Research Scientist in Berlin working across formal verification (Lean, SMT), computational neuroscience, and applied AI: domain-specific AI agents and custom harnesses, knowledge graphs, Graph RAG, LLM/VLM and world-model evaluation, and multimodal 3D perception.";
 const DATE_CREATED = "2026-06-21";
 const MODES = new Set(["--write", "--check"]);
 const mode = process.argv[2];
@@ -124,32 +124,88 @@ function replaceRegion(source, key, content, relativePath) {
 }
 
 function renderReadmeCards() {
-  const cells = PROJECTS.map((project) => {
+  const featured = PROJECTS.filter((project) => project.featured);
+  const supporting = PROJECTS.filter((project) => !project.featured);
+
+  const cardCell = (project, width, height) => {
     const imageBase = `https://raw.githubusercontent.com/sepahead/sepahead/main/assets/work-card-${project.slug}`;
     const title = project.alternateName
       ? `${project.name} — ${project.alternateName}: ${project.headline}`
       : `${project.name} — ${project.headline}`;
     const languageNote = project.languages.length ? ` Languages: ${project.languages.join(", ")}.` : "";
     const alt = `${project.name}: ${project.summary}${languageNote}`;
-    return `    <td><a href="${repoUrl(project)}" title="${html(title)}"><picture><source media="(prefers-color-scheme: dark)" srcset="${imageBase}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="${imageBase}-light.svg"><img src="${imageBase}-light.svg" width="400" height="152" decoding="async" alt="${html(alt)}" loading="lazy"></picture></a></td>`;
-  });
+    return `    <td><a href="${repoUrl(project)}" title="${html(title)}"><picture><source media="(prefers-color-scheme: dark)" srcset="${imageBase}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="${imageBase}-light.svg"><img src="${imageBase}-light.svg" width="${width}" height="${height}" decoding="async" alt="${html(alt)}" loading="lazy"></picture></a></td>`;
+  };
 
-  const rows = [];
-  for (let index = 0; index < cells.length; index += 2) {
-    rows.push(`  <tr>\n${cells.slice(index, index + 2).join("\n")}\n  </tr>`);
+  const featuredCells = featured.map((project) => cardCell(project, 400, 152));
+  const featuredRows = [];
+  for (let index = 0; index < featuredCells.length; index += 2) {
+    featuredRows.push(`  <tr>\n${featuredCells.slice(index, index + 2).join("\n")}\n  </tr>`);
   }
-  return `<table align="center" cellspacing="20" cellpadding="0" border="0">\n${rows.join("\n")}\n</table>`;
+  const featuredTable = `<table align="center" cellspacing="20" cellpadding="0" border="0">\n${featuredRows.join("\n")}\n</table>`;
+
+  if (!supporting.length) return featuredTable;
+
+  const supportingRows = supporting.map(
+    (project) => `  <tr>\n${cardCell(project, 820, 52)}\n  </tr>`
+  );
+  const supportingBlock =
+    `<p align="center"><sub><strong>SUPPORTING TOOLS &amp; MODULES</strong></sub></p>\n` +
+    `<table align="center" cellspacing="6" cellpadding="0" border="0">\n${supportingRows.join("\n")}\n</table>`;
+
+  return `${featuredTable}\n\n${supportingBlock}`;
 }
 
 function renderVisibleWork() {
-  const items = PROJECTS.map((project) => {
+  const featured = PROJECTS.filter((project) => project.featured);
+  const supporting = PROJECTS.filter((project) => !project.featured);
+
+  const featuredCards = featured.map((project) => {
     const links = (project.externalLinks || [])
-      .map((link) => `<a href="${html(link.url)}">${html(link.label)}</a>`)
-      .join(" · ");
-    const suffix = links ? ` <span aria-hidden="true">·</span> ${links}` : "";
-    return `    <li class="proj" id="work-${project.slug}"><a href="${repoUrl(project)}"><b>${html(project.name)}</b></a> <span>: ${html(project.summary)}${suffix}</span></li>`;
+      .map((link) => `<a class="ext-link" href="${html(link.url)}">${html(link.label)}</a>`)
+      .join("");
+    const chips = project.stack
+      .map((item) => `<span class="chip">${html(item)}</span>`)
+      .join("");
+    const badge = project.dataset
+      ? "Dataset"
+      : project.phase
+        ? "Research prototype"
+        : "Core system";
+    return `    <article class="work-card proj" id="work-${project.slug}" style="--card-accent-d:${project.accent};--card-accent-l:${project.light}">
+      <div class="work-card-head">
+        <a class="work-title" href="${repoUrl(project)}"><b>${html(project.name)}</b></a>
+        <span class="work-badge">${html(badge)}</span>
+      </div>
+      <div class="work-headline">${html(project.headline)}</div>
+      <p class="work-summary"><span>${html(project.summary)}</span></p>
+      <div class="work-foot">
+        <div class="chip-row">${chips}</div>${links ? `\n        <div class="ext-row">${links}</div>` : ""}
+      </div>
+    </article>`;
   });
-  return `<ul aria-label="Selected work">\n${items.join("\n")}\n  </ul>`;
+
+  const supportingRows = supporting.map((project) => {
+    const langs = project.languages.length
+      ? `<span class="tool-lang">${html(project.languages.join(" · "))}</span>`
+      : "";
+    return `    <li class="tool-row proj" id="work-${project.slug}" style="--card-accent-d:${project.accent};--card-accent-l:${project.light}">
+      <div class="tool-head">
+        <a class="tool-name" href="${repoUrl(project)}"><b>${html(project.name)}</b></a>
+        ${langs}
+      </div>
+      <p class="tool-summary"><span>${html(project.summary)}</span></p>
+    </li>`;
+  });
+
+  return `<h3 class="subhead">Featured projects &amp; datasets</h3>
+  <div class="work-grid" role="list" aria-label="Featured projects and datasets">
+${featuredCards.join("\n")}
+  </div>
+  <h3 class="subhead">Supporting tools &amp; modules</h3>
+  <ul class="tool-list" aria-label="Supporting tools and modules">
+${supportingRows.join("\n")}
+  </ul>`;
 }
 
 function renderEcosystem() {
@@ -251,33 +307,61 @@ function renderJsonLd() {
       name: "Sepehr Mahmoudian",
       givenName: "Sepehr",
       familyName: "Mahmoudian",
-      alternateName: "sepahead",
+      alternateName: ["sepahead", "torusprime"],
       url: SITE_URL,
       mainEntityOfPage: { "@id": PROFILE_ID },
       image: AVATAR_URL,
-      email: "mailto:sepmhn@gmail.com",
       jobTitle: PROFESSIONAL_TITLE,
       description: PROFILE_DESCRIPTION,
-      address: { "@type": "PostalAddress", addressLocality: "Berlin", addressCountry: "DE" },
+      address: { "@type": "PostalAddress", addressLocality: "Berlin", addressRegion: "Berlin", addressCountry: "DE" },
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "inquiries",
+        url: `${SITE_URL}#contact`,
+        availableLanguage: ["English", "German"],
+      },
+      affiliation: {
+        "@type": "CollegeOrUniversity",
+        name: "Technische Universität Darmstadt",
+        url: "https://www.tu-darmstadt.de/",
+      },
+      alumniOf: [
+        { "@type": "CollegeOrUniversity", name: "Technische Universität Darmstadt", url: "https://www.tu-darmstadt.de/" },
+        { "@type": "CollegeOrUniversity", name: "University College London", url: "https://www.ucl.ac.uk/" },
+        { "@type": "CollegeOrUniversity", name: "Anglia Ruskin University", url: "https://www.aru.ac.uk/" },
+      ],
+      knowsLanguage: ["English", "German", "Persian"],
       knowsAbout: [
+        "Formal methods and verification",
+        "Lean",
+        "SMT",
+        "Model checking",
         "Domain-specific AI agents and custom harnesses",
         "LLM and VLM evaluation",
+        "Vision-Language-Action (VLA) evaluation",
+        "World models",
         "AI traceability and observability",
         "Langfuse",
         "Knowledge graphs",
         "Graph RAG",
         "Computational neuroscience",
+        "Closed-loop neural simulation",
         "Partial Information Decomposition",
         "Information-theoretic representation analysis",
         "Robotics",
         "Multimodal 3D perception",
-        "Gaussian splatting",
+        "3D Gaussian splatting",
         "Data provenance",
         "Model validation",
         "Rust",
         "Python",
+        "C++",
       ],
       sameAs: profileSameAs,
+      subjectOf: [
+        { "@type": "DigitalDocument", name: "Sepehr Mahmoudian — English Curriculum Vitae", url: CV_EN_URL, inLanguage: "en", encodingFormat: "application/pdf" },
+        { "@type": "DigitalDocument", name: "Sepehr Mahmoudian — Deutscher Lebenslauf", url: CV_DE_URL, inLanguage: "de", encodingFormat: "application/pdf" },
+      ],
     },
     {
       "@type": "WebSite",
@@ -301,6 +385,16 @@ function renderJsonLd() {
     },
     ...PROJECTS.map(renderProjectSchema),
     {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://doi.org/10.5281/zenodo.23758548",
+      name: "NESTML 9.0.1",
+      description: "Peer-reviewed research software release (credited contributor).",
+      url: "https://doi.org/10.5281/zenodo.23758548",
+      datePublished: "2026",
+      identifier: "https://doi.org/10.5281/zenodo.23758548",
+      contributor: { "@id": PERSON_ID },
+    },
+    {
       "@type": "ScholarlyArticle",
       "@id": "https://doi.org/10.5281/zenodo.3885793",
       name: "[Re] Measures for investigating the contextual modulation of information transmission",
@@ -310,6 +404,54 @@ function renderJsonLd() {
       author: { "@id": PERSON_ID },
       isPartOf: { "@type": "Periodical", name: "ReScience C" },
     },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://doi.org/10.3389/fncom.2019.00079",
+      name: "Passing the Message: Representation Transfer in Modular Balanced Networks",
+      url: "https://doi.org/10.3389/fncom.2019.00079",
+      datePublished: "2019",
+      identifier: "https://doi.org/10.3389/fncom.2019.00079",
+      author: { "@id": PERSON_ID },
+      isPartOf: { "@type": "Periodical", name: "Frontiers in Computational Neuroscience" },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}#faq`,
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "Who is Sepehr Mahmoudian?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Sepehr Mahmoudian is a Senior Research Scientist in Berlin with more than ten years of work across formal verification (Lean, SMT), computational neuroscience, and applied AI. He combines doctoral research at Technische Universität Darmstadt with industry engineering in LLM/VLM evaluation, world models, knowledge graphs, and domain-specific AI agent harnesses in Rust and Python.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What is Sepehr Mahmoudian's PhD dissertation about?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "His doctoral thesis at Technische Universität Darmstadt, Partial Information Decomposition and Closed-Loop Simulation of Neural and Embodied Systems on Formally Verified Foundations, combines new PID theory and finite-sample estimation bounds with Lean and SMT verification and reproducible neural/embodied simulation tools including Engram, pid-rs, NCP, and CREBAIN.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What are his main open-source projects and datasets?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "His highlighted work centers on six repositories: Engram (evidence-linked neural modeling from papers), pid-rs (verifiable Partial Information Decomposition in safe Rust), NCP (lockstep simulation protocol), CREBAIN (3D city drone and sensor simulator), cobot-atlas (2,023 MIT-licensed 3D robot-manipulation objects on Hugging Face with DOIs), and relief-atlas (disaster-relief 3D asset pipeline and catalog), supported by focused tools for world-model replay, airspace tracking, Gaussian-splat validation, sensor monitoring, scientific figures, and command gating.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Where has he worked and studied?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "He has worked at Neural Frames UG, Merantix AI Campus, Vision Labs UG, Freie Universität Berlin, Georg-August-Universität Göttingen, Goethe-Universität Frankfurt, the Max Planck Institute for Dynamics and Self-Organization, and Forschungszentrum Jülich. He is a PhD candidate (Dr. rer. nat.) at Technische Universität Darmstadt, holds an MRes in Neuroscience with Distinction (Top 10%) from University College London, and a BSc (Hons) in Computer Science with First Class Honours (Top 1%) from Anglia Ruskin University.",
+          },
+        },
+      ],
+    },
   ];
   const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2)
     .replace(/</g, "\\u003c");
@@ -317,11 +459,13 @@ function renderJsonLd() {
 }
 
 function renderLlms() {
-  const selected = PROJECTS.map((project) => {
+  const formatProject = (project) => {
     const links = (project.externalLinks || []).map((link) => `${link.label}: ${link.url}`);
     const extra = links.length ? ` ${links.join("; ")}.` : "";
     return `- [${project.name}](${repoUrl(project)}): ${project.summary}${extra}`;
-  });
+  };
+  const featured = PROJECTS.filter((project) => project.featured).map(formatProject);
+  const supporting = PROJECTS.filter((project) => !project.featured).map(formatProject);
   const selectedNames = new Set(PROJECTS.map((project) => project.name.toLowerCase()));
   const more = REPOS
     .filter((repo) => !selectedNames.has(repo.name.toLowerCase()))
@@ -330,26 +474,27 @@ function renderLlms() {
   return `<!-- Generated by scripts/sync-selected-work.mjs; edit scripts/data.mjs or this generator, not this file. -->
 # Sepehr Mahmoudian
 
-> Berlin-based Senior AI Engineer with more than a decade of experience across
-> applied AI, research software and computational neuroscience. Work spans
-> domain-specific AI agents and custom harnesses, LLM/VLM evaluation,
-> traceability, knowledge graphs, Graph RAG, auditable AI and multimodal 3D
-> perception. GitHub member since 2014.
+> Senior Research Scientist in Berlin with more than ten years of work across
+> formal verification (Lean, SMT), computational neuroscience, and applied AI.
+> Builds domain-specific AI agents and custom harnesses, knowledge graphs,
+> Graph RAG, and evaluation tools for LLMs, VLMs, VLAs, world models, and
+> multimodal 3D systems. GitHub member since 2014.
 
 ## Focus
-Domain-specific AI agents and custom harnesses, LLM/VLM evaluation,
-AI traceability and observability, Langfuse,
-knowledge graphs, Graph RAG, Partial Information Decomposition (PID),
-information-theoretic representation analysis, computational neuroscience,
-robotics, multimodal 3D perception, data provenance, model validation, Rust and Python.
+Formal methods and verification (Lean, SMT), domain-specific AI agents and
+custom harnesses, LLM/VLM and world-model evaluation, AI traceability and
+observability (Langfuse), knowledge graphs, Graph RAG, Partial Information
+Decomposition (PID), information-theoretic representation analysis,
+computational neuroscience, robotics, multimodal 3D perception, data
+provenance, model validation, Rust and Python.
 
 ## Current research
-The PhD dissertation is in final preparation. Its core develops new mathematical
-PID analyses and information-theoretic methods for studying neural representations.
-A supporting research-software ecosystem includes Engram, a research-stage,
-domain-specific AI agent and custom harness for provenance-aware, closed-loop
-simulations of biophysical and functional neural models, alongside validation,
-perception and control tools for reproducible, auditable computational-neuroscience R&D.
+PhD dissertation at Technische Universität Darmstadt: "Partial Information
+Decomposition and Closed-Loop Simulation of Neural and Embodied Systems on
+Formally Verified Foundations." The thesis combines new PID theory and
+finite-sample bounds, Lean and SMT checks on selected mathematical results and
+protocol models, and reproducible neural/embodied simulation tools including
+Engram, pid-rs, NCP, and CREBAIN.
 
 ## Unlisted mural archive
 The animated mural system is intentionally omitted from the visible GitHub
@@ -359,7 +504,12 @@ profile and Pages homepage. Its complete archive remains directly accessible:
 - Twenty-five art directions: ${MURAL_ATLAS_URL}
 
 ## Selected work
-${selected.join("\n")}
+
+### Featured projects and datasets
+${featured.join("\n")}
+
+### Supporting tools and modules
+${supporting.join("\n")}
 
 ## Optional NCP compositions
 ${LOCAL_NCP.overview}
@@ -383,21 +533,33 @@ NCP repository and release status: ${LOCAL_NCP.guide}
 ## More repositories
 ${more.join("\n")}
 
+## Background
+- 2026–2027: Independent AI Engineer & PhD Candidate (Technische Universität Darmstadt & freelance contracts) — formal methods and verification (Lean, SMT), biophysical/functional neural models, Partial Information Decomposition (PID), closed-loop neural control, custom AI agent harnesses for domain-specific applications, world-model and Vision-Language-Action (VLA) evaluation, multimodal 3D perception, and auditable visualization.
+- 2026: Senior AI Engineer, Neural Frames UG (Berlin & Hamburg) — LLM/VLM and end-to-end pipeline evaluation, Langfuse run/result tracing, and associated Python evaluation and inference pipelines.
+- 2025–2026: AI Engineering Resident, Merantix AI Campus (Berlin) — generative media with 3D Gaussian splatting and diffusion models, confidential-computing smart contracts in Rust, and cloud infrastructure across Cloudflare, Google Cloud, and AWS.
+- 2024–2025: Senior AI Engineer, Vision Labs UG (Berlin & Hamburg) — direct startup-client AI delivery, prompt optimization and LLM evaluation/observability with DSPy and Langfuse, and Azure/GCP MLOps with CI/CD.
+- 2015–2024: Research Scientist / Associate across Freie Universität Berlin, Georg-August-Universität Göttingen, Goethe-Universität Frankfurt, Max Planck Institute for Dynamics and Self-Organization, and Forschungszentrum Jülich — large-scale C/C++/Python neural simulation, RAG workflows, PID/information theory, and reinforcement learning.
+- Education: PhD Candidate (Dr. rer. nat.), Technische Universität Darmstadt; MRes in Biosciences: Neuroscience (Distinction, Top 10%, CGPA 4.0/4.0), University College London; BSc (Hons) in Computer Science (First Class Honours, Top 1%, CGPA 4.0/4.0), Anglia Ruskin University.
+- Location & availability: Berlin-Brandenburg, Germany; available from May 2027; English (fluent), German (good), Persian (native).
+
 ## Research and writing
-- [[Re] Measures for investigating the contextual modulation of information transmission](https://doi.org/10.5281/zenodo.3885793): ReScience C 6(3), 2020; reproducibility repository: https://github.com/sepahead/mahmoudian-2020-rescience.
+- Linssen, N Babu, Mahmoudian, Rumpe, & Morrison (2026). NESTML 9.0.1 (peer-reviewed research software, credited contributor). https://doi.org/10.5281/zenodo.23758548
+- [[Re] Measures for investigating the contextual modulation of information transmission](https://doi.org/10.5281/zenodo.3885793): ReScience C 6(3), 2020 (peer-reviewed); reproducibility repository: https://github.com/sepahead/mahmoudian-2020-rescience.
+- [Passing the Message: Representation Transfer in Modular Balanced Networks](https://doi.org/10.3389/fncom.2019.00079): Frontiers in Computational Neuroscience 13, 79, 2019 (peer-reviewed).
+- Peer-reviewed research software (credited contributor): NEST 2.14.0 (https://doi.org/10.5281/zenodo.882971) and NEST 2.12.0 (https://doi.org/10.5281/zenodo.259534).
 - Google Scholar: https://scholar.google.com/citations?user=t3PSg8kAAAAJ
 - Substack: https://substack.com/@torusprime
 
 ## Curriculum vitae
 - Edition chooser: ${CV_URL}
-- English PDF: ${CV_EN_URL}
-- German PDF: ${CV_DE_URL}
+- English PDF (3-page public edition): ${CV_EN_URL}
+- German PDF (3-page public edition): ${CV_DE_URL}
 
-## Links
+## Links & contact
 - Web: ${SITE_URL}
 ${socials.join("\n")}
 - GitHub: https://github.com/sepahead
-- Email: mailto:sepmhn@gmail.com
+- Contact: sepmhn [at] gmail [dot] com (interactive reveal and copy at ${SITE_URL}#contact)
 `;
 }
 

@@ -1,29 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 395 150" width="395" height="150" role="img" aria-label="melkor (13 stars): Deterministic 3DGS conversion across PLY, SPZ and glTF, surfacing field provenance and numeric hazards. Source-only RC; no production binary.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 52" width="820" height="52" role="img" aria-label="melkor (13 stars): Validates and converts 3D Gaussian splats deterministically with loss logs.">
   <defs>
-    <radialGradient id="wash0" cx="8%" cy="0%" r="120%"><stop offset="0%" stop-color="#2a1608" stop-opacity="0.9"/><stop offset="60%" stop-color="#2a1608" stop-opacity="0"/></radialGradient>
+    <linearGradient id="wash0" x1="0%" y1="50%" x2="32%" y2="50%"><stop offset="0%" stop-color="#2a1608" stop-opacity="0.72"/><stop offset="100%" stop-color="#2a1608" stop-opacity="0"/></linearGradient>
   </defs>
   <style>
     .card       { fill: #0d1117; fill-opacity: 1; stroke: #ffffff; stroke-opacity: 0.09; stroke-width: 1; }
     .title      { font: 700 17px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .row-title  { font: 700 14px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .row-divider{ stroke: #ffffff; stroke-opacity: 0.10; stroke-width: 1; }
     .desc       { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9da7b3; }
     .badge      { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
     .chip       { fill: #0d1117; fill-opacity: 0.6; stroke-width: 1.3; }
     .chip-label { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .c0.title { fill: #fb923c; } .c0.rule { fill: #fb923c; } .c0.spine { stroke: #fb923c; } .c0.badge { fill: #fb923c; } .c0.chip { stroke: #fb923c; } .c0.chip-label { fill: #fb923c; } .c0.glyph-fill { fill: #fb923c; } .c0.glyph-stroke { stroke: #fb923c; }
+    .c0.title, .c0.row-title { fill: #fb923c; } .c0.rule { fill: #fb923c; } .c0.featured-card { stroke: #fb923c; stroke-opacity: 0.24; stroke-width: 1.15; } .c0.spine { stroke: #fb923c; } .c0.badge { fill: #fb923c; } .c0.chip { stroke: #fb923c; } .c0.chip-label { fill: #fb923c; } .c0.glyph-fill { fill: #fb923c; } .c0.glyph-stroke { stroke: #fb923c; }
     text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
   </style>
   <g class="card-group">
-    <rect x="1" y="0" width="393" height="150" rx="14" class="card"/>
-    <rect x="1" y="0" width="393" height="150" rx="14" fill="url(#wash0)" class="wash"/>
-    <path d="M2.5 14 v122" class="spine c0" stroke-width="4" stroke-linecap="round"/>
-    <text x="23" y="38" class="title c0" textLength="78" lengthAdjust="spacingAndGlyphs">melkor</text>
-    <rect x="23" y="46" width="34" height="2.5" rx="1.25" class="rule c0"/>
-    <polygon points="370.0,16.0 371.5,20.0 375.7,20.1 372.4,22.8 373.5,26.9 370.0,24.5 366.5,26.9 367.6,22.8 364.3,20.1 368.5,20.0" class="glyph-fill c0"/><text x="360" y="27" text-anchor="end" class="badge c0">13</text>
-    <text x="23" y="60" class="desc">Deterministic 3DGS conversion across PLY, SPZ and</text>
-    <text x="23" y="78" class="desc">glTF, surfacing field provenance and numeric</text>
-    <text x="23" y="96" class="desc">hazards. Source-only RC; no production binary.</text>
-    <g><rect x="23" y="110" width="74" height="22" rx="6" class="chip c0"/><text x="60" y="125" text-anchor="middle" class="chip-label c0">PLY/SPZ</text></g>
-    <g><rect x="105" y="110" width="98" height="22" rx="6" class="chip c0"/><text x="154" y="125" text-anchor="middle" class="chip-label c0">Inspection</text></g>
-    <g><rect x="211" y="110" width="98" height="22" rx="6" class="chip c0"/><text x="260" y="125" text-anchor="middle" class="chip-label c0">Provenance</text></g>
+    <rect x="2" y="2" width="816" height="48" rx="10" class="card"/>
+    <rect x="2" y="2" width="816" height="48" rx="10" fill="url(#wash0)" class="wash"/>
+    <path d="M3.75 11 v30" class="spine c0" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="22" y="30.5" class="row-title c0">melkor</text>
+    <line x1="134" y1="15" x2="134" y2="37" class="row-divider"/>
+    <text x="150" y="30" class="desc">Validates and converts 3D Gaussian splats deterministically with loss logs.</text>
+    <polygon points="794.0,20.5 795.4,24.1 799.2,24.3 796.2,26.7 797.2,30.4 794.0,28.3 790.8,30.4 791.8,26.7 788.8,24.3 792.6,24.1" class="glyph-fill c0"/><text x="784" y="30" text-anchor="end" class="badge c0">13</text>
   </g>
 </svg>

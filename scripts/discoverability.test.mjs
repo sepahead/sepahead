@@ -12,16 +12,16 @@ const MURAL_ATLAS_URL = `${MURAL_URL}atlas/`;
 const CV_EN_URL = `${CV_URL}Sepehr_Mahmoudian_CV_EN.pdf`;
 const CV_DE_URL = `${CV_URL}Sepehr_Mahmoudian_CV_DE.pdf`;
 const PERSON_ID = `${SITE_URL}#person`;
-const ROOT_TITLE = "Sepehr Mahmoudian — Senior AI Engineer in Berlin";
-const CV_TITLE = "Sepehr Mahmoudian CV / Lebenslauf — Senior AI Engineer, Berlin";
+const ROOT_TITLE = "Sepehr Mahmoudian — Senior Research Scientist in Berlin";
+const CV_TITLE = "Sepehr Mahmoudian CV / Lebenslauf — Senior Research Scientist, Berlin";
 const CV_FILES = [
   "Sepehr_Mahmoudian_CV_DE.pdf",
   "Sepehr_Mahmoudian_CV_EN.pdf",
 ];
 const HERO_LINES = [
-  "Domain-specific AI Agents · Custom Harnesses · LLM/VLM Evaluation",
-  "Knowledge Graphs · Graph RAG · Data Provenance · Model Validation",
-  "PID · Computational Neuroscience · Robotics · Multimodal 3D Perception",
+  "Formal Verification · Knowledge Graphs · Agent Harnesses",
+  "LLM/VLM Evaluation · World Models · Data Provenance",
+  "PID · Computational Neuroscience · Robotics · 3D",
 ];
 const HERO_CURSOR_X = HERO_LINES.map((line) => 40 + line.length * 11);
 
@@ -307,17 +307,19 @@ test("professional title and answer-engine topics remain synchronized", () => {
   assert.equal(elementText(homeHtml, "title"), ROOT_TITLE);
   assert.equal(metaContent(homeHtml, "property", "og:title"), ROOT_TITLE);
   assert.equal(metaContent(homeHtml, "name", "twitter:title"), ROOT_TITLE);
-  assert.match(homeHtml, /<span class="role">Senior AI Engineer<\/span>/);
+  assert.match(homeHtml, /<span class="role">Senior Research Scientist<\/span>/);
 
   const rootGraph = jsonLdDocuments(homeHtml)[0]["@graph"];
   const profile = rootGraph.find((entity) => entity["@type"] === "ProfilePage");
   const person = rootGraph.find((entity) => entity["@type"] === "Person");
   assert.equal(profile.name, ROOT_TITLE);
-  assert.equal(person.jobTitle, "Senior AI Engineer");
+  assert.equal(person.jobTitle, "Senior Research Scientist");
 
   const requiredTopics = [
+    "Formal methods and verification",
     "Domain-specific AI agents and custom harnesses",
     "LLM and VLM evaluation",
+    "World models",
     "AI traceability and observability",
     "Langfuse",
     "Knowledge graphs",
@@ -334,7 +336,7 @@ test("professional title and answer-engine topics remain synchronized", () => {
   assert.equal(elementText(cvHtml, "title"), CV_TITLE);
   assert.equal(metaContent(cvHtml, "property", "og:title"), CV_TITLE);
   assert.equal(metaContent(cvHtml, "name", "twitter:title"), CV_TITLE);
-  assert.match(llms, /Berlin-based Senior AI Engineer/);
+  assert.match(llms, /Senior Research Scientist in Berlin/);
   assert.match(llms, /## Current research/);
 
   for (const [name, content] of [
@@ -374,7 +376,7 @@ test("animated hero themes show only current, evidence-backed focus terms", () =
     }
     for (const stale of staleTerms) assert.ok(!hero.includes(stale), `${filename} retains ${stale}`);
 
-    assert.match(hero, /<title>Sepehr Mahmoudian — Senior AI Engineer, Berlin<\/title>/);
+    assert.match(hero, /<title>Sepehr Mahmoudian — Senior Research Scientist, Berlin<\/title>/);
     const description = hero.match(/<desc>([^<]+)<\/desc>/)?.[1] ?? "";
     for (const term of ["Partial Information Decomposition", "data provenance", "model validation"]) {
       assert.ok(description.toLowerCase().includes(term.toLowerCase()), `${filename} description omits ${term}`);
@@ -450,6 +452,52 @@ test("Melkor copy is deterministic-conversion focused and carries release bounda
     assert.ok(mentions.length, `${name} omits Melkor`);
     assert.doesNotMatch(mentions.join("\n"), /\b(?:CPU|GPU)\b/i, `${name} markets Melkor by processor class`);
   }
+});
+
+test("Selected work highlights the six CV flagship projects and datasets ahead of supporting tools", () => {
+  const featured = PROJECTS.filter((project) => project.featured).map((project) => project.slug);
+  const supporting = PROJECTS.filter((project) => !project.featured).map((project) => project.slug);
+  assert.deepEqual(featured, ["engram", "pid-rs", "ncp", "crebain", "cobot-atlas", "relief-atlas"]);
+  assert.deepEqual(supporting, ["prisoma", "manwe", "melkor", "galadriel", "cortexel", "haldir"]);
+  for (const slug of featured) {
+    assert.match(readme, new RegExp(`work-card-${slug}-light\\.svg" width="400" height="152"`));
+  }
+  for (const slug of supporting) {
+    assert.match(readme, new RegExp(`work-card-${slug}-light\\.svg" width="820" height="52"`));
+  }
+  for (const project of PROJECTS) {
+    for (const theme of ["dark", "light"]) {
+      const card = read(`assets/work-card-${project.slug}-${theme}.svg`);
+      const lines = [...card.matchAll(/<text\b[^>]*class="desc">([\s\S]*?)<\/text>/g)]
+        .map((match) => match[1].replace(/<[^>]+>/g, ""));
+      assert.ok(lines.length >= 1 && lines.length <= (project.featured ? 3 : 1), `${project.slug} (${theme}) wrapped unexpectedly`);
+      assert.ok(!lines.some((line) => line.includes("…")), `${project.slug} (${theme}) truncated description`);
+      assert.equal(lines.join(" "), project.desc);
+    }
+  }
+});
+
+test("public surfaces keep email spam-protected and welcome answer-engine crawlers", () => {
+  const rawEmail = ["sepmhn", "gmail.com"].join("@");
+  const robots = read("docs/robots.txt");
+  for (const bot of ["Googlebot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot", "Google-Extended"]) {
+    assert.ok(robots.includes(bot), `robots.txt omits ${bot}`);
+  }
+  assert.ok(robots.includes(`Sitemap: ${SITE_URL}sitemap.xml`));
+
+  for (const [name, content] of [
+    ["home", homeHtml],
+    ["CV chooser", cvHtml],
+    ["llms.txt", llms],
+    ["README", readme],
+    ["connect dark", read("assets/connect-dark.svg")],
+    ["connect light", read("assets/connect-light.svg")],
+  ]) {
+    assert.ok(!content.includes(rawEmail), `${name} exposes a raw harvestable email address`);
+    assert.doesNotMatch(content, /mailto:/i, `${name} exposes a raw harvestable mailto link`);
+  }
+  assert.match(homeHtml, /id="reveal-email"/);
+  assert.match(homeHtml, /"@type": "FAQPage"/);
 });
 
 test("public raw textual and attribute surfaces contain no German mobile number", () => {

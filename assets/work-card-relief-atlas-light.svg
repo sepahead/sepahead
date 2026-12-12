@@ -1,36 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 395 150" width="395" height="150" role="img" aria-label="relief-atlas (dataset): Python pipeline and 10,079-item prompt catalog for disaster-relief 3D assets; 125 GLBs are currently public.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 395 150" width="395" height="150" role="img" aria-label="relief-atlas (dataset): Policy-screened, quality-checked 3D asset pipeline for disaster-relief scenes: 10,079 prompts and 125 public GLB meshes.">
   <defs>
     <radialGradient id="wash0" cx="8%" cy="0%" r="120%"><stop offset="0%" stop-color="#2a0a12" stop-opacity="0.9"/><stop offset="60%" stop-color="#2a0a12" stop-opacity="0"/></radialGradient>
   </defs>
   <style>
     .card       { fill: #0d1117; fill-opacity: 1; stroke: #ffffff; stroke-opacity: 0.09; stroke-width: 1; }
     .title      { font: 700 17px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .row-title  { font: 700 14px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .row-divider{ stroke: #ffffff; stroke-opacity: 0.10; stroke-width: 1; }
     .desc       { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9da7b3; }
     .badge      { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
     .chip       { fill: #0d1117; fill-opacity: 0.6; stroke-width: 1.3; }
     .chip-label { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .c0.title { fill: #fb7185; } .c0.rule { fill: #fb7185; } .c0.spine { stroke: #fb7185; } .c0.badge { fill: #fb7185; } .c0.chip { stroke: #fb7185; } .c0.chip-label { fill: #fb7185; } .c0.glyph-fill { fill: #fb7185; } .c0.glyph-stroke { stroke: #fb7185; }
+    .c0.title, .c0.row-title { fill: #fb7185; } .c0.rule { fill: #fb7185; } .c0.featured-card { stroke: #fb7185; stroke-opacity: 0.24; stroke-width: 1.15; } .c0.spine { stroke: #fb7185; } .c0.badge { fill: #fb7185; } .c0.chip { stroke: #fb7185; } .c0.chip-label { fill: #fb7185; } .c0.glyph-fill { fill: #fb7185; } .c0.glyph-stroke { stroke: #fb7185; }
     text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
     text { stroke: #ffffff; }
       .card { fill: #ffffff; fill-opacity: 1; stroke: #0b1f2a; stroke-opacity: 0.1; }
+      .row-divider { stroke: #0b1f2a; stroke-opacity: 0.12; }
       /* The accent wash is a dark-mode bloom; on white it only muddies the
          card, so hide it entirely in light mode (the accent spine + title
          carry the colour there). */
       .wash { display: none; }
       .desc { fill: #57606a; }
       .chip { fill: #ffffff; fill-opacity: 0.7; }
-      .c0.title { fill: #e11d48; } .c0.rule { fill: #e11d48; } .c0.spine { stroke: #e11d48; } .c0.badge { fill: #e11d48; } .c0.chip { stroke: #e11d48; } .c0.chip-label { fill: #e11d48; } .c0.glyph-fill { fill: #e11d48; } .c0.glyph-stroke { stroke: #e11d48; }
+      .c0.title, .c0.row-title { fill: #e11d48; } .c0.rule { fill: #e11d48; } .c0.featured-card { stroke: #e11d48; stroke-opacity: 0.24; stroke-width: 1.15; } .c0.spine { stroke: #e11d48; } .c0.badge { fill: #e11d48; } .c0.chip { stroke: #e11d48; } .c0.chip-label { fill: #e11d48; } .c0.glyph-fill { fill: #e11d48; } .c0.glyph-stroke { stroke: #e11d48; }
   </style>
   <g class="card-group">
-    <rect x="1" y="0" width="393" height="150" rx="14" class="card"/>
+    <rect x="1" y="0" width="393" height="150" rx="14" class="card featured-card c0"/>
     <rect x="1" y="0" width="393" height="150" rx="14" fill="url(#wash0)" class="wash"/>
     <path d="M2.5 14 v122" class="spine c0" stroke-width="4" stroke-linecap="round"/>
     <text x="23" y="38" class="title c0" textLength="156" lengthAdjust="spacingAndGlyphs">relief-atlas</text>
     <rect x="23" y="46" width="34" height="2.5" rx="1.25" class="rule c0"/>
     <polygon points="369.0,16.5 373.6,18.9 369.0,21.3 364.4,18.9" class="glyph-fill glyph-stroke c0" fill-opacity="0.18" stroke-width="1" stroke-linejoin="round"/><polygon points="369.0,19.6 373.6,22.0 369.0,24.4 364.4,22.0" class="glyph-fill glyph-stroke c0" fill-opacity="0.28" stroke-width="1" stroke-linejoin="round"/><polygon points="369.0,22.7 373.6,25.1 369.0,27.5 364.4,25.1" class="glyph-fill glyph-stroke c0" fill-opacity="0.42" stroke-width="1" stroke-linejoin="round"/><text x="360" y="27" text-anchor="end" class="badge c0">dataset</text>
-    <text x="23" y="60" class="desc">Python pipeline and 10,079-item prompt catalog</text>
-    <text x="23" y="78" class="desc">for disaster-relief 3D assets; 125 GLBs are</text>
-    <text x="23" y="96" class="desc">currently public.</text>
+    <text x="23" y="63" class="desc">Policy-screened, quality-checked 3D asset</text>
+    <text x="23" y="80" class="desc">pipeline for disaster-relief scenes: 10,079</text>
+    <text x="23" y="97" class="desc">prompts and 125 public GLB meshes.</text>
     <g><rect x="23" y="110" width="66" height="22" rx="6" class="chip c0"/><text x="56" y="125" text-anchor="middle" class="chip-label c0">Python</text></g>
+    <g><rect x="97" y="110" width="90" height="22" rx="6" class="chip c0"/><text x="142" y="125" text-anchor="middle" class="chip-label c0">3D Assets</text></g>
+    <g><rect x="195" y="110" width="50" height="22" rx="6" class="chip c0"/><text x="220" y="125" text-anchor="middle" class="chip-label c0">glTF</text></g>
   </g>
 </svg>

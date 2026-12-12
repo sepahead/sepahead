@@ -30,11 +30,12 @@ const [flowD, flowL] = PALETTE.flow;
 const panelD = PALETTE.panel.dark;
 const panelL = PALETTE.panel.light;
 
-// Email shown as a command. The address segments are split so '@' and '.' take
-// the accent; everything else is ink. Real mailto is separate, in the README.
+// Email shown visually in the SVG via split tspan segments and numeric entities
+// so no raw harvestable email string appears in SVG source or aria attributes.
 const PROMPT = "❯ "; // ❯ + nbsp
-const EMAIL_PLAIN = PROMPT + "mail sepmhn@gmail.com";
-const cursorX = X + charLen(EMAIL_PLAIN, 16, 0) + 6;
+const EMAIL_PARTS = ["sepmhn", "gmail", "com"];
+const EMAIL_LEN = PROMPT.length + "mail ".length + EMAIL_PARTS.join(".").length;
+const cursorX = X + charLen("x".repeat(EMAIL_LEN), 16, 0) + 6;
 
 // Comms rail with a single travelling packet (flow dash grammar).
 const railY = 116;
@@ -45,7 +46,7 @@ const sweepFwd = sweepDefs("sweepFwd", {
   x1from: -120, x1to: RIGHT, x2from: 0, x2to: RIGHT + 120, color: pinkD, dur: "3.6s",
 });
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Open channel: reach me at sepmhn@gmail.com; always open to interesting problems.">
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Open channel: reach me via sepmhn [at] gmail [dot] com or sepahead.github.io/sepahead/#contact">
   <title>Open channel</title>
   <defs>
     ${sweepFwd}
@@ -89,7 +90,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
   <text x="${X}" y="34" class="cap">// OPEN CHANNEL // REACH ME</text>
 
   <text x="${X}" y="76">
-    <tspan class="prompt">${escapeXML(PROMPT)}</tspan><tspan class="cmd">mail </tspan><tspan class="addr">sepmhn</tspan><tspan class="at">@</tspan><tspan class="addr">gmail</tspan><tspan class="at">.</tspan><tspan class="addr">com</tspan>
+    <tspan class="prompt">${escapeXML(PROMPT)}</tspan><tspan class="cmd">mail </tspan><tspan class="addr">${EMAIL_PARTS[0]}</tspan><tspan class="at">&#64;</tspan><tspan class="addr">${EMAIL_PARTS[1]}</tspan><tspan class="at">&#46;</tspan><tspan class="addr">${EMAIL_PARTS[2]}</tspan>
   </text>
   <rect x="${cursorX.toFixed(0)}" y="63" width="9" height="17" rx="1" class="cursor"/>
 

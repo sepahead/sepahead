@@ -158,13 +158,21 @@ const PAD_X = 1;
 const SVG_W = CARD_W + 2 * PAD_X; // 395
 const SVG_H = CARD_H;             // 150
 
+// Compact single-line horizontal row geometry for supporting tools & modules.
+const ROW_W = 816;
+const ROW_H = 48;
+const ROW_PAD_X = 2;
+const ROW_PAD_Y = 2;
+const ROW_SVG_W = ROW_W + 2 * ROW_PAD_X; // 820
+const ROW_SVG_H = ROW_H + 2 * ROW_PAD_Y; // 52
+
 // Card interior metrics (unchanged from the original combined panel).
 const SPINE_W = 4;       // accent spine down the left edge
 const PADL = 22;         // left padding (text start)
 const PADR = 18;         // right padding
 const TITLE_Y = 38;      // title baseline within card
-const DESC_TOP = 60;     // first description line baseline within card
-const DESC_LH = 18;      // description line-height
+const DESC_TOP = 63;     // first description line baseline within card
+const DESC_LH = 17;      // description line-height
 const DESC_PX = 7.2;     // px width of one description char at 12px mono (measured)
 const CHIP_H = 22;
 const CHIP_BOTTOM = 22;  // gap from card bottom to chip baseline area
@@ -363,7 +371,7 @@ function buildCard(p) {
     : "";
 
   const body = `  <g class="card-group">
-    <rect x="${x}" y="${y}" width="${CARD_W}" height="${CARD_H}" rx="14" class="card"/>
+    <rect x="${x}" y="${y}" width="${CARD_W}" height="${CARD_H}" rx="14" class="card featured-card ${cls}"/>
     <rect x="${x}" y="${y}" width="${CARD_W}" height="${CARD_H}" rx="14" fill="url(#${gid})" class="wash"/>${sheenWash}
     ${spine}
     ${title}
@@ -373,7 +381,59 @@ function buildCard(p) {
     ${chips}${dl ? `\n    ${dl}` : ""}
   </g>`;
 
-  return { gradDef, body };
+  return { gradDef, body, width: SVG_W, height: SVG_H };
+}
+
+// ---------------------------------------------------------------------------
+// Build one compact full-width horizontal row for supporting tools & modules.
+// Mirrors the CV's two-tier hierarchy: featured projects take full hero cards,
+// while supporting modules sit cleanly underneath as crisp one-line rows.
+// ---------------------------------------------------------------------------
+function buildCompactRow(p) {
+  const x = ROW_PAD_X;
+  const y = ROW_PAD_Y;
+  const cls = "c0";
+  const gid = "wash0";
+  const gradDef =
+    `<linearGradient id="${gid}" x1="0%" y1="50%" x2="32%" y2="50%">` +
+      `<stop offset="0%" stop-color="${p.grad}" stop-opacity="0.72"/>` +
+      `<stop offset="100%" stop-color="${p.grad}" stop-opacity="0"/></linearGradient>`;
+
+  let badge = "";
+  const bx = x + ROW_W - 18;
+  const midY = y + ROW_H / 2;
+  if (p.private) {
+    badge =
+      lock(bx - 11, midY - 6, 0.75, cls) +
+      `<text x="${bx - 16}" y="${midY + 4}" text-anchor="end" class="badge ${cls}">private</text>`;
+  } else if (p.phase) {
+    badge =
+      `<circle cx="${bx - 8}" cy="${midY}" r="4.5" fill="none" stroke-width="1.4" class="glyph-stroke ${cls}"/>` +
+      `<circle cx="${bx - 8}" cy="${midY}" r="1.5" class="glyph-fill ${cls}"/>` +
+      `<text x="${bx - 19}" y="${midY + 4}" text-anchor="end" class="badge ${cls}">${escapeXML(p.phase)}</text>`;
+  } else if (p.stars != null) {
+    badge =
+      star(bx - 6, midY, 5.5, cls) +
+      `<text x="${bx - 16}" y="${midY + 4}" text-anchor="end" class="badge ${cls}">${p.stars}</text>`;
+  }
+
+  const spine = `<path d="M${x + 1.75} ${y + 9} v${ROW_H - 18}" class="spine ${cls}" stroke-width="3.5" stroke-linecap="round"/>`;
+  const title = `<text x="${x + 20}" y="${midY + 4.5}" class="row-title ${cls}">${escapeXML(p.name)}</text>`;
+  const divider = `<line x1="${x + 132}" y1="${y + 13}" x2="${x + 132}" y2="${y + ROW_H - 13}" class="row-divider"/>`;
+  const lines = wrap(p.desc, 566, 1);
+  const desc = `<text x="${x + 148}" y="${midY + 4}" class="desc">${richDesc(lines[0])}</text>`;
+
+  const body = `  <g class="card-group">
+    <rect x="${x}" y="${y}" width="${ROW_W}" height="${ROW_H}" rx="10" class="card"/>
+    <rect x="${x}" y="${y}" width="${ROW_W}" height="${ROW_H}" rx="10" fill="url(#${gid})" class="wash"/>
+    ${spine}
+    ${title}
+    ${divider}
+    ${desc}
+    ${badge}
+  </g>`;
+
+  return { gradDef, body, width: ROW_SVG_W, height: ROW_SVG_H };
 }
 
 // ---------------------------------------------------------------------------
@@ -382,14 +442,16 @@ function buildCard(p) {
 // ---------------------------------------------------------------------------
 function accentRules(p) {
   const dark = (
-    `.c0.title { fill: ${p.hint || p.accent}; } .c0.rule { fill: ${p.accent}; } ` +
+    `.c0.title, .c0.row-title { fill: ${p.hint || p.accent}; } .c0.rule { fill: ${p.accent}; } ` +
+    `.c0.featured-card { stroke: ${p.accent}; stroke-opacity: 0.24; stroke-width: 1.15; } ` +
     `.c0.spine { stroke: ${p.accent}; } .c0.badge { fill: ${p.accent}; } ` +
     `.c0.chip { stroke: ${p.accent}; } .c0.chip-label { fill: ${p.accent}; } ` +
     `.c0.glyph-fill { fill: ${p.accent}; } .c0.glyph-stroke { stroke: ${p.accent}; }` +
     (p.hint ? ` .spine-light { display: none; }` : "")
   );
   const light = (
-    `.c0.title { fill: ${p.hintLight || p.light}; } .c0.rule { fill: ${p.light}; } ` +
+    `.c0.title, .c0.row-title { fill: ${p.hintLight || p.light}; } .c0.rule { fill: ${p.light}; } ` +
+    `.c0.featured-card { stroke: ${p.light}; stroke-opacity: 0.24; stroke-width: 1.15; } ` +
     `.c0.spine { stroke: ${p.light}; } .c0.badge { fill: ${p.light}; } ` +
     `.c0.chip { stroke: ${p.light}; } .c0.chip-label { fill: ${p.light}; } ` +
     `.c0.glyph-fill { fill: ${p.light}; } .c0.glyph-stroke { stroke: ${p.light}; }` +
@@ -404,7 +466,7 @@ function accentRules(p) {
 mkdirSync(ASSETS_DIR, { recursive: true });
 
 for (const p of projects) {
-  const { gradDef, body } = buildCard(p);
+  const { gradDef, body, width, height } = p.featured ? buildCard(p) : buildCompactRow(p);
   const { dark, light } = accentRules(p);
 
   const status = p.private
@@ -418,7 +480,7 @@ for (const p of projects) {
           : "";
   const aria = `${p.name}${status ? ` (${status})` : ""}: ${p.desc}`;
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SVG_W} ${SVG_H}" width="${SVG_W}" height="${SVG_H}" role="img" aria-label="${escapeXML(aria)}">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${escapeXML(aria)}">
   <defs>
     ${gradDef}
   </defs>
@@ -426,6 +488,8 @@ for (const p of projects) {
     :root { color-scheme: light dark; }
     .card       { fill: #0d1117; fill-opacity: 1; stroke: #ffffff; stroke-opacity: 0.09; stroke-width: 1; }
     .title      { font: 700 17px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .row-title  { font: 700 14px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .row-divider{ stroke: #ffffff; stroke-opacity: 0.10; stroke-width: 1; }
     .desc       { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9da7b3; }
     .badge      { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
     .chip       { fill: #0d1117; fill-opacity: 0.6; stroke-width: 1.3; }
@@ -435,6 +499,7 @@ for (const p of projects) {
     @media (prefers-color-scheme: light) {
       text { stroke: #ffffff; }
       .card { fill: #ffffff; fill-opacity: 1; stroke: #0b1f2a; stroke-opacity: 0.1; }
+      .row-divider { stroke: #0b1f2a; stroke-opacity: 0.12; }
       /* The accent wash is a dark-mode bloom; on white it only muddies the
          card, so hide it entirely in light mode (the accent spine + title
          carry the colour there). */
