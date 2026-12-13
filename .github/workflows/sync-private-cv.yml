@@ -78,6 +78,7 @@ jobs:
             lmodern \
             poppler-utils \
             tesseract-ocr \
+            tex-gyre \
             texlive-fonts-extra \
             texlive-fonts-recommended \
             texlive-lang-german \
