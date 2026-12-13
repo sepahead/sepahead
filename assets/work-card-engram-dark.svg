@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 395 150" width="395" height="150" role="img" aria-label="engram (research): Turns papers into a knowledge graph and NEST/NESTML models with budgeted healing. Public source pending.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 395 150" width="395" height="150" role="img" aria-label="engram (research): Agentic system for neuroscientists: maps papers to NEST/NESTML, flags and deduces unknowns, self-heals. Public source pending.">
   <defs>
-    <radialGradient id="wash0" cx="100%" cy="100%" r="120%"><stop offset="0%" stop-color="#1c2530" stop-opacity="0.9"/><stop offset="60%" stop-color="#1c2530" stop-opacity="0"/></radialGradient><linearGradient id="spine0" gradientUnits="userSpaceOnUse" x1="2.5" y1="14" x2="2.5" y2="136"><stop offset="0%" stop-color="#aeb8c4"/><stop offset="100%" stop-color="#dfe7ee"/></linearGradient><linearGradient id="spine0L" gradientUnits="userSpaceOnUse" x1="2.5" y1="14" x2="2.5" y2="136"><stop offset="0%" stop-color="#5b6672"/><stop offset="100%" stop-color="#5b6672"/></linearGradient><radialGradient id="wash1" cx="8%" cy="0%" r="120%"><stop offset="0%" stop-color="#dfe7ee" stop-opacity="0.16"/><stop offset="55%" stop-color="#dfe7ee" stop-opacity="0"/></radialGradient>
+    <radialGradient id="wash0" cx="100%" cy="100%" r="120%"><stop offset="0%" stop-color="#112832" stop-opacity="0.9"/><stop offset="60%" stop-color="#112832" stop-opacity="0"/></radialGradient><linearGradient id="spine0" gradientUnits="userSpaceOnUse" x1="2.5" y1="14" x2="2.5" y2="136"><stop offset="0%" stop-color="#48b2c4"/><stop offset="100%" stop-color="#86d5e3"/></linearGradient><linearGradient id="spine0L" gradientUnits="userSpaceOnUse" x1="2.5" y1="14" x2="2.5" y2="136"><stop offset="0%" stop-color="#1e5f74"/><stop offset="100%" stop-color="#1e5f74"/></linearGradient><radialGradient id="wash1" cx="8%" cy="0%" r="120%"><stop offset="0%" stop-color="#86d5e3" stop-opacity="0.16"/><stop offset="55%" stop-color="#86d5e3" stop-opacity="0"/></radialGradient>
   </defs>
   <style>
     .card       { fill: #0d1117; fill-opacity: 1; stroke: #ffffff; stroke-opacity: 0.09; stroke-width: 1; }
@@ -10,8 +10,8 @@
     .desc       { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9da7b3; }
     .badge      { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
     .chip       { fill: #0d1117; fill-opacity: 0.6; stroke-width: 1.3; }
-    .chip-label { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .c0.title, .c0.row-title { fill: #dfe7ee; } .c0.rule { fill: #aeb8c4; } .c0.featured-card { stroke: #aeb8c4; stroke-opacity: 0.24; stroke-width: 1.15; } .c0.spine { stroke: #aeb8c4; } .c0.badge { fill: #aeb8c4; } .c0.chip { stroke: #aeb8c4; } .c0.chip-label { fill: #aeb8c4; } .c0.glyph-fill { fill: #aeb8c4; } .c0.glyph-stroke { stroke: #aeb8c4; } .spine-light { display: none; }
+    .chip-label { font: 600 9.6px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .c0.title, .c0.row-title { fill: #86d5e3; } .c0.rule { fill: #48b2c4; } .c0.featured-card { stroke: #48b2c4; stroke-opacity: 0.24; stroke-width: 1.15; } .c0.spine { stroke: #48b2c4; } .c0.badge { fill: #48b2c4; } .c0.chip { stroke: #48b2c4; } .c0.chip-label { fill: #48b2c4; } .c0.glyph-fill { fill: #48b2c4; } .c0.glyph-stroke { stroke: #48b2c4; } .spine-light { display: none; }
     text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
   </style>
   <g class="card-group">
@@ -23,11 +23,11 @@
     <text x="23" y="38" class="title c0" textLength="78" lengthAdjust="spacingAndGlyphs">engram</text>
     <rect x="23" y="46" width="34" height="2.5" rx="1.25" class="rule c0"/>
     <circle cx="366" cy="22" r="5" fill="none" stroke-width="1.4" class="glyph-stroke c0"/><circle cx="366" cy="22" r="1.6" class="glyph-fill c0"/><text x="355" y="27" text-anchor="end" class="badge c0">research</text>
-    <text x="23" y="63" class="desc">Turns papers into a knowledge graph and</text>
-    <text x="23" y="80" class="desc">NEST/NESTML models with budgeted healing. Public</text>
-    <text x="23" y="97" class="desc">source pending.</text>
-    <g><rect x="23" y="110" width="82" height="22" rx="6" class="chip c0"/><text x="64" y="125" text-anchor="middle" class="chip-label c0">AI Agent</text></g>
-    <g><rect x="113" y="110" width="50" height="22" rx="6" class="chip c0"/><text x="138" y="125" text-anchor="middle" class="chip-label c0">NEST</text></g>
-    <g><rect x="171" y="110" width="138" height="22" rx="6" class="chip c0"/><text x="240" y="125" text-anchor="middle" class="chip-label c0">Knowledge Graph</text></g>
+    <text x="23" y="63" class="desc">Agentic system for neuroscientists: maps papers</text>
+    <text x="23" y="80" class="desc">to NEST/NESTML, flags and deduces unknowns,</text>
+    <text x="23" y="97" class="desc">self-heals. Public source pending.</text>
+    <g><rect x="23" y="110" width="68" height="22" rx="6" class="chip c0"/><text x="57" y="124.5" text-anchor="middle" class="chip-label c0">Agentic AI</text></g>
+    <g><rect x="96" y="110" width="109" height="22" rx="6" class="chip c0"/><text x="150.5" y="124.5" text-anchor="middle" class="chip-label c0">Agentic Workflows</text></g>
+    <g><rect x="210" y="110" width="103" height="22" rx="6" class="chip c0"/><text x="261.5" y="124.5" text-anchor="middle" class="chip-label c0">Knowledge Graphs</text></g>
   </g>
 </svg>

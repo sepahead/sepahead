@@ -29,7 +29,7 @@ jobs:
   build:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
 
     steps:
       - name: Check out the private CV source read-only
@@ -100,13 +100,13 @@ jobs:
         run: |
           release_dir="${RUNNER_TEMP}/cv-release-web"
           mkdir "$release_dir"
-          cp main_en_web.pdf "${release_dir}/Sepehr_Mahmoudian_CV_EN.pdf"
-          cp main_de_web.pdf "${release_dir}/Sepehr_Mahmoudian_CV_DE.pdf"
+          cp 001_Sepehr_Mahmoudian_CV_EN_Web.pdf "${release_dir}/001_Sepehr_Mahmoudian_CV_EN.pdf"
+          cp 001_Sepehr_Mahmoudian_CV_DE_Web.pdf "${release_dir}/001_Sepehr_Mahmoudian_CV_DE.pdf"
           (
             cd "$release_dir"
             sha256sum \
-              Sepehr_Mahmoudian_CV_EN.pdf \
-              Sepehr_Mahmoudian_CV_DE.pdf > SHA256SUMS
+              001_Sepehr_Mahmoudian_CV_EN.pdf \
+              001_Sepehr_Mahmoudian_CV_DE.pdf > SHA256SUMS
           )
           python3 scripts/verify_web_artifact.py "$release_dir"
 
@@ -149,17 +149,17 @@ jobs:
       - name: Publish only the verified public PDFs
         run: |
           mkdir -p public-site/docs/cv
-          cp release/Sepehr_Mahmoudian_CV_EN.pdf \
-            public-site/docs/cv/Sepehr_Mahmoudian_CV_EN.pdf
-          cp release/Sepehr_Mahmoudian_CV_DE.pdf \
-            public-site/docs/cv/Sepehr_Mahmoudian_CV_DE.pdf
+          cp release/001_Sepehr_Mahmoudian_CV_EN.pdf \
+            public-site/docs/cv/001_Sepehr_Mahmoudian_CV_EN.pdf
+          cp release/001_Sepehr_Mahmoudian_CV_DE.pdf \
+            public-site/docs/cv/001_Sepehr_Mahmoudian_CV_DE.pdf
 
           cd public-site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add \
-            docs/cv/Sepehr_Mahmoudian_CV_EN.pdf \
-            docs/cv/Sepehr_Mahmoudian_CV_DE.pdf
+            docs/cv/001_Sepehr_Mahmoudian_CV_EN.pdf \
+            docs/cv/001_Sepehr_Mahmoudian_CV_DE.pdf
 
           if git diff --cached --quiet; then
             echo "The published web CVs are already current."
@@ -203,10 +203,10 @@ jobs:
           }
 
           check_live_pdf \
-            release/Sepehr_Mahmoudian_CV_EN.pdf \
-            https://sepahead.github.io/sepahead/cv/Sepehr_Mahmoudian_CV_EN.pdf \
+            release/001_Sepehr_Mahmoudian_CV_EN.pdf \
+            https://sepahead.github.io/sepahead/cv/001_Sepehr_Mahmoudian_CV_EN.pdf \
             live-en.pdf
           check_live_pdf \
-            release/Sepehr_Mahmoudian_CV_DE.pdf \
-            https://sepahead.github.io/sepahead/cv/Sepehr_Mahmoudian_CV_DE.pdf \
+            release/001_Sepehr_Mahmoudian_CV_DE.pdf \
+            https://sepahead.github.io/sepahead/cv/001_Sepehr_Mahmoudian_CV_DE.pdf \
             live-de.pdf

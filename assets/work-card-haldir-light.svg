@@ -10,7 +10,7 @@
     .desc       { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9da7b3; }
     .badge      { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
     .chip       { fill: #0d1117; fill-opacity: 0.6; stroke-width: 1.3; }
-    .chip-label { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .chip-label { font: 600 9.6px ui-monospace, SFMono-Regular, Menlo, monospace; }
     .c0.title, .c0.row-title { fill: #2dd4bf; } .c0.rule { fill: #2dd4bf; } .c0.featured-card { stroke: #2dd4bf; stroke-opacity: 0.24; stroke-width: 1.15; } .c0.spine { stroke: #2dd4bf; } .c0.badge { fill: #2dd4bf; } .c0.chip { stroke: #2dd4bf; } .c0.chip-label { fill: #2dd4bf; } .c0.glyph-fill { fill: #2dd4bf; } .c0.glyph-stroke { stroke: #2dd4bf; }
     text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
     text { stroke: #ffffff; }

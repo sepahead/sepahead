@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 52" width="820" height="52" role="img" aria-label="galadriel (8 stars): Flags cross-sensor disagreement or tampering while holding zero control.">
   <defs>
-    <linearGradient id="wash0" x1="0%" y1="50%" x2="32%" y2="50%"><stop offset="0%" stop-color="#2a0a0a" stop-opacity="0.72"/><stop offset="100%" stop-color="#2a0a0a" stop-opacity="0"/></linearGradient>
+    <linearGradient id="wash0" x1="0%" y1="50%" x2="32%" y2="50%"><stop offset="0%" stop-color="#2c2208" stop-opacity="0.72"/><stop offset="100%" stop-color="#2c2208" stop-opacity="0"/></linearGradient>
   </defs>
   <style>
     .card       { fill: #0d1117; fill-opacity: 1; stroke: #ffffff; stroke-opacity: 0.09; stroke-width: 1; }
@@ -10,8 +10,8 @@
     .desc       { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9da7b3; }
     .badge      { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
     .chip       { fill: #0d1117; fill-opacity: 0.6; stroke-width: 1.3; }
-    .chip-label { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .c0.title, .c0.row-title { fill: #ef4444; } .c0.rule { fill: #ef4444; } .c0.featured-card { stroke: #ef4444; stroke-opacity: 0.24; stroke-width: 1.15; } .c0.spine { stroke: #ef4444; } .c0.badge { fill: #ef4444; } .c0.chip { stroke: #ef4444; } .c0.chip-label { fill: #ef4444; } .c0.glyph-fill { fill: #ef4444; } .c0.glyph-stroke { stroke: #ef4444; }
+    .chip-label { font: 600 9.6px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .c0.title, .c0.row-title { fill: #eab308; } .c0.rule { fill: #eab308; } .c0.featured-card { stroke: #eab308; stroke-opacity: 0.24; stroke-width: 1.15; } .c0.spine { stroke: #eab308; } .c0.badge { fill: #eab308; } .c0.chip { stroke: #eab308; } .c0.chip-label { fill: #eab308; } .c0.glyph-fill { fill: #eab308; } .c0.glyph-stroke { stroke: #eab308; }
     text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
   </style>
   <g class="card-group">

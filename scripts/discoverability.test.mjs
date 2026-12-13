@@ -9,14 +9,14 @@ const SITE_URL = "https://sepahead.github.io/sepahead/";
 const CV_URL = `${SITE_URL}cv/`;
 const MURAL_URL = `${SITE_URL}mural/`;
 const MURAL_ATLAS_URL = `${MURAL_URL}atlas/`;
-const CV_EN_URL = `${CV_URL}Sepehr_Mahmoudian_CV_EN.pdf`;
-const CV_DE_URL = `${CV_URL}Sepehr_Mahmoudian_CV_DE.pdf`;
+const CV_EN_URL = `${CV_URL}001_Sepehr_Mahmoudian_CV_EN.pdf`;
+const CV_DE_URL = `${CV_URL}001_Sepehr_Mahmoudian_CV_DE.pdf`;
 const PERSON_ID = `${SITE_URL}#person`;
 const ROOT_TITLE = "Sepehr Mahmoudian — Senior Research Scientist in Berlin";
 const CV_TITLE = "Sepehr Mahmoudian CV / Lebenslauf — Senior Research Scientist, Berlin";
 const CV_FILES = [
-  "Sepehr_Mahmoudian_CV_DE.pdf",
-  "Sepehr_Mahmoudian_CV_EN.pdf",
+  "001_Sepehr_Mahmoudian_CV_DE.pdf",
+  "001_Sepehr_Mahmoudian_CV_EN.pdf",
 ];
 const HERO_LINES = [
   "Formal Verification · Knowledge Graphs · Agent Harnesses",
@@ -240,7 +240,7 @@ test("public CV directory is a closed set of regular files with no private artif
   const entries = readdirSync(cvDirectory, { withFileTypes: true })
     .sort((left, right) => left.name.localeCompare(right.name));
 
-  assert.deepEqual(entries.map((entry) => entry.name), ["index.html", ...CV_FILES]);
+  assert.deepEqual(entries.map((entry) => entry.name), [...CV_FILES, "index.html"].sort((a, b) => a.localeCompare(b)));
   for (const entry of entries) {
     const details = lstatSync(new URL(entry.name, cvDirectory));
     assert.ok(entry.isFile(), `${entry.name} is not a regular directory entry`);
@@ -267,10 +267,10 @@ test("phone detector covers tel links, metadata and common German representation
 
 test("published PDF bytes are phone-free and originate from the hardened web gate", () => {
   assert.match(syncWorkflow, /name: Verify every CV edition without publishing private diagnostics[\s\S]*?working-directory:\s*source\/final_generic[\s\S]*?run:\s*bash scripts\/verify_ci\.sh/);
-  assert.match(syncWorkflow, /cp main_en_web\.pdf "\$\{release_dir\}\/Sepehr_Mahmoudian_CV_EN\.pdf"/);
-  assert.match(syncWorkflow, /cp main_de_web\.pdf "\$\{release_dir\}\/Sepehr_Mahmoudian_CV_DE\.pdf"/);
+  assert.match(syncWorkflow, /cp 001_Sepehr_Mahmoudian_CV_EN_Web\.pdf "\$\{release_dir\}\/001_Sepehr_Mahmoudian_CV_EN\.pdf"/);
+  assert.match(syncWorkflow, /cp 001_Sepehr_Mahmoudian_CV_DE_Web\.pdf "\$\{release_dir\}\/001_Sepehr_Mahmoudian_CV_DE\.pdf"/);
   assert.match(syncWorkflow, /python3 scripts\/verify_web_artifact\.py "\$release_dir"[\s\S]*?name: Upload the verified phone-free PDFs/);
-  assert.doesNotMatch(syncWorkflow, /cp\s+main_(?:en|de)(?:_2page|_drv)?\.pdf\s/);
+  assert.doesNotMatch(syncWorkflow, /cp\s+(?:main|001_Sepehr_Mahmoudian_CV)_(?:en|de|EN|DE)(?:_2page|_drv|_Portfolio|_Passive|_Academic|_Minijob)?\.pdf\s/);
 
   for (const filename of CV_FILES) {
     const buffer = readFileSync(new URL(`../docs/cv/${filename}`, import.meta.url));
@@ -454,18 +454,22 @@ test("Melkor copy is deterministic-conversion focused and carries release bounda
   }
 });
 
-test("Selected work highlights the six CV flagship projects and datasets ahead of supporting tools", () => {
+test("Selected work highlights the four flagship systems and merged synthetic-3D dataset band ahead of supporting tools", () => {
   const featured = PROJECTS.filter((project) => project.featured).map((project) => project.slug);
+  const flagship = PROJECTS.filter((project) => project.featured && !project.dataset).map((project) => project.slug);
   const supporting = PROJECTS.filter((project) => !project.featured).map((project) => project.slug);
-  assert.deepEqual(featured, ["engram", "pid-rs", "ncp", "crebain", "cobot-atlas", "relief-atlas"]);
+  assert.deepEqual(featured, ["engram", "pid-rs", "crebain", "ncp", "cobot-atlas", "relief-atlas"]);
+  assert.deepEqual(flagship, ["engram", "pid-rs", "crebain", "ncp"]);
   assert.deepEqual(supporting, ["prisoma", "manwe", "melkor", "galadriel", "cortexel", "haldir"]);
-  for (const slug of featured) {
+  for (const slug of flagship) {
     assert.match(readme, new RegExp(`work-card-${slug}-light\\.svg" width="400" height="152"`));
   }
+  assert.match(readme, /work-card-atlas-datasets-light\.svg" width="820" height="132"/);
   for (const slug of supporting) {
     assert.match(readme, new RegExp(`work-card-${slug}-light\\.svg" width="820" height="52"`));
   }
   for (const project of PROJECTS) {
+    if (project.featured && project.dataset) continue;
     for (const theme of ["dark", "light"]) {
       const card = read(`assets/work-card-${project.slug}-${theme}.svg`);
       const lines = [...card.matchAll(/<text\b[^>]*class="desc">([\s\S]*?)<\/text>/g)]
@@ -475,6 +479,16 @@ test("Selected work highlights the six CV flagship projects and datasets ahead o
       assert.equal(lines.join(" "), project.desc);
     }
   }
+  for (const theme of ["dark", "light"]) {
+    const merged = read(`assets/work-card-atlas-datasets-${theme}.svg`);
+    const lines = [...merged.matchAll(/<text\b[^>]*class="desc">([\s\S]*?)<\/text>/g)]
+      .map((match) => match[1].replace(/<[^>]+>/g, ""));
+    assert.ok(lines.length >= 1 && lines.length <= 2, `atlas-datasets (${theme}) wrapped unexpectedly`);
+    assert.ok(!lines.some((line) => line.includes("…")), `atlas-datasets (${theme}) truncated description`);
+  }
+  // External / new-page visual indicator on #work and homepage
+  assert.match(homeHtml, /a\[target="_blank"\]::after\s*\{\s*content:\s*"↗"/);
+  assert.match(homeHtml, /id="work-atlas-datasets"/);
 });
 
 test("public surfaces keep email spam-protected and welcome answer-engine crawlers", () => {

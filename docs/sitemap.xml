@@ -17,13 +17,13 @@
     <loc>https://sepahead.github.io/sepahead/mural/atlas/</loc>
   </url>
   <url>
-    <loc>https://sepahead.github.io/sepahead/cv/Sepehr_Mahmoudian_CV_EN.pdf</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://sepahead.github.io/sepahead/cv/Sepehr_Mahmoudian_CV_EN.pdf" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://sepahead.github.io/sepahead/cv/Sepehr_Mahmoudian_CV_DE.pdf" />
+    <loc>https://sepahead.github.io/sepahead/cv/001_Sepehr_Mahmoudian_CV_EN.pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sepahead.github.io/sepahead/cv/001_Sepehr_Mahmoudian_CV_EN.pdf" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://sepahead.github.io/sepahead/cv/001_Sepehr_Mahmoudian_CV_DE.pdf" />
   </url>
   <url>
-    <loc>https://sepahead.github.io/sepahead/cv/Sepehr_Mahmoudian_CV_DE.pdf</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://sepahead.github.io/sepahead/cv/Sepehr_Mahmoudian_CV_EN.pdf" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://sepahead.github.io/sepahead/cv/Sepehr_Mahmoudian_CV_DE.pdf" />
+    <loc>https://sepahead.github.io/sepahead/cv/001_Sepehr_Mahmoudian_CV_DE.pdf</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sepahead.github.io/sepahead/cv/001_Sepehr_Mahmoudian_CV_EN.pdf" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://sepahead.github.io/sepahead/cv/001_Sepehr_Mahmoudian_CV_DE.pdf" />
   </url>
 </urlset>

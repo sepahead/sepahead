@@ -9,7 +9,7 @@ verified web pair plus its SHA-256 manifest, with one-day retention; keep it
 within the included storage allowance. No persistent build cache is used.
 
 The build job checks out the private canonical source with `PRIVATE_CV_READ_KEY`.
-It runs `final_generic/scripts/verify_ci.sh`, covering unit tests, all 24 CV
+It runs `final_generic/scripts/verify_ci.sh`, covering unit tests, all 48 CV
 variants, private DRV editions, delivery verification, and forced public PDF
 verification. The helper captures Make, LaTeX, OCR, and test diagnostics in an
 ephemeral private directory, emits only fixed gate summaries, and deletes those

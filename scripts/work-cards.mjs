@@ -61,9 +61,8 @@ async function hydrateStars(list) {
     return;
   }
   for (const p of list) {
-    // `phase` (design-stage) and `dataset` repos carry a status word, not a star
-    // count — skip the refresh so the badge never becomes a "★ 0".
-    if (p.private || p.phase || p.dataset || !p.repo) continue;
+    // `phase` (design-stage) repos carry a status word, not a star count.
+    if (p.private || p.phase || !p.repo) continue;
     try {
       const res = await fetch(`https://api.github.com/repos/${p.repo}`, {
         headers: {
@@ -101,21 +100,21 @@ await hydrateStars(projects);
 async function hydrateDownloads(list) {
   for (const p of list) {
     if (!p.hf) continue;
-    // Sticky floor: all-time downloads are monotone, so the committed SVG's
-    // badge count is always a valid lower bound. Seeding from it means a
-    // transient HF API failure re-emits the last published number instead of
-    // regressing to the (older) baked-in fallback and committing a downgrade.
-    try {
-      const committed = readFileSync(
-        resolve(ASSETS_DIR, `work-card-${p.slug}-dark.svg`),
-        "utf8"
-      ).match(/class="badge c0">([\d,]+)<\/text>/);
-      if (committed) {
-        const prev = Number(committed[1].replace(/,/g, ""));
-        if (Number.isFinite(prev) && prev > (p.downloads ?? 0)) p.downloads = prev;
+    // Sticky floor: all-time downloads are monotone, so the committed merged
+    // dataset SVG's badge count is always a valid lower bound.
+    for (const candidate of ["work-card-atlas-datasets-dark.svg", `work-card-${p.slug}-dark.svg`]) {
+      try {
+        const svgText = readFileSync(resolve(ASSETS_DIR, candidate), "utf8");
+        const committed =
+          svgText.match(/data-metric="downloads"[^>]*>([\d,]+)<\/text>/) ||
+          svgText.match(/class="badge c0">([\d,]+)<\/text>/);
+        if (committed) {
+          const prev = Number(committed[1].replace(/,/g, ""));
+          if (Number.isFinite(prev) && prev > (p.downloads ?? 0)) p.downloads = prev;
+        }
+      } catch {
+        // First generation: no committed SVG yet; the data.mjs fallback stands.
       }
-    } catch {
-      // First generation: no committed SVG yet; the data.mjs fallback stands.
     }
     if (OFFLINE) continue;
     try {
@@ -332,16 +331,17 @@ function buildCard(p) {
     .map((ln, k) => `<text x="${x + PADL}" y="${y + DESC_TOP + k * DESC_LH}" class="desc">${richDesc(ln)}</text>`)
     .join("\n    ");
 
-  // Stack chips along the bottom: accent-outlined pills.
+// Stack chips along the bottom: accent-outlined pills sized so full high-signal
+  // domain tags fit cleanly on one line across the 393px flagship card.
   let cx = x + PADL;
   const chipY = y + CARD_H - CHIP_BOTTOM - CHIP_H + 4;
   const chips = p.stack
     .map((s) => {
-      const w = Math.round(s.length * 8.0 + 18);
+      const w = Math.round(s.length * 5.8 + 10);
       const el =
         `<g><rect x="${cx}" y="${chipY}" width="${w}" height="${CHIP_H}" rx="6" class="chip ${cls}"/>` +
-        `<text x="${cx + w / 2}" y="${chipY + 15}" text-anchor="middle" class="chip-label ${cls}">${escapeXML(s)}</text></g>`;
-      cx += w + 8;
+        `<text x="${cx + w / 2}" y="${chipY + 14.5}" text-anchor="middle" class="chip-label ${cls}">${escapeXML(s)}</text></g>`;
+      cx += w + 5;
       return el;
     })
     .join("\n    ");
@@ -461,26 +461,98 @@ function accentRules(p) {
 }
 
 // ---------------------------------------------------------------------------
-// Assemble + write one SVG per project.
+// Build the merged full-width synthetic-3D datasets card mirroring the CV's
+// unified `cobot-atlas · relief-atlas` band (820 × 132).
+// ---------------------------------------------------------------------------
+const WIDE_W = 816;
+const WIDE_H = 128;
+const WIDE_SVG_W = WIDE_W + 2 * ROW_PAD_X; // 820
+const WIDE_SVG_H = WIDE_H + 2 * ROW_PAD_Y; // 132
+
+function buildMergedDatasetCard(datasets) {
+  const x = ROW_PAD_X;
+  const y = ROW_PAD_Y;
+  const cls = "c0";
+  const gid = "wash0";
+  const accent = "#c084fc";
+  const light = "#6b21a8";
+  const grad = "#241733";
+  const totalStars = datasets.reduce((sum, d) => sum + (d.stars ?? 0), 0);
+  const totalDownloads = datasets.reduce((sum, d) => sum + (d.downloads ?? 0), 0);
+  const fmtNum = (n) => Number(n).toLocaleString("en-US");
+  const titleText = "cobot-atlas · relief-atlas";
+  const descText =
+    "Synthetic 3D pipelines & datasets: Cobot Atlas pairs its Python generator with 2,023 MIT robotics meshes (HF & Zenodo DOIs); Relief Atlas builds QA-gated disaster-relief meshes & Gaussian splats.";
+  const tags = ["Synthetic Data", "Data Pipelines", "3D Meshes & Splats", "Embodied Agents / VLA", "Robotics"];
+
+  const gradDef =
+    `<radialGradient id="${gid}" cx="10%" cy="0%" r="120%">` +
+      `<stop offset="0%" stop-color="${grad}" stop-opacity="0.92"/>` +
+      `<stop offset="65%" stop-color="${grad}" stop-opacity="0"/></radialGradient>`;
+
+  const bx = x + WIDE_W - PADR;
+  const dlStr = fmtNum(totalDownloads);
+  const dlX = bx;
+  const starAnchorX = dlX - (dlStr.length * 7.5 + 34);
+  const badge =
+    downloadGlyph(dlX - 6, y + 23, cls) +
+    `<text x="${dlX - 16}" y="${y + 28}" text-anchor="end" data-metric="downloads" class="badge ${cls}">${dlStr}</text>` +
+    star(starAnchorX - 6, y + 23, 5.8, cls) +
+    `<text x="${starAnchorX - 16}" y="${y + 28}" text-anchor="end" data-metric="stars" class="badge ${cls}">${totalStars}</text>` +
+    datasetPlates(starAnchorX - 54, y + 23, cls) +
+    `<text x="${starAnchorX - 64}" y="${y + 28}" text-anchor="end" class="badge ${cls}">datasets</text>`;
+
+  const title = `<text x="${x + PADL}" y="${y + 34}" class="title ${cls}">${escapeXML(titleText)}</text>`;
+  const rule = `<rect x="${x + PADL}" y="${y + 42}" width="44" height="2.5" rx="1.25" class="rule ${cls}"/>`;
+  const lines = wrap(descText, WIDE_W - PADL - PADR, 2);
+  const desc = lines
+    .map((ln, k) => `<text x="${x + PADL}" y="${y + 64 + k * 17}" class="desc">${richDesc(ln)}</text>`)
+    .join("\n    ");
+
+  let cx = x + PADL;
+  const chipY = y + WIDE_H - 34;
+  const chips = tags
+    .map((s) => {
+      const w = Math.round(s.length * 6.4 + 14);
+      const el =
+        `<g><rect x="${cx}" y="${chipY}" width="${w}" height="${CHIP_H}" rx="6" class="chip ${cls}"/>` +
+        `<text x="${cx + w / 2}" y="${chipY + 14.5}" text-anchor="middle" class="chip-label ${cls}">${escapeXML(s)}</text></g>`;
+      cx += w + 7;
+      return el;
+    })
+    .join("\n    ");
+
+  const spine = `<path d="M${x + 1.5} ${y + 12} v${WIDE_H - 24}" class="spine ${cls}" stroke-width="${SPINE_W}" stroke-linecap="round"/>`;
+  const body = `  <g class="card-group">
+    <rect x="${x}" y="${y}" width="${WIDE_W}" height="${WIDE_H}" rx="14" class="card featured-card ${cls}"/>
+    <rect x="${x}" y="${y}" width="${WIDE_W}" height="${WIDE_H}" rx="14" fill="url(#${gid})" class="wash"/>
+    ${spine}
+    ${title}
+    ${rule}
+    ${badge}
+    ${desc}
+    ${chips}
+  </g>`;
+
+  const aria = `${titleText} (datasets, ${totalStars} stars, ${dlStr} all-time Hugging Face downloads): ${descText}`;
+  return {
+    gradDef,
+    body,
+    width: WIDE_SVG_W,
+    height: WIDE_SVG_H,
+    aria,
+    palette: { accent, light },
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Assemble + write one SVG per flagship/supporting project plus the merged
+// full-width synthetic-3D datasets card.
 // ---------------------------------------------------------------------------
 mkdirSync(ASSETS_DIR, { recursive: true });
 
-for (const p of projects) {
-  const { gradDef, body, width, height } = p.featured ? buildCard(p) : buildCompactRow(p);
-  const { dark, light } = accentRules(p);
-
-  const status = p.private
-    ? "private"
-    : p.phase
-      ? p.phase
-      : p.dataset
-        ? `dataset${p.downloads != null ? `, ${Number(p.downloads).toLocaleString("en-US")} all-time downloads` : ""}`
-        : p.stars != null
-          ? `${p.stars} star${p.stars === 1 ? "" : "s"}`
-          : "";
-  const aria = `${p.name}${status ? ` (${status})` : ""}: ${p.desc}`;
-
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${escapeXML(aria)}">
+function renderCardSvg({ width, height, aria, gradDef, body, dark, light }) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${escapeXML(aria)}">
   <defs>
     ${gradDef}
   </defs>
@@ -493,7 +565,7 @@ for (const p of projects) {
     .desc       { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9da7b3; }
     .badge      { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
     .chip       { fill: #0d1117; fill-opacity: 0.6; stroke-width: 1.3; }
-    .chip-label { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .chip-label { font: 600 9.6px ui-monospace, SFMono-Regular, Menlo, monospace; }
     ${dark}
     text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
     @media (prefers-color-scheme: light) {
@@ -512,9 +584,44 @@ for (const p of projects) {
 ${body}
 </svg>
 `;
+}
 
-  const slug = p.slug;
-  const outPath = resolve(ASSETS_DIR, `work-card-${slug}.svg`);
+const featuredDatasets = projects.filter((p) => p.featured && p.dataset);
+for (const p of projects) {
+  if (p.featured && p.dataset) continue;
+  const { gradDef, body, width, height } = p.featured ? buildCard(p) : buildCompactRow(p);
+  const { dark, light } = accentRules(p);
+
+  const status = p.private
+    ? "private"
+    : p.phase
+      ? p.phase
+      : p.dataset
+        ? `dataset${p.downloads != null ? `, ${Number(p.downloads).toLocaleString("en-US")} all-time downloads` : ""}`
+        : p.stars != null
+          ? `${p.stars} star${p.stars === 1 ? "" : "s"}`
+          : "";
+  const aria = `${p.name}${status ? ` (${status})` : ""}: ${p.desc}`;
+
+  const svg = renderCardSvg({ width, height, aria, gradDef, body, dark, light });
+  const outPath = resolve(ASSETS_DIR, `work-card-${p.slug}.svg`);
+  writeThemedPair(outPath, svg);
+  console.log(`[work-cards] wrote ${outPath} (${svg.length} bytes)`);
+}
+
+if (featuredDatasets.length) {
+  const merged = buildMergedDatasetCard(featuredDatasets);
+  const { dark, light } = accentRules(merged.palette);
+  const svg = renderCardSvg({
+    width: merged.width,
+    height: merged.height,
+    aria: merged.aria,
+    gradDef: merged.gradDef,
+    body: merged.body,
+    dark,
+    light,
+  });
+  const outPath = resolve(ASSETS_DIR, "work-card-atlas-datasets.svg");
   writeThemedPair(outPath, svg);
   console.log(`[work-cards] wrote ${outPath} (${svg.length} bytes)`);
 }

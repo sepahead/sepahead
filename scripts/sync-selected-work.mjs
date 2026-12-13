@@ -25,10 +25,10 @@ const AVATAR_URL = "https://github.com/sepahead.png";
 const CV_URL = `${SITE_URL}cv/`;
 const MURAL_URL = `${SITE_URL}mural/`;
 const MURAL_ATLAS_URL = `${MURAL_URL}atlas/`;
-const CV_EN_URL = `${CV_URL}Sepehr_Mahmoudian_CV_EN.pdf`;
-const CV_DE_URL = `${CV_URL}Sepehr_Mahmoudian_CV_DE.pdf`;
+const CV_EN_URL = `${CV_URL}001_Sepehr_Mahmoudian_CV_EN.pdf`;
+const CV_DE_URL = `${CV_URL}001_Sepehr_Mahmoudian_CV_DE.pdf`;
 const PROFESSIONAL_TITLE = "Senior Research Scientist";
-const PROFILE_DESCRIPTION = "Senior Research Scientist in Berlin working across formal verification (Lean, SMT/Z3/cvc5), computational neuroscience, and applied AI: domain-specific AI agents and custom harnesses, knowledge graphs, Graph RAG, LLM/VLM and world-model evaluation, synthetic 3D data pipelines, multimodal 3D perception, and peer-reviewed open-source software (NESTML, NEST).";
+const PROFILE_DESCRIPTION = "High-agency, fast-moving Senior Research Scientist in Berlin delivering production-grade agentic AI and reliable systems engineering across formal verification (Lean, SMT/Z3/cvc5), computational neuroscience, and applied AI: domain-specific AI agents and custom harnesses, knowledge graphs, Graph RAG, workflow automation, LLM/VLM/VLA and world-model evaluation, synthetic 3D data pipelines, embodied agents, multimodal 3D perception, and peer-reviewed open-source software (NESTML, NEST).";
 const DATE_CREATED = "2026-06-21";
 const MODES = new Set(["--write", "--check"]);
 const mode = process.argv[2];
@@ -124,7 +124,8 @@ function replaceRegion(source, key, content, relativePath) {
 }
 
 function renderReadmeCards() {
-  const featured = PROJECTS.filter((project) => project.featured);
+  const flagship = PROJECTS.filter((project) => project.featured && !project.dataset);
+  const datasets = PROJECTS.filter((project) => project.featured && project.dataset);
   const supporting = PROJECTS.filter((project) => !project.featured);
 
   const cardCell = (project, width, height) => {
@@ -137,14 +138,26 @@ function renderReadmeCards() {
     return `    <td><a href="${repoUrl(project)}" title="${html(title)}"><picture><source media="(prefers-color-scheme: dark)" srcset="${imageBase}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="${imageBase}-light.svg"><img src="${imageBase}-light.svg" width="${width}" height="${height}" decoding="async" alt="${html(alt)}" loading="lazy"></picture></a></td>`;
   };
 
-  const featuredCells = featured.map((project) => cardCell(project, 400, 152));
-  const featuredRows = [];
-  for (let index = 0; index < featuredCells.length; index += 2) {
-    featuredRows.push(`  <tr>\n${featuredCells.slice(index, index + 2).join("\n")}\n  </tr>`);
+  const flagshipCells = flagship.map((project) => cardCell(project, 400, 152));
+  const flagshipRows = [];
+  for (let index = 0; index < flagshipCells.length; index += 2) {
+    flagshipRows.push(`  <tr>\n${flagshipCells.slice(index, index + 2).join("\n")}\n  </tr>`);
   }
-  const featuredTable = `<table align="center" cellspacing="20" cellpadding="0" border="0">\n${featuredRows.join("\n")}\n</table>`;
+  const flagshipTable = `<table align="center" cellspacing="20" cellpadding="0" border="0">\n${flagshipRows.join("\n")}\n</table>`;
 
-  if (!supporting.length) return featuredTable;
+  let datasetsBlock = "";
+  if (datasets.length) {
+    const imageBase = "https://raw.githubusercontent.com/sepahead/sepahead/main/assets/work-card-atlas-datasets";
+    const alt = datasets.map((project) => `${project.name}: ${project.summary}`).join(" ");
+    datasetsBlock =
+      `\n\n<p align="center">\n` +
+      `<a href="https://github.com/sepahead/cobot-atlas" title="cobot-atlas &amp; relief-atlas — Synthetic 3D data generation pipelines &amp; datasets"><picture><source media="(prefers-color-scheme: dark)" srcset="${imageBase}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="${imageBase}-light.svg"><img src="${imageBase}-light.svg" width="820" height="132" decoding="async" alt="${html(alt)}" loading="lazy"></picture></a>\n` +
+      `<br/>\n` +
+      `<sub>&#8599;&nbsp;&nbsp;<a href="https://github.com/sepahead/cobot-atlas">cobot-atlas (GitHub)</a>&nbsp;&middot;&nbsp;<a href="https://huggingface.co/datasets/torusprime/cobot-atlas">cobot-atlas (Hugging Face)</a>&nbsp;&middot;&nbsp;<a href="https://github.com/sepahead/relief-atlas">relief-atlas (GitHub)</a>&nbsp;&middot;&nbsp;<a href="https://doi.org/10.57967/hf/9199">HF DOI</a>&nbsp;&middot;&nbsp;<a href="https://doi.org/10.5281/zenodo.20707070">Zenodo DOI</a></sub>\n` +
+      `</p>`;
+  }
+
+  if (!supporting.length) return `${flagshipTable}${datasetsBlock}`;
 
   const supportingRows = supporting.map(
     (project) => `  <tr>\n${cardCell(project, 820, 52)}\n  </tr>`
@@ -153,28 +166,27 @@ function renderReadmeCards() {
     `<p align="center"><sub><strong>SUPPORTING TOOLS &amp; MODULES</strong></sub></p>\n` +
     `<table align="center" cellspacing="6" cellpadding="0" border="0">\n${supportingRows.join("\n")}\n</table>`;
 
-  return `${featuredTable}\n\n${supportingBlock}`;
+  return `${flagshipTable}${datasetsBlock}\n\n${supportingBlock}`;
 }
 
 function renderVisibleWork() {
-  const featured = PROJECTS.filter((project) => project.featured);
+  const flagship = PROJECTS.filter((project) => project.featured && !project.dataset);
+  const datasets = PROJECTS.filter((project) => project.featured && project.dataset);
   const supporting = PROJECTS.filter((project) => !project.featured);
 
-  const featuredCards = featured.map((project) => {
+  const flagshipCards = flagship.map((project) => {
     const links = (project.externalLinks || [])
-      .map((link) => `<a class="ext-link" href="${html(link.url)}">${html(link.label)}</a>`)
+      .map((link) => `<a class="ext-link" href="${html(link.url)}" target="_blank" rel="noopener noreferrer">${html(link.label)}</a>`)
       .join("");
     const chips = project.stack
       .map((item) => `<span class="chip">${html(item)}</span>`)
       .join("");
-    const badge = project.dataset
-      ? "Dataset"
-      : project.phase
-        ? "Research prototype"
-        : "Core system";
+    const badge = project.phase
+      ? "Research prototype"
+      : "Core system";
     return `    <article class="work-card proj" id="work-${project.slug}" style="--card-accent-d:${project.accent};--card-accent-l:${project.light}">
       <div class="work-card-head">
-        <a class="work-title" href="${repoUrl(project)}"><b>${html(project.name)}</b></a>
+        <a class="work-title" href="${repoUrl(project)}" target="_blank" rel="noopener noreferrer"><b>${html(project.name)}</b></a>
         <span class="work-badge">${html(badge)}</span>
       </div>
       <div class="work-headline">${html(project.headline)}</div>
@@ -185,13 +197,45 @@ function renderVisibleWork() {
     </article>`;
   });
 
+  if (datasets.length) {
+    const combinedChips = ["Synthetic Data", "Data Pipelines", "3D Meshes & Splats", "Embodied Agents / VLA", "Robotics"]
+      .map((item) => `<span class="chip">${html(item)}</span>`)
+      .join("");
+    const datasetLinks = [
+      `<a class="ext-link" href="https://github.com/sepahead/cobot-atlas" target="_blank" rel="noopener noreferrer">cobot-atlas GitHub</a>`,
+      `<a class="ext-link" href="https://huggingface.co/datasets/torusprime/cobot-atlas" target="_blank" rel="noopener noreferrer">Hugging Face dataset</a>`,
+      `<a class="ext-link" href="https://github.com/sepahead/relief-atlas" target="_blank" rel="noopener noreferrer">relief-atlas GitHub</a>`,
+      `<a class="ext-link" href="https://doi.org/10.57967/hf/9199" target="_blank" rel="noopener noreferrer">HF DOI</a>`,
+      `<a class="ext-link" href="https://doi.org/10.5281/zenodo.20707070" target="_blank" rel="noopener noreferrer">Zenodo DOI</a>`,
+    ].join("");
+    const summaryParagraphs = datasets
+      .map((project) => `<span id="work-${project.slug}">${html(project.summary)}</span>`)
+      .join(" ");
+    flagshipCards.push(`    <article class="work-card work-card-wide proj" id="work-atlas-datasets" style="--card-accent-d:#c084fc;--card-accent-l:#6b21a8">
+      <div class="work-card-head">
+        <div class="work-title-group">
+          <a class="work-title" href="https://github.com/sepahead/cobot-atlas" target="_blank" rel="noopener noreferrer"><b>cobot-atlas</b></a>
+          <span class="dot" aria-hidden="true">·</span>
+          <a class="work-title" href="https://github.com/sepahead/relief-atlas" target="_blank" rel="noopener noreferrer"><b>relief-atlas</b></a>
+        </div>
+        <span class="work-badge">Synthetic 3D pipelines &amp; datasets</span>
+      </div>
+      <div class="work-headline">Synthetic 3D data generation pipelines &amp; datasets (robotics &amp; disaster relief)</div>
+      <p class="work-summary">${summaryParagraphs}</p>
+      <div class="work-foot">
+        <div class="chip-row">${combinedChips}</div>
+        <div class="ext-row">${datasetLinks}</div>
+      </div>
+    </article>`);
+  }
+
   const supportingRows = supporting.map((project) => {
     const langs = project.languages.length
       ? `<span class="tool-lang">${html(project.languages.join(" · "))}</span>`
       : "";
     return `    <li class="tool-row proj" id="work-${project.slug}" style="--card-accent-d:${project.accent};--card-accent-l:${project.light}">
       <div class="tool-head">
-        <a class="tool-name" href="${repoUrl(project)}"><b>${html(project.name)}</b></a>
+        <a class="tool-name" href="${repoUrl(project)}" target="_blank" rel="noopener noreferrer"><b>${html(project.name)}</b></a>
         ${langs}
       </div>
       <p class="tool-summary"><span>${html(project.summary)}</span></p>
@@ -200,7 +244,7 @@ function renderVisibleWork() {
 
   return `<h3 class="subhead">Featured projects &amp; datasets</h3>
   <div class="work-grid" role="list" aria-label="Featured projects and datasets">
-${featuredCards.join("\n")}
+${flagshipCards.join("\n")}
   </div>
   <h3 class="subhead">Supporting tools &amp; modules</h3>
   <ul class="tool-list" aria-label="Supporting tools and modules">
@@ -208,12 +252,13 @@ ${supportingRows.join("\n")}
   </ul>`;
 }
 
-function renderEcosystem() {
+function renderEcosystem(isHtml = false) {
+  const extAttrs = isHtml ? ' target="_blank" rel="noopener noreferrer"' : "";
   const figure = (stem, height, alt) => {
     const base = `https://raw.githubusercontent.com/sepahead/sepahead/main/assets/${stem}`;
     const viewer = `${SITE_URL}diagrams/${stem === "work-graph-local" ? "?view=local" : ""}`;
-    return `<p class="ecosystem-figure" align="center"><a href="${viewer}" title="Open the diagram viewer with zoom controls"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="${base}-still-dark.svg"><source media="(prefers-reduced-motion: reduce)" srcset="${base}-still-light.svg"><source media="(prefers-color-scheme: dark)" srcset="${base}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="${base}-light.svg"><img src="${base}-light.svg" width="820" height="${height}" decoding="async" loading="lazy" alt="${html(alt)}"></picture></a></p>
-<p><a href="${viewer}"><strong>Open diagram · zoom and explore</strong></a> · Original SVG: <a href="${base}-light.svg">light</a> · <a href="${base}-dark.svg">dark</a></p>`;
+    return `<p class="ecosystem-figure" align="center"><a href="${viewer}"${extAttrs} title="Open the diagram viewer with zoom controls"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="${base}-still-dark.svg"><source media="(prefers-reduced-motion: reduce)" srcset="${base}-still-light.svg"><source media="(prefers-color-scheme: dark)" srcset="${base}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="${base}-light.svg"><img src="${base}-light.svg" width="820" height="${height}" decoding="async" loading="lazy" alt="${html(alt)}"></picture></a></p>
+<p><a href="${viewer}"${extAttrs}><strong>Open diagram · zoom and explore</strong></a> · Original SVG: <a href="${base}-light.svg"${extAttrs}>light</a> · <a href="${base}-dark.svg"${extAttrs}>dark</a></p>`;
   };
   return `<h3>How the work relates</h3>
 <p>${html(LOCAL_NCP.research)}</p>
@@ -227,7 +272,7 @@ ${Object.values(EDGE_TYPES).map(({ label, pattern }) => `<li><strong>${html(labe
 <p><strong>Neural loop:</strong> ${html(LOCAL_NCP.target)}</p>
 <p><strong>CREBAIN and Prisoma:</strong> ${html(LOCAL_NCP.environment)}</p>
 <p><strong>${html(LOCAL_NCP.title)}.</strong> ${html(LOCAL_NCP.status)}</p>
-<p>${html(LOCAL_NCP.availability)} <a href="${LOCAL_NCP.guide}">Read about NCP</a>.</p>
+<p>${html(LOCAL_NCP.availability)} <a href="${LOCAL_NCP.guide}"${extAttrs}>Read about NCP</a>.</p>
 <details>
 <summary>Components and sensors</summary>
 <p>${html(LOCAL_NCP.composition)}</p>
@@ -350,6 +395,9 @@ function renderJsonLd() {
         "Closed-loop neural simulation",
         "Partial Information Decomposition",
         "Information-theoretic representation analysis",
+        "Workflow automation",
+        "Embodied agents",
+        "Physical intelligence",
         "Robotics",
         "Synthetic 3D data generation pipelines",
         "Multimodal 3D perception",
@@ -359,10 +407,12 @@ function renderJsonLd() {
         "Multi-cloud and edge computing",
         "Cloudflare Workers",
         "Peer-reviewed open-source scientific software",
+        "Systems engineering",
         "Rust",
         "Python",
         "TypeScript",
         "C++",
+        "Tauri",
       ],
       sameAs: profileSameAs,
       subjectOf: [
@@ -391,6 +441,18 @@ function renderJsonLd() {
       })),
     },
     ...PROJECTS.map(renderProjectSchema),
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://doi.org/10.5281/zenodo.25132267",
+      name: "brojapid-activationfunctions v2.0.0",
+      description: "Standalone non-peer-reviewed research software for target-correct BROJA-PID analysis of binary contextual neural activation functions (sole author: Sepehr Mahmoudian).",
+      url: "https://github.com/sepahead/brojapid-activationfunctions",
+      codeRepository: "https://github.com/sepahead/brojapid-activationfunctions",
+      datePublished: "2026",
+      identifier: "https://doi.org/10.5281/zenodo.25132267",
+      author: { "@id": PERSON_ID },
+      programmingLanguage: ["Python"],
+    },
     {
       "@type": "SoftwareSourceCode",
       "@id": "https://doi.org/10.5281/zenodo.23758548",
@@ -430,7 +492,7 @@ function renderJsonLd() {
           name: "Who is Sepehr Mahmoudian?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Sepehr Mahmoudian is a Senior Research Scientist in Berlin with more than ten years of work across formal verification (Lean, SMT/Z3/cvc5), computational neuroscience, and applied AI. He combines doctoral research at Technische Universität Darmstadt with industry engineering in LLM/VLM evaluation, world models, knowledge graphs, synthetic 3D data pipelines, and domain-specific AI agent harnesses in Rust, Python, and TypeScript, alongside peer-reviewed open-source contributions (NESTML, NEST).",
+            text: "Sepehr Mahmoudian is a high-agency, fast-moving Senior Research Scientist in Berlin with more than ten years of work across systems engineering, formal verification (Lean, SMT/Z3/cvc5), computational neuroscience, and applied AI. He combines doctoral research at Technische Universität Darmstadt with freelance and startup engineering in production-grade agentic AI, workflow automation, LLM/VLM/VLA and world-model evaluation, knowledge graphs, synthetic 3D data pipelines, and custom AI agent harnesses in Rust, Python, TypeScript, and Tauri, alongside peer-reviewed open-source contributions (NESTML, NEST).",
           },
         },
         {
@@ -438,7 +500,7 @@ function renderJsonLd() {
           name: "What is Sepehr Mahmoudian's PhD dissertation about?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Supervised by Michael Wibral at Technische Universität Darmstadt, his doctoral thesis — Partial Information Decomposition and Closed-Loop Simulation of Neural and Embodied Systems on Formally Verified Foundations — develops discrete, continuous, and curved-space (hyperbolic) PID extensions with 51 proved results across 15 technical reports, finite-sample estimation bounds, Lean 4 and SMT (Z3, cvc5) verification, and reproducible closed-loop neural/embodied simulation tools including Engram, pid-rs, NCP, and CREBAIN.",
+            text: "Supervised by Michael Wibral at Technische Universität Darmstadt, his doctoral thesis — Partial Information Decomposition and Closed-Loop Simulation of Neural and Embodied Systems on Formally Verified Foundations — establishes 51 proved results across 15 technical reports (lattice-order implication, log-score/Bayes-risk decomposition, sharp 5-pair sensor decision-reversal thresholds, support-change continuity, dependent finite-sample bounds, exact count-to-atom signs, order-independent exact binary64 sums, and continuous/hyperbolic curved-space extensions) with Lean 4 and SMT (Z3, cvc5) verification, paired with reproducible closed-loop neural and embodied simulation tools including Engram, pid-rs, CREBAIN, and NCP.",
           },
         },
         {
@@ -446,7 +508,7 @@ function renderJsonLd() {
           name: "What are his main open-source projects and datasets?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "His highlighted work centers on six repositories: Engram (evidence-linked paper-to-NEST/NESTML modeling with budgeted closed-loop healing), pid-rs (verifiable Partial Information Decomposition in safe Rust with 51 proved results), NCP (lockstep simulation protocol), CREBAIN (3D city drone and sensor simulator), cobot-atlas (end-to-end synthetic 3D data generation pipeline and 2,023 MIT robot-manipulation objects on Hugging Face with 3,479+ downloads and Hugging Face/Zenodo DOIs), and relief-atlas (synthetic 3D data generation pipeline and disaster-relief asset catalog), supported by focused tools for world-model replay, airspace tracking, Gaussian-splat validation, sensor monitoring, scientific figures, and command gating.",
+            text: "His highlighted work centers on four flagship systems plus a paired synthetic-3D dataset initiative: Engram (domain-specific agentic system for computational neuroscientists turning papers into knowledge graphs and NEST/NESTML models with budgeted closed-loop healing), pid-rs (verifiable Partial Information Decomposition in safe Rust with 51 proved results), CREBAIN (standalone 3D embodied-agent simulator fusing Gaussian splats, meshes, and synced camera/audio/thermal feeds), NCP (modular microsecond-latency lockstep simulation protocol backed by Lean 4 proofs), and the cobot-atlas / relief-atlas synthetic 3D data generation pipelines & datasets (2,023 published MIT robot-manipulation objects on Hugging Face with 3,479+ downloads and HF/Zenodo DOIs, plus a 10,079-item local/cloud disaster-relief mesh & Gaussian-splat pipeline), supported by focused tools for world-model replay, airspace tracking, Gaussian-splat validation, sensor monitoring, scientific figures, and command gating.",
           },
         },
         {
@@ -481,35 +543,42 @@ function renderLlms() {
   return `<!-- Generated by scripts/sync-selected-work.mjs; edit scripts/data.mjs or this generator, not this file. -->
 # Sepehr Mahmoudian
 
-> Senior Research Scientist in Berlin with more than ten years of work across
-> formal verification (Lean, SMT/Z3/cvc5), computational neuroscience, and
-> applied AI. Builds domain-specific AI agents and custom harnesses, knowledge
-> graphs, Graph RAG, synthetic 3D data generation pipelines, and evaluation
-> tools for LLMs, VLMs, VLAs, world models, and multimodal 3D systems in Rust,
-> Python, and TypeScript, alongside peer-reviewed open-source contributions
-> (NESTML, NEST). GitHub member since 2014.
+> High-agency, fast-moving Senior Research Scientist in Berlin with more than
+> ten years of work across systems engineering, formal verification (Lean,
+> SMT/Z3/cvc5), computational neuroscience, and applied AI. Delivers
+> production-grade agentic AI, workflow automation, domain-specific AI agents
+> and custom harnesses, knowledge graphs, Graph RAG, synthetic 3D data
+> generation pipelines, embodied agents, and evaluation tools for LLMs, VLMs,
+> VLAs, world models, and multimodal 3D systems in Rust, Python, TypeScript,
+> and Tauri, alongside peer-reviewed open-source contributions (NESTML, NEST).
+> GitHub member since 2014.
 
 ## Focus
-Formal methods and verification (Lean 4, SMT: Z3, cvc5), domain-specific AI
-agents and custom harnesses, LLM/VLM and world-model evaluation, AI traceability
-and observability (Langfuse), knowledge graphs, Graph RAG, Partial Information
+Production-grade agentic AI, workflow automation, systems engineering, formal
+methods and verification (Lean 4, SMT: Z3, cvc5), domain-specific AI agents and
+custom harnesses, LLM/VLM/VLA and world-model evaluation, AI traceability and
+observability (Langfuse), knowledge graphs, Graph RAG, Partial Information
 Decomposition (PID — discrete, continuous, and curved-space/hyperbolic),
 information-theoretic representation analysis, computational neuroscience,
-robotics, synthetic 3D data generation pipelines, multimodal 3D perception, data
-provenance, model validation, multi-cloud and edge computing (Cloudflare
-Workers, GCP, AWS, Azure), peer-reviewed open-source scientific software
-(NESTML, NEST), Rust, Python, and TypeScript.
+embodied agents, physical intelligence, robotics, synthetic 3D data generation
+pipelines, multimodal 3D perception, 3D Gaussian splatting, data provenance,
+model validation, multi-cloud and edge computing (Cloudflare Workers, GCP, AWS,
+Azure), peer-reviewed open-source scientific software (NESTML, NEST), Rust,
+Python, TypeScript, C++, and Tauri.
 
 ## Current research
 PhD dissertation at Technische Universität Darmstadt (Supervisor: Michael
 Wibral): "Partial Information Decomposition and Closed-Loop Simulation of Neural
-and Embodied Systems on Formally Verified Foundations." The thesis develops
-discrete, continuous, and hyperbolic curved-space PID extensions (51 proved
-results — 25 theorems, 16 propositions, 4 lemmas, 6 corollaries — across 15
-technical reports), finite-sample estimation bounds, Lean 4 and SMT (Z3, cvc5)
-checks on selected mathematical results and protocol models, and reproducible
-closed-loop neural/embodied simulation tools including Engram (rubric-graded,
-budgeted closed-loop paper-to-NEST/NESTML modeling), pid-rs, NCP, and CREBAIN.
+and Embodied Systems on Formally Verified Foundations." The thesis establishes
+51 proved results (25 theorems, 16 propositions, 4 lemmas, 6 corollaries) across
+15 technical reports — covering lattice-order implication, log-score/Bayes-risk
+decomposition, sharp 5-pair sensor decision-reversal thresholds, support-change
+continuity, dependent finite-sample estimation bounds, exact count-to-atom sign
+arithmetic, order-independent exact binary64 sums, continuous and hyperbolic
+curved-space limits, and Lean 4 + SMT (Z3, cvc5) proofs — paired with
+reproducible closed-loop neural and embodied simulation tools including Engram
+(rubric-graded, budgeted closed-loop paper-to-NEST/NESTML modeling), pid-rs,
+CREBAIN, and NCP.
 
 ## Unlisted mural archive
 The animated mural system is intentionally omitted from the visible GitHub
@@ -549,9 +618,9 @@ NCP repository and release status: ${LOCAL_NCP.guide}
 ${more.join("\n")}
 
 ## Background
-- 2026–2027: Independent AI Engineer & PhD Candidate (Technische Universität Darmstadt & freelance contracts) — formal methods and verification (Lean, SMT), biophysical/functional neural models, Partial Information Decomposition (PID), closed-loop neural control, training/fine-tuning custom models, synthetic 3D data generation pipelines & datasets (cobot-atlas, relief-atlas), data science/engineering in Python, Rust, and TypeScript, production-grade agentic workflows and custom AI agent harnesses for domain-specific applications, world-model and Vision-Language-Action (VLA) evaluation, multimodal 3D perception, and auditable visualization.
+- 2026–2027: Independent AI Engineer & PhD Candidate (Freelancer & Technische Universität Darmstadt) — formal methods and verification (Lean, SMT), biophysical/functional neural models, Partial Information Decomposition (PID), closed-loop neural control, training/fine-tuning custom models, synthetic 3D data generation pipelines & datasets (cobot-atlas, relief-atlas), data science/engineering in Python, Rust, TypeScript, and Tauri; freelance contracts shipping workflow automation, production-grade agentic workflows and custom AI agent harnesses for domain-specific applications, world-model and Vision-Language-Action (VLA) evaluation, multimodal 3D perception, and auditable visualization.
 - 2026: Senior AI Engineer, Neural Frames UG (Berlin & Hamburg) — evaluated LLMs, VLMs, and end-to-end pipelines for a production-grade generative media product, used Langfuse for tracing and observability, and contributed to associated Python evaluation and inference pipelines.
-- 2025–2026: AI Engineering Resident, Merantix AI Campus (Berlin) — generative media with 3D Gaussian splatting and diffusion models, confidential-computing smart contracts in Rust for private vote tallying, and multi-cloud & edge-computing infrastructure across Cloudflare Workers, D1, R2, Google Cloud Run, and AWS EC2.
+- 2025–2026: AI Engineering Resident, Merantix AI Campus (Hacker Room, cohort 2; Berlin) — generative media with 3D Gaussian splatting and diffusion models, confidential-computing smart contracts in Rust for private vote tallying, and multi-cloud & edge-computing infrastructure across Cloudflare Workers, D1, R2, Google Cloud Run, and AWS EC2.
 - 2024–2025: Senior AI Engineer, Vision Labs UG (Berlin & Hamburg) — direct startup-client AI delivery, prompt optimization and LLM evaluation/observability with DSPy and Langfuse, and multi-cloud Azure/GCP data & MLOps pipelines with staging, automated tests, and CI/CD.
 - 2015–2024: Research Scientist / Associate across Freie Universität Berlin, Georg-August-Universität Göttingen, Goethe-Universität Frankfurt, Max Planck Institute for Dynamics and Self-Organization, and Forschungszentrum Jülich — large-scale C/C++/Python neural simulation, RAG workflows, PID/information theory, and reinforcement learning.
 - Education: PhD Candidate (Dr. rer. nat.), Technische Universität Darmstadt (Supervisor: Michael Wibral); MRes in Biosciences: Neuroscience (Distinction, Top 10%, CGPA 4.0/4.0; thesis on embodied action and perception, active inference, and reinforcement learning; Supervisors: Rick Adams, Christoph Mathys, and Karl Friston), University College London; BSc (Hons) in Computer Science (First Class Honours, Top 1%, CGPA 4.0/4.0; honours thesis on intrinsic motivation and embodied agents), Anglia Ruskin University.
@@ -559,8 +628,10 @@ ${more.join("\n")}
 
 ## Research and writing
 - Linssen, N Babu, Mahmoudian, Rumpe, & Morrison (2026). NESTML 9.0.1 (peer-reviewed research software, credited contributor). https://doi.org/10.5281/zenodo.23758548
-- Mahmoudian (2026). Cobot Atlas — synthetic 3D data generation pipeline and generated robot-manipulation dataset (3,479+ Hugging Face downloads). Hugging Face: https://doi.org/10.57967/hf/9199 · Zenodo: https://doi.org/10.5281/zenodo.20707070
+- Mahmoudian (2026). Cobot Atlas — end-to-end Python synthetic 3D data generation pipeline and published MIT robot-manipulation dataset (3,479+ Hugging Face downloads). Hugging Face: https://doi.org/10.57967/hf/9199 · Zenodo: https://doi.org/10.5281/zenodo.20707070
+- Mahmoudian (2026). Relief Atlas — local/cloud synthetic 3D data generation pipeline (10,079-item manifest, policy screening, QA-gated mesh & Gaussian-splat export). https://github.com/sepahead/relief-atlas
 - Mahmoudian (2026). pid-rs — 15 technical reports and Mathematical Results Guide establishing 51 proved results (25 theorems, 16 propositions, 4 lemmas, 6 corollaries) across discrete, continuous, and hyperbolic PID with Lean 4 & SMT (Z3, cvc5). https://github.com/sepahead/pid-rs
+- Mahmoudian (2026). brojapid-activationfunctions v2.0.0 — standalone target-correct BROJA-PID analysis of binary contextual neural activation functions (non-peer-reviewed standalone software; sole author). https://doi.org/10.5281/zenodo.25132267 · https://github.com/sepahead/brojapid-activationfunctions
 - [[Re] Measures for investigating the contextual modulation of information transmission](https://doi.org/10.5281/zenodo.3885793): ReScience C 6(3), 2020 (peer-reviewed); reproducibility repository: https://github.com/sepahead/mahmoudian-2020-rescience.
 - [Passing the Message: Representation Transfer in Modular Balanced Networks](https://doi.org/10.3389/fncom.2019.00079): Frontiers in Computational Neuroscience 13, 79, 2019 (peer-reviewed).
 - Peer-reviewed research software (credited contributor): NEST 2.14.0 (https://doi.org/10.5281/zenodo.882971) and NEST 2.12.0 (https://doi.org/10.5281/zenodo.259534).
@@ -624,7 +695,7 @@ const indexPath = resolve(ROOT, "docs", "index.html");
 let index = readFileSync(indexPath, "utf8");
 index = replaceRegion(index, "selected-work:jsonld", renderJsonLd(), "docs/index.html");
 index = replaceRegion(index, "selected-work:html", renderVisibleWork(), "docs/index.html");
-index = replaceRegion(index, "ecosystem:html", renderEcosystem(), "docs/index.html");
+index = replaceRegion(index, "ecosystem:html", renderEcosystem(true), "docs/index.html");
 outputs.set(indexPath, index);
 outputs.set(resolve(ROOT, "docs", "llms.txt"), renderLlms());
 outputs.set(resolve(ROOT, "docs", "sitemap.xml"), renderSitemap());
