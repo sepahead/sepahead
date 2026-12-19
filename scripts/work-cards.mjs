@@ -420,7 +420,7 @@ function buildCompactRow(p) {
   const spine = `<path d="M${x + 1.75} ${y + 9} v${ROW_H - 18}" class="spine ${cls}" stroke-width="3.5" stroke-linecap="round"/>`;
   const title = `<text x="${x + 20}" y="${midY + 4.5}" class="row-title ${cls}">${escapeXML(p.name)}</text>`;
   const divider = `<line x1="${x + 132}" y1="${y + 13}" x2="${x + 132}" y2="${y + ROW_H - 13}" class="row-divider"/>`;
-  const lines = wrap(p.desc, 566, 1);
+  const lines = wrap(p.desc, 585, 1);
   const desc = `<text x="${x + 148}" y="${midY + 4}" class="desc">${richDesc(lines[0])}</text>`;
 
   const body = `  <g class="card-group">
