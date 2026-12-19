@@ -402,7 +402,8 @@ test("Engram card describes its purpose and pending publication without stars", 
   assert.ok(engram);
   assert.equal(engram.phase, "research");
   assert.equal(engram.stars, undefined);
-  assert.match(engram.desc, /Public source pending\./);
+  assert.doesNotMatch(engram.desc, /Public source pending/);
+  assert.doesNotMatch(engram.status, /Public source pending/);
   assert.match(engram.summary, /AI agent and custom harness/i);
   assert.match(engram.summary, /biophysical and functional neural models/i);
   assert.match(engram.summary, /model sources, simulation inputs, and results/i);
