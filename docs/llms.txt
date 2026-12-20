@@ -27,16 +27,14 @@ Python, TypeScript, C++, and Tauri.
 ## Current research
 PhD dissertation at Technische Universität Darmstadt (Supervisor: Michael
 Wibral): "Partial Information Decomposition and Closed-Loop Simulation of Neural
-and Embodied Systems on Formally Verified Foundations." The thesis establishes
-51 proved results (25 theorems, 16 propositions, 4 lemmas, 6 corollaries) across
-15 technical reports — covering lattice-order implication, log-score/Bayes-risk
-decomposition, sharp 5-pair sensor decision-reversal thresholds, support-change
-continuity, dependent finite-sample estimation bounds, exact count-to-atom sign
-arithmetic, order-independent exact binary64 sums, continuous and hyperbolic
-curved-space limits, and Lean 4 + SMT (Z3, cvc5) proofs — paired with
-reproducible closed-loop neural and embodied simulation tools including Engram
-(rubric-graded, budgeted closed-loop paper-to-NEST/NESTML modeling), pid-rs,
-CREBAIN, and NCP.
+and Embodied Systems on Formally Verified Foundations." The thesis develops
+formally checked results covering lattice-order implication, log-score/Bayes-risk
+decomposition, sensor decision-reversal thresholds, support-change continuity,
+dependent finite-sample estimation bounds, count-to-atom signs, order-independent
+exact binary64 sums, and continuous and hyperbolic curved-space limits using
+Lean 4 and SMT (Z3, cvc5), paired with reproducible closed-loop neural and
+embodied simulation tools including Engram (rubric-graded, budgeted closed-loop
+paper-to-NEST/NESTML modeling), pid-rs, CREBAIN, and NCP.
 
 ## Unlisted mural archive
 The animated mural system is intentionally omitted from the visible GitHub
@@ -49,10 +47,10 @@ profile and Pages homepage. Its complete archive remains directly accessible:
 
 ### Featured projects and datasets
 - [engram](https://github.com/sepahead/engram): Engram is a domain-specific agentic system for computational neuroscientists that turns neuroscience papers and equations into a knowledge graph and runnable NEST/NESTML models using an AI agent and custom harness with rubric-graded, budgeted closed-loop healing (re-extracting, regenerating, and recompiling failures). Instead of silently guessing missing parameters, it separates source facts from inferences, flags and deduces unknowns, and tracks model sources, simulation inputs, and results. An optional NCP controller links its biophysical and functional neural models to the CREBAIN embodied-agent simulation. The public repository remains a placeholder pending source publication; the source lives in the private Paper2Brain repository.
-- [pid-rs](https://github.com/sepahead/pid-rs): pid-rs is a theory-to-code safe-Rust PID estimation framework and library (pid-core / pid-runlog) with Python bindings for Partial Information Decomposition and mutual information, backed by 15 technical reports establishing 51 proved results (25 theorems, 16 propositions, 4 lemmas, 6 corollaries) covering lattice-order logical implication, log-score/Bayes-risk decomposition, sharp 5-pair sensor decision-reversal thresholds, support-change uniform continuity, dependent finite-sample estimation bounds, exact count-to-atom sign arithmetic, order-independent exact binary64 sums, and continuous/hyperbolic curved-space limits for neural coding, embodied agents, fault-tolerant multisensor systems, and decision analysis. It replaces fragile floating-point heuristics with exact arithmetic, explicit statistical-assumption guards (explaining withheld estimates rather than fabricating numbers), and Lean 4 + SMT (Z3, cvc5) proofs for selected results. Version 0.9.0 is the tagged GitHub-only source prerelease toward v1.0 RC; continuous and hyperbolic estimators remain opt-in and experimental.
+- [pid-rs](https://github.com/sepahead/pid-rs): pid-rs is a safe Rust library with Python bindings for partial information decomposition and mutual information. Its reports explain when sensor summaries preserve a decision, how to check the sign of a contribution, and which assumptions each estimate needs.
 - [crebain](https://github.com/sepahead/crebain): CREBAIN is a standalone 3D simulator fusing Gaussian splats, meshes, and aligned camera, audio, and thermal sensor feeds for embodied-agent and physical-intelligence research. It scales multi-agent embodied fleets, enables closed-loop neural control, and branches rival controllers from one exact saved world state to compare them fairly. Optional NCP adapters connect it to Engram neural controllers, Prisoma experiment capture, and Galadriel sensor checks; scenes can load meshes from cobot-atlas and relief-atlas or Gaussian splats converted by Melkor.
-- [NCP](https://github.com/sepahead/NCP): Neuro-Cybernetic Protocol (NCP) is a modular, microsecond-latency lockstep protocol (9.9 µs median Rust, 52.4 µs Python) coupling independent simulators, neural controllers, sensor monitors, and experiment recorders while each keeps its own process and state. Unlike generic messaging transports (gRPC, ZeroMQ, Zenoh), it blocks duplicate steps, reports uncertain failure states honestly instead of guessing, verifies message integrity (SHA-256/HMAC), and creates hash-chained tamper-evident run records backed by 19 Lean 4 proofs over its owner model. Engram, CREBAIN, Prisoma, and Galadriel use the released ncp-local SDK (no application qualification claimed); Haldir speaks its own unreleased NCP interface. The next NCP release is prepared with Lean proofs over its owner model and tested Rust/Python SDKs.
-- [cobot-atlas](https://github.com/sepahead/cobot-atlas): cobot-atlas pairs an end-to-end Python synthetic 3D data generation pipeline with its published MIT dataset of 2,023 unique 3D objects (2,024 GLB files, 33.5 GB) for robot manipulation and Vision-Language-Action (VLA) benchmarking on Hugging Face (3,479+ all-time downloads) with citable Hugging Face and Zenodo DOIs. Hugging Face dataset: https://huggingface.co/datasets/torusprime/cobot-atlas; HF DOI: https://doi.org/10.57967/hf/9199; Zenodo Dataset DOI: https://doi.org/10.5281/zenodo.20707070; Pipeline DOI: https://doi.org/10.5281/zenodo.20697491.
+- [NCP](https://github.com/sepahead/NCP): Neuro-Cybernetic Protocol (NCP) is a modular lockstep protocol coupling independent simulators, neural controllers, sensor monitors, and experiment recorders while each keeps its own process and state. Unlike generic messaging transports (gRPC, ZeroMQ, Zenoh), it limits a wire request to at most one start, reports uncertain failure states instead of guessing, verifies message integrity (SHA-256/HMAC), and creates hash-chained tamper-evident run records with Lean-checked protocol claims and offline transcript verifiers. Its released local SDK supports current local integrations. NCP 2 development replaces the earlier NCP 1 protocol families; Haldir's NCP interface remains unreleased, and application qualification stays with each composition.
+- [cobot-atlas](https://github.com/sepahead/cobot-atlas): cobot-atlas pairs an end-to-end Python synthetic 3D data generation pipeline with its published MIT dataset of 2,023 unique 3D objects (2,024 GLB files, 33.5 GB) for robot manipulation and Vision-Language-Action (VLA) benchmarking on Hugging Face with citable Hugging Face and Zenodo DOIs. Hugging Face dataset: https://huggingface.co/datasets/torusprime/cobot-atlas; HF DOI: https://doi.org/10.57967/hf/9199; Zenodo Dataset DOI: https://doi.org/10.5281/zenodo.20707070; Pipeline DOI: https://doi.org/10.5281/zenodo.20697491.
 - [relief-atlas](https://github.com/sepahead/relief-atlas): relief-atlas is a manifest-driven local and cloud synthetic 3D data generation pipeline (Qwen-Image-2.1 to TRELLIS.2 and cloud backends) spanning 10,079 planned disaster-relief, humanitarian-aid, and civil-protection items (9,509 default-eligible), with policy screening, automated quality assurance, hash-bound certification, and dual GLB mesh plus Gaussian splat (SPZ/SPLAT) export.
 
 ### Supporting tools and modules
@@ -79,7 +77,7 @@ Galadriel compares at least two sensor modalities. It reports when the evidence 
 The composition runs in local simulation. Haldir publishes the commands it authorizes through its own NCP interface, outside this composition. Capture and monitor results never send commands.
 The Engram source is in the private Paper2Brain repository. The public Engram repository is a placeholder.
 The map shows protocol interfaces, libraries, tools, and assets. Applications select the components they need.
-Engram, CREBAIN, Prisoma, and Galadriel can run together as one local experiment. Each program owns its state.
+Bounded local experiments can combine Engram, CREBAIN, Prisoma, and Galadriel through the local NCP profile; complete application qualification remains open. Each program owns its state.
 NCP repository and release status: https://github.com/sepahead/NCP
 
 ## More repositories
@@ -99,9 +97,9 @@ NCP repository and release status: https://github.com/sepahead/NCP
 
 ## Research and writing
 - Linssen, N Babu, Mahmoudian, Rumpe, & Morrison (2026). NESTML 9.0.1 (peer-reviewed research software, credited contributor). https://doi.org/10.5281/zenodo.23758548
-- Mahmoudian (2026). Cobot Atlas — end-to-end Python synthetic 3D data generation pipeline and published MIT robot-manipulation dataset (3,479+ Hugging Face downloads). Hugging Face: https://doi.org/10.57967/hf/9199 · Zenodo: https://doi.org/10.5281/zenodo.20707070
+- Mahmoudian (2026). Cobot Atlas — end-to-end Python synthetic 3D data generation pipeline and published MIT robot-manipulation dataset on Hugging Face. Hugging Face: https://doi.org/10.57967/hf/9199 · Zenodo: https://doi.org/10.5281/zenodo.20707070
 - Mahmoudian (2026). Relief Atlas — local/cloud synthetic 3D data generation pipeline (10,079-item manifest, policy screening, QA-gated mesh & Gaussian-splat export). https://github.com/sepahead/relief-atlas
-- Mahmoudian (2026). pid-rs — 15 technical reports and Mathematical Results Guide establishing 51 proved results (25 theorems, 16 propositions, 4 lemmas, 6 corollaries) across discrete, continuous, and hyperbolic PID with Lean 4 & SMT (Z3, cvc5). https://github.com/sepahead/pid-rs
+- Mahmoudian (2026). pid-rs — safe Rust library with Python bindings for partial information decomposition and mutual information, with reports on sensor summaries, contribution signs, and estimator assumptions. https://github.com/sepahead/pid-rs
 - Mahmoudian (2026). brojapid-activationfunctions v2.0.0 — standalone target-correct BROJA-PID analysis of binary contextual neural activation functions (non-peer-reviewed standalone software; sole author). https://doi.org/10.5281/zenodo.25132267 · https://github.com/sepahead/brojapid-activationfunctions
 - [[Re] Measures for investigating the contextual modulation of information transmission](https://doi.org/10.5281/zenodo.3885793): ReScience C 6(3), 2020 (peer-reviewed); reproducibility repository: https://github.com/sepahead/mahmoudian-2020-rescience.
 - [Passing the Message: Representation Transfer in Modular Balanced Networks](https://doi.org/10.3389/fncom.2019.00079): Frontiers in Computational Neuroscience 13, 79, 2019 (peer-reviewed).

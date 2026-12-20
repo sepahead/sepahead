@@ -980,8 +980,8 @@
       "@id": "https://github.com/sepahead/pid-rs#project",
       "name": "pid-rs",
       "url": "https://github.com/sepahead/pid-rs",
-      "description": "pid-rs is a theory-to-code safe-Rust PID estimation framework and library (pid-core / pid-runlog) with Python bindings for Partial Information Decomposition and mutual information, backed by 15 technical reports establishing 51 proved results (25 theorems, 16 propositions, 4 lemmas, 6 corollaries) covering lattice-order logical implication, log-score/Bayes-risk decomposition, sharp 5-pair sensor decision-reversal thresholds, support-change uniform continuity, dependent finite-sample estimation bounds, exact count-to-atom sign arithmetic, order-independent exact binary64 sums, and continuous/hyperbolic curved-space limits for neural coding, embodied agents, fault-tolerant multisensor systems, and decision analysis. It replaces fragile floating-point heuristics with exact arithmetic, explicit statistical-assumption guards (explaining withheld estimates rather than fabricating numbers), and Lean 4 + SMT (Z3, cvc5) proofs for selected results. Version 0.9.0 is the tagged GitHub-only source prerelease toward v1.0 RC; continuous and hyperbolic estimators remain opt-in and experimental.",
-      "creativeWorkStatus": "v0.9.0 GitHub-only source prerelease (v1.0 RC trajectory); continuous and hyperbolic estimators remain opt-in and experimental.",
+      "description": "pid-rs is a safe Rust library with Python bindings for partial information decomposition and mutual information. Its reports explain when sensor summaries preserve a decision, how to check the sign of a contribution, and which assumptions each estimate needs.",
+      "creativeWorkStatus": "v0.9.0 GitHub-only source-review prerelease; continuous and hyperbolic estimators remain opt-in and experimental.",
       "author": {
         "@id": "https://sepahead.github.io/sepahead/#person"
       },
@@ -1021,8 +1021,8 @@
       "@id": "https://github.com/sepahead/NCP#project",
       "name": "NCP",
       "url": "https://github.com/sepahead/NCP",
-      "description": "Neuro-Cybernetic Protocol (NCP) is a modular, microsecond-latency lockstep protocol (9.9 µs median Rust, 52.4 µs Python) coupling independent simulators, neural controllers, sensor monitors, and experiment recorders while each keeps its own process and state. Unlike generic messaging transports (gRPC, ZeroMQ, Zenoh), it blocks duplicate steps, reports uncertain failure states honestly instead of guessing, verifies message integrity (SHA-256/HMAC), and creates hash-chained tamper-evident run records backed by 19 Lean 4 proofs over its owner model. Engram, CREBAIN, Prisoma, and Galadriel use the released ncp-local SDK (no application qualification claimed); Haldir speaks its own unreleased NCP interface. The next NCP release is prepared with Lean proofs over its owner model and tested Rust/Python SDKs.",
-      "creativeWorkStatus": "ncp-local SDK released; next NCP release prepared; Haldir interface unreleased.",
+      "description": "Neuro-Cybernetic Protocol (NCP) is a modular lockstep protocol coupling independent simulators, neural controllers, sensor monitors, and experiment recorders while each keeps its own process and state. Unlike generic messaging transports (gRPC, ZeroMQ, Zenoh), it limits a wire request to at most one start, reports uncertain failure states instead of guessing, verifies message integrity (SHA-256/HMAC), and creates hash-chained tamper-evident run records with Lean-checked protocol claims and offline transcript verifiers. Its released local SDK supports current local integrations. NCP 2 development replaces the earlier NCP 1 protocol families; Haldir's NCP interface remains unreleased, and application qualification stays with each composition.",
+      "creativeWorkStatus": "Released local SDK; NCP 2 development in progress; Haldir interface unreleased.",
       "alternateName": "Neuro-Cybernetic Protocol",
       "author": {
         "@id": "https://sepahead.github.io/sepahead/#person"
@@ -1045,7 +1045,7 @@
       "@id": "https://github.com/sepahead/cobot-atlas#project",
       "name": "cobot-atlas",
       "url": "https://github.com/sepahead/cobot-atlas",
-      "description": "cobot-atlas pairs an end-to-end Python synthetic 3D data generation pipeline with its published MIT dataset of 2,023 unique 3D objects (2,024 GLB files, 33.5 GB) for robot manipulation and Vision-Language-Action (VLA) benchmarking on Hugging Face (3,479+ all-time downloads) with citable Hugging Face and Zenodo DOIs.",
+      "description": "cobot-atlas pairs an end-to-end Python synthetic 3D data generation pipeline with its published MIT dataset of 2,023 unique 3D objects (2,024 GLB files, 33.5 GB) for robot manipulation and Vision-Language-Action (VLA) benchmarking on Hugging Face with citable Hugging Face and Zenodo DOIs.",
       "creativeWorkStatus": "Public synthetic 3D generation pipeline and MIT dataset on Hugging Face with dataset and pipeline DOIs.",
       "creator": {
         "@id": "https://sepahead.github.io/sepahead/#person"
@@ -1099,7 +1099,7 @@
       "name": "manwe",
       "url": "https://github.com/sepahead/manwe",
       "description": "Manwe benchmarks vision and audio airspace trackers, multi-camera geometry, and multi-target tracking from a transparent Python numerical core with Rust/Candle inference benchmarks, producing candidate perception outputs for simulators like CREBAIN.",
-      "creativeWorkStatus": "Alpha release v0.2.0-alpha.1.",
+      "creativeWorkStatus": "Alpha candidate v0.2.0-alpha.1; registry publication remains open.",
       "author": {
         "@id": "https://sepahead.github.io/sepahead/#person"
       },
@@ -1259,7 +1259,7 @@
           "name": "What is Sepehr Mahmoudian's PhD dissertation about?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Supervised by Michael Wibral at Technische Universität Darmstadt, his doctoral thesis — Partial Information Decomposition and Closed-Loop Simulation of Neural and Embodied Systems on Formally Verified Foundations — establishes 51 proved results across 15 technical reports (lattice-order implication, log-score/Bayes-risk decomposition, sharp 5-pair sensor decision-reversal thresholds, support-change continuity, dependent finite-sample bounds, exact count-to-atom signs, order-independent exact binary64 sums, and continuous/hyperbolic curved-space extensions) with Lean 4 and SMT (Z3, cvc5) verification, paired with reproducible closed-loop neural and embodied simulation tools including Engram, pid-rs, CREBAIN, and NCP."
+            "text": "Supervised by Michael Wibral at Technische Universität Darmstadt, his doctoral thesis — Partial Information Decomposition and Closed-Loop Simulation of Neural and Embodied Systems on Formally Verified Foundations — develops formally checked results on lattice-order implication, log-score/Bayes-risk decomposition, sensor decision-reversal thresholds, support-change continuity, dependent finite-sample bounds, count-to-atom signs, order-independent exact binary64 sums, and continuous/hyperbolic curved-space extensions using Lean 4 and SMT (Z3, cvc5), paired with reproducible closed-loop neural and embodied simulation tools including Engram, pid-rs, CREBAIN, and NCP."
           }
         },
         {
@@ -1267,7 +1267,7 @@
           "name": "What are his main open-source projects and datasets?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "His highlighted work centers on four flagship systems plus a paired synthetic-3D dataset initiative: Engram (domain-specific agentic system for computational neuroscientists turning papers into knowledge graphs and NEST/NESTML models with budgeted closed-loop healing), pid-rs (verifiable Partial Information Decomposition in safe Rust with 51 proved results), CREBAIN (standalone 3D embodied-agent simulator fusing Gaussian splats, meshes, and synced camera/audio/thermal feeds), NCP (modular microsecond-latency lockstep simulation protocol backed by Lean 4 proofs), and the cobot-atlas / relief-atlas synthetic 3D data generation pipelines & datasets (2,023 published MIT robot-manipulation objects on Hugging Face with 3,479+ downloads and HF/Zenodo DOIs, plus a 10,079-item local/cloud disaster-relief mesh & Gaussian-splat pipeline), supported by focused tools for world-model replay, airspace tracking, Gaussian-splat validation, sensor monitoring, scientific figures, and command gating."
+            "text": "His highlighted work centers on four flagship systems plus a paired synthetic-3D dataset initiative: Engram (domain-specific agentic system for computational neuroscientists turning papers into knowledge graphs and NEST/NESTML models with budgeted closed-loop healing), pid-rs (safe Rust library with Python bindings for partial information decomposition and mutual information), CREBAIN (standalone 3D embodied-agent simulator fusing Gaussian splats, meshes, and synced camera/audio/thermal feeds), NCP (modular lockstep simulation protocol with Lean-checked protocol claims), and the cobot-atlas / relief-atlas synthetic 3D data generation pipelines & datasets (2,023 published MIT robot-manipulation objects on Hugging Face with HF/Zenodo DOIs, plus a 10,079-item local/cloud disaster-relief mesh & Gaussian-splat pipeline), supported by focused tools for world-model replay, airspace tracking, Gaussian-splat validation, sensor monitoring, scientific figures, and command gating."
           }
         },
         {
@@ -1360,7 +1360,7 @@
         <span class="work-badge">Core system</span>
       </div>
       <div class="work-headline">Verifiable Partial Information Decomposition in Rust</div>
-      <p class="work-summary"><span>pid-rs is a theory-to-code safe-Rust PID estimation framework and library (pid-core / pid-runlog) with Python bindings for Partial Information Decomposition and mutual information, backed by 15 technical reports establishing 51 proved results (25 theorems, 16 propositions, 4 lemmas, 6 corollaries) covering lattice-order logical implication, log-score/Bayes-risk decomposition, sharp 5-pair sensor decision-reversal thresholds, support-change uniform continuity, dependent finite-sample estimation bounds, exact count-to-atom sign arithmetic, order-independent exact binary64 sums, and continuous/hyperbolic curved-space limits for neural coding, embodied agents, fault-tolerant multisensor systems, and decision analysis. It replaces fragile floating-point heuristics with exact arithmetic, explicit statistical-assumption guards (explaining withheld estimates rather than fabricating numbers), and Lean 4 + SMT (Z3, cvc5) proofs for selected results. Version 0.9.0 is the tagged GitHub-only source prerelease toward v1.0 RC; continuous and hyperbolic estimators remain opt-in and experimental.</span></p>
+      <p class="work-summary"><span>pid-rs is a safe Rust library with Python bindings for partial information decomposition and mutual information. Its reports explain when sensor summaries preserve a decision, how to check the sign of a contribution, and which assumptions each estimate needs.</span></p>
       <div class="work-foot">
         <div class="chip-row"><span class="chip">Information Theory</span><span class="chip">Formal Verification</span><span class="chip">Rust &amp; Python</span></div>
       </div>
@@ -1382,7 +1382,7 @@
         <span class="work-badge">Core system</span>
       </div>
       <div class="work-headline">Modular microsecond-latency lockstep simulation protocol</div>
-      <p class="work-summary"><span>Neuro-Cybernetic Protocol (NCP) is a modular, microsecond-latency lockstep protocol (9.9 µs median Rust, 52.4 µs Python) coupling independent simulators, neural controllers, sensor monitors, and experiment recorders while each keeps its own process and state. Unlike generic messaging transports (gRPC, ZeroMQ, Zenoh), it blocks duplicate steps, reports uncertain failure states honestly instead of guessing, verifies message integrity (SHA-256/HMAC), and creates hash-chained tamper-evident run records backed by 19 Lean 4 proofs over its owner model. Engram, CREBAIN, Prisoma, and Galadriel use the released ncp-local SDK (no application qualification claimed); Haldir speaks its own unreleased NCP interface. The next NCP release is prepared with Lean proofs over its owner model and tested Rust/Python SDKs.</span></p>
+      <p class="work-summary"><span>Neuro-Cybernetic Protocol (NCP) is a modular lockstep protocol coupling independent simulators, neural controllers, sensor monitors, and experiment recorders while each keeps its own process and state. Unlike generic messaging transports (gRPC, ZeroMQ, Zenoh), it limits a wire request to at most one start, reports uncertain failure states instead of guessing, verifies message integrity (SHA-256/HMAC), and creates hash-chained tamper-evident run records with Lean-checked protocol claims and offline transcript verifiers. Its released local SDK supports current local integrations. NCP 2 development replaces the earlier NCP 1 protocol families; Haldir&#39;s NCP interface remains unreleased, and application qualification stays with each composition.</span></p>
       <div class="work-foot">
         <div class="chip-row"><span class="chip">Distributed Systems</span><span class="chip">Formal Verification</span><span class="chip">Fault Tolerance</span></div>
       </div>
@@ -1397,7 +1397,7 @@
         <span class="work-badge">Synthetic 3D pipelines &amp; datasets</span>
       </div>
       <div class="work-headline">Synthetic 3D data generation pipelines &amp; datasets (robotics &amp; disaster relief)</div>
-      <p class="work-summary"><span id="work-cobot-atlas">cobot-atlas pairs an end-to-end Python synthetic 3D data generation pipeline with its published MIT dataset of 2,023 unique 3D objects (2,024 GLB files, 33.5 GB) for robot manipulation and Vision-Language-Action (VLA) benchmarking on Hugging Face (3,479+ all-time downloads) with citable Hugging Face and Zenodo DOIs.</span> <span id="work-relief-atlas">relief-atlas is a manifest-driven local and cloud synthetic 3D data generation pipeline (Qwen-Image-2.1 to TRELLIS.2 and cloud backends) spanning 10,079 planned disaster-relief, humanitarian-aid, and civil-protection items (9,509 default-eligible), with policy screening, automated quality assurance, hash-bound certification, and dual GLB mesh plus Gaussian splat (SPZ/SPLAT) export.</span></p>
+      <p class="work-summary"><span id="work-cobot-atlas">cobot-atlas pairs an end-to-end Python synthetic 3D data generation pipeline with its published MIT dataset of 2,023 unique 3D objects (2,024 GLB files, 33.5 GB) for robot manipulation and Vision-Language-Action (VLA) benchmarking on Hugging Face with citable Hugging Face and Zenodo DOIs.</span> <span id="work-relief-atlas">relief-atlas is a manifest-driven local and cloud synthetic 3D data generation pipeline (Qwen-Image-2.1 to TRELLIS.2 and cloud backends) spanning 10,079 planned disaster-relief, humanitarian-aid, and civil-protection items (9,509 default-eligible), with policy screening, automated quality assurance, hash-bound certification, and dual GLB mesh plus Gaussian splat (SPZ/SPLAT) export.</span></p>
       <div class="work-foot">
         <div class="chip-row"><span class="chip">Synthetic Data</span><span class="chip">Data Pipelines</span><span class="chip">3D Meshes &amp; Splats</span><span class="chip">Embodied Agents / VLA</span><span class="chip">Robotics</span></div>
         <div class="ext-row"><a class="ext-link" href="https://github.com/sepahead/cobot-atlas" target="_blank" rel="noopener noreferrer">cobot-atlas GitHub</a><a class="ext-link" href="https://huggingface.co/datasets/torusprime/cobot-atlas" target="_blank" rel="noopener noreferrer">Hugging Face dataset</a><a class="ext-link" href="https://github.com/sepahead/relief-atlas" target="_blank" rel="noopener noreferrer">relief-atlas GitHub</a><a class="ext-link" href="https://doi.org/10.57967/hf/9199" target="_blank" rel="noopener noreferrer">HF DOI</a><a class="ext-link" href="https://doi.org/10.5281/zenodo.20707070" target="_blank" rel="noopener noreferrer">Zenodo DOI</a></div>
@@ -1470,7 +1470,7 @@
 <p><strong>Different jobs:</strong> Engram runs neural models. CREBAIN runs a standalone 3D environment and sensor fusion. Galadriel optionally checks sensors for possible tampering. Prisoma organizes experiments and evidence for embodied agents. NCP defines their shared messages.</p>
 <p><strong>Neural loop:</strong> Engram runs NEST networks. It sends action proposals to the CREBAIN body simulation and receives sensor data through NCP.</p>
 <p><strong>CREBAIN and Prisoma:</strong> Prisoma records each command before CREBAIN executes it. Its sensor adapter joins the command to the original NCP sensor exchanges; a complete embodied experiment remains under qualification.</p>
-<p><strong>Local four-program composition.</strong> Engram, CREBAIN, Prisoma, and Galadriel can run together as one local experiment. Each program owns its state.</p>
+<p><strong>Local four-program composition.</strong> Bounded local experiments can combine Engram, CREBAIN, Prisoma, and Galadriel through the local NCP profile; complete application qualification remains open. Each program owns its state.</p>
 <p>The Engram source is in the private Paper2Brain repository. The public Engram repository is a placeholder. <a href="https://github.com/sepahead/NCP" target="_blank" rel="noopener noreferrer">Read about NCP</a>.</p>
 <details>
 <summary>Components and sensors</summary>
@@ -1499,7 +1499,7 @@
       <div class="thesis-eyebrow">Doctoral Dissertation · Technische Universität Darmstadt · Supervisor: Michael Wibral</div>
       <h3 class="thesis-title">Partial Information Decomposition and Closed-Loop Simulation of Neural and Embodied Systems on Formally Verified Foundations</h3>
       <p class="thesis-desc">
-        Establishes 51 proved results across 15 technical reports (lattice-order logical implication, log-score/Bayes-risk decomposition, sharp 5-pair sensor decision-reversal thresholds, support-change uniform continuity, dependent finite-sample estimation bounds, exact count-to-atom signs, order-independent exact binary64 sums, and continuous/hyperbolic curved-space extensions) with Lean 4 and SMT (Z3, cvc5) verification, paired with reproducible closed-loop neural and embodied simulation tools (Engram, pid-rs, CREBAIN, NCP).
+        Develops formally checked results on lattice-order logical implication, log-score/Bayes-risk decomposition, sensor decision-reversal thresholds, support-change uniform continuity, dependent finite-sample estimation bounds, count-to-atom signs, order-independent exact binary64 sums, and continuous/hyperbolic curved-space extensions using Lean 4 and SMT (Z3, cvc5), paired with reproducible closed-loop neural and embodied simulation tools (Engram, pid-rs, CREBAIN, NCP).
       </p>
     </article>
 
@@ -1514,7 +1514,7 @@
       <li class="pub-item">
         <span class="pub-year">2026</span>
         <span class="pub-body">
-          <strong>Mahmoudian, S.</strong> <em>Cobot Atlas</em>: end-to-end Python synthetic 3D data generation pipeline and published MIT robot-manipulation dataset (2,023 objects; 3,479+ Hugging Face downloads).
+          <strong>Mahmoudian, S.</strong> <em>Cobot Atlas</em>: end-to-end Python synthetic 3D data generation pipeline and published MIT robot-manipulation dataset (2,023 objects, available on Hugging Face).
           <a class="pub-doi" href="https://doi.org/10.57967/hf/9199" target="_blank" rel="noopener noreferrer">doi:10.57967/hf/9199</a>
           <a class="pub-doi" href="https://doi.org/10.5281/zenodo.20707070" target="_blank" rel="noopener noreferrer">doi:10.5281/zenodo.20707070</a>
         </span>
@@ -1522,7 +1522,7 @@
       <li class="pub-item">
         <span class="pub-year">2026</span>
         <span class="pub-body">
-          <strong>Mahmoudian, S.</strong> <em>pid-rs</em>: 15 technical reports and Mathematical Results Guide establishing 51 proved results (25 theorems, 16 propositions, 4 lemmas, 6 corollaries) across discrete, continuous, and hyperbolic PID with Lean 4 &amp; SMT (Z3, cvc5).
+          <strong>Mahmoudian, S.</strong> <em>pid-rs</em>: safe Rust library with Python bindings for partial information decomposition and mutual information, with reports on sensor summaries, contribution signs, and estimator assumptions.
           <a class="pub-doi" href="https://github.com/sepahead/pid-rs" target="_blank" rel="noopener noreferrer">github.com/sepahead/pid-rs</a>
         </span>
       </li>
@@ -1713,11 +1713,11 @@
     </details>
     <details>
       <summary>What is his PhD dissertation about?</summary>
-      <p>Supervised by Michael Wibral at Technische Universität Darmstadt, his doctoral thesis — <em>Partial Information Decomposition and Closed-Loop Simulation of Neural and Embodied Systems on Formally Verified Foundations</em> — establishes 51 proved results across 15 technical reports (lattice-order implication, log-score/Bayes-risk decomposition, sharp 5-pair sensor decision-reversal thresholds, support-change continuity, dependent finite-sample bounds, exact count-to-atom signs, order-independent exact binary64 sums, and continuous/hyperbolic curved-space extensions) with Lean 4 and SMT (Z3, cvc5) verification, paired with reproducible closed-loop neural and embodied simulation tools including Engram, pid-rs, CREBAIN, and NCP.</p>
+      <p>Supervised by Michael Wibral at Technische Universität Darmstadt, his doctoral thesis — <em>Partial Information Decomposition and Closed-Loop Simulation of Neural and Embodied Systems on Formally Verified Foundations</em> — develops formally checked results on lattice-order implication, log-score/Bayes-risk decomposition, sensor decision-reversal thresholds, support-change continuity, dependent finite-sample bounds, count-to-atom signs, order-independent exact binary64 sums, and continuous/hyperbolic curved-space extensions using Lean 4 and SMT (Z3, cvc5), paired with reproducible closed-loop neural and embodied simulation tools including Engram, pid-rs, CREBAIN, and NCP.</p>
     </details>
     <details>
       <summary>What are his main open-source projects and datasets?</summary>
-      <p>His highlighted work centers on four flagship systems plus a paired synthetic-3D dataset initiative: Engram (domain-specific agentic system for computational neuroscientists turning papers into knowledge graphs and NEST/NESTML models with budgeted closed-loop healing), pid-rs (verifiable Partial Information Decomposition in safe Rust with 51 proved results), CREBAIN (standalone 3D embodied-agent simulator fusing Gaussian splats, meshes, and synced camera/audio/thermal feeds), NCP (modular microsecond-latency lockstep simulation protocol backed by Lean 4 proofs), and the cobot-atlas / relief-atlas synthetic 3D data generation pipelines &amp; datasets (2,023 published MIT robot-manipulation objects on Hugging Face with 3,479+ downloads and HF/Zenodo DOIs, plus a 10,079-item local/cloud disaster-relief mesh &amp; Gaussian-splat pipeline), supported by focused tools for world-model replay, airspace tracking, Gaussian-splat validation, sensor monitoring, scientific figures, and command gating.</p>
+      <p>His highlighted work centers on four flagship systems plus a paired synthetic-3D dataset initiative: Engram (domain-specific agentic system for computational neuroscientists turning papers into knowledge graphs and NEST/NESTML models with budgeted closed-loop healing), pid-rs (safe Rust library with Python bindings for partial information decomposition and mutual information), CREBAIN (standalone 3D embodied-agent simulator fusing Gaussian splats, meshes, and synced camera/audio/thermal feeds), NCP (modular lockstep simulation protocol with Lean-checked protocol claims), and the cobot-atlas / relief-atlas synthetic 3D data generation pipelines &amp; datasets (2,023 published MIT robot-manipulation objects on Hugging Face with HF/Zenodo DOIs, plus a 10,079-item local/cloud disaster-relief mesh &amp; Gaussian-splat pipeline), supported by focused tools for world-model replay, airspace tracking, Gaussian-splat validation, sensor monitoring, scientific figures, and command gating.</p>
     </details>
     <details>
       <summary>Where has he worked and studied?</summary>

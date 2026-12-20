@@ -3,7 +3,7 @@
 export const LOCAL_NCP = {
   title: "Local four-program composition",
   profile: "ncp.local-lockstep.v1",
-  status: "Engram, CREBAIN, Prisoma, and Galadriel can run together as one local experiment. Each program owns its state.",
+  status: "Bounded local experiments can combine Engram, CREBAIN, Prisoma, and Galadriel through the local NCP profile; complete application qualification remains open. Each program owns its state.",
   overview: "Engram runs neural models. CREBAIN runs a standalone 3D environment and sensor fusion. Galadriel optionally checks sensors for possible tampering. Prisoma organizes experiments and evidence for embodied agents. NCP defines their shared messages.",
   example: "The four-owner reference routes CREBAIN observations to Engram and returns its action proposals. Galadriel records diagnostics, and Prisoma captures complete exchanges. Applications can select smaller compositions through the modular interface.",
   summary: "Engram coordinates one local experiment and owns the neural state. CREBAIN owns the body and fusion state. Prisoma records the step pairs. Galadriel records the detector output.",
@@ -48,10 +48,10 @@ export const EDGE_TYPES = {
 // Every edge names the evidence that supports it. Library edges point from the user to the library;
 // data, asset and model edges point from the provider to the consumer.
 export const ECOSYSTEM_EDGES = [
-  { a: "ncp", b: "engram", kind: "protocol", role: "neural", label: "Neural", labelAt: [240, 303], bow: 0, evidence: "NCP local v1 profile ncp.local-lockstep.v1; Paper2Brain neural owner (private source)" },
-  { a: "ncp", b: "galadriel", kind: "protocol", role: "monitor", label: "Monitor", labelAt: [323, 239], bow: 0, evidence: "galadriel crates/galadriel-local-adapter on ncp-local 1.0.0" },
-  { a: "ncp", b: "prisoma", kind: "protocol", role: "capture", label: "Capture", labelAt: [488, 326], bow: 0, evidence: "prisoma crates/ncp-local-capture" },
-  { a: "ncp", b: "crebain", kind: "protocol", role: "body", label: "Body", labelAt: [447, 435], bow: 0, evidence: "crebain docs/NATIVE_NCP_SIMULATION.md, local NCP body" },
+  { a: "ncp", b: "engram", kind: "protocol", role: "neural", label: "Neural", labelAt: [240, 303], bow: 0, evidence: "NCP local v1 profile ncp.local-lockstep.v1; Paper2Brain neural owner (private source); NCP v1 qualification in progress" },
+  { a: "ncp", b: "galadriel", kind: "protocol", role: "monitor", label: "Monitor", labelAt: [323, 239], bow: 0, evidence: "galadriel crates/galadriel-local-adapter; NCP 2 loop reader present" },
+  { a: "ncp", b: "prisoma", kind: "protocol", role: "capture", label: "Capture", labelAt: [488, 326], bow: 0, evidence: "prisoma integrations/ncp-transcript (capture observer), pins public ncp-local SDK" },
+  { a: "ncp", b: "crebain", kind: "protocol", role: "body", label: "Body", labelAt: [447, 435], bow: 0, evidence: "crebain docs/NATIVE_NCP_SIMULATION.md, local body and NCP 2 simulation paths" },
   { a: "ncp", b: "haldir", kind: "contract", label: "Authorization", labelAt: [196, 232], bow: 0, evidence: `haldir crates/${HALDIR_NCP.crate} at NCP wire ${HALDIR_NCP.wire} ${HALDIR_NCP.candidate}` },
   { a: "galadriel", b: "pidrs", kind: "library", label: "PID library", bow: -8, evidence: "galadriel Cargo.toml: pid-core, optional dependence feature" },
   { a: "prisoma", b: "pidrs", kind: "library", label: "PID library", bow: 8, evidence: "prisoma pid-rs submodule; Cargo.lock pid-core" },

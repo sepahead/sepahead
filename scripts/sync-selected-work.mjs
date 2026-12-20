@@ -500,7 +500,7 @@ function renderJsonLd() {
           name: "What is Sepehr Mahmoudian's PhD dissertation about?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Supervised by Michael Wibral at Technische Universität Darmstadt, his doctoral thesis — Partial Information Decomposition and Closed-Loop Simulation of Neural and Embodied Systems on Formally Verified Foundations — establishes 51 proved results across 15 technical reports (lattice-order implication, log-score/Bayes-risk decomposition, sharp 5-pair sensor decision-reversal thresholds, support-change continuity, dependent finite-sample bounds, exact count-to-atom signs, order-independent exact binary64 sums, and continuous/hyperbolic curved-space extensions) with Lean 4 and SMT (Z3, cvc5) verification, paired with reproducible closed-loop neural and embodied simulation tools including Engram, pid-rs, CREBAIN, and NCP.",
+            text: "Supervised by Michael Wibral at Technische Universität Darmstadt, his doctoral thesis — Partial Information Decomposition and Closed-Loop Simulation of Neural and Embodied Systems on Formally Verified Foundations — develops formally checked results on lattice-order implication, log-score/Bayes-risk decomposition, sensor decision-reversal thresholds, support-change continuity, dependent finite-sample bounds, count-to-atom signs, order-independent exact binary64 sums, and continuous/hyperbolic curved-space extensions using Lean 4 and SMT (Z3, cvc5), paired with reproducible closed-loop neural and embodied simulation tools including Engram, pid-rs, CREBAIN, and NCP.",
           },
         },
         {
@@ -508,7 +508,7 @@ function renderJsonLd() {
           name: "What are his main open-source projects and datasets?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "His highlighted work centers on four flagship systems plus a paired synthetic-3D dataset initiative: Engram (domain-specific agentic system for computational neuroscientists turning papers into knowledge graphs and NEST/NESTML models with budgeted closed-loop healing), pid-rs (verifiable Partial Information Decomposition in safe Rust with 51 proved results), CREBAIN (standalone 3D embodied-agent simulator fusing Gaussian splats, meshes, and synced camera/audio/thermal feeds), NCP (modular microsecond-latency lockstep simulation protocol backed by Lean 4 proofs), and the cobot-atlas / relief-atlas synthetic 3D data generation pipelines & datasets (2,023 published MIT robot-manipulation objects on Hugging Face with 3,479+ downloads and HF/Zenodo DOIs, plus a 10,079-item local/cloud disaster-relief mesh & Gaussian-splat pipeline), supported by focused tools for world-model replay, airspace tracking, Gaussian-splat validation, sensor monitoring, scientific figures, and command gating.",
+            text: "His highlighted work centers on four flagship systems plus a paired synthetic-3D dataset initiative: Engram (domain-specific agentic system for computational neuroscientists turning papers into knowledge graphs and NEST/NESTML models with budgeted closed-loop healing), pid-rs (safe Rust library with Python bindings for partial information decomposition and mutual information), CREBAIN (standalone 3D embodied-agent simulator fusing Gaussian splats, meshes, and synced camera/audio/thermal feeds), NCP (modular lockstep simulation protocol with Lean-checked protocol claims), and the cobot-atlas / relief-atlas synthetic 3D data generation pipelines & datasets (2,023 published MIT robot-manipulation objects on Hugging Face with HF/Zenodo DOIs, plus a 10,079-item local/cloud disaster-relief mesh & Gaussian-splat pipeline), supported by focused tools for world-model replay, airspace tracking, Gaussian-splat validation, sensor monitoring, scientific figures, and command gating.",
           },
         },
         {
@@ -569,16 +569,14 @@ Python, TypeScript, C++, and Tauri.
 ## Current research
 PhD dissertation at Technische Universität Darmstadt (Supervisor: Michael
 Wibral): "Partial Information Decomposition and Closed-Loop Simulation of Neural
-and Embodied Systems on Formally Verified Foundations." The thesis establishes
-51 proved results (25 theorems, 16 propositions, 4 lemmas, 6 corollaries) across
-15 technical reports — covering lattice-order implication, log-score/Bayes-risk
-decomposition, sharp 5-pair sensor decision-reversal thresholds, support-change
-continuity, dependent finite-sample estimation bounds, exact count-to-atom sign
-arithmetic, order-independent exact binary64 sums, continuous and hyperbolic
-curved-space limits, and Lean 4 + SMT (Z3, cvc5) proofs — paired with
-reproducible closed-loop neural and embodied simulation tools including Engram
-(rubric-graded, budgeted closed-loop paper-to-NEST/NESTML modeling), pid-rs,
-CREBAIN, and NCP.
+and Embodied Systems on Formally Verified Foundations." The thesis develops
+formally checked results covering lattice-order implication, log-score/Bayes-risk
+decomposition, sensor decision-reversal thresholds, support-change continuity,
+dependent finite-sample estimation bounds, count-to-atom signs, order-independent
+exact binary64 sums, and continuous and hyperbolic curved-space limits using
+Lean 4 and SMT (Z3, cvc5), paired with reproducible closed-loop neural and
+embodied simulation tools including Engram (rubric-graded, budgeted closed-loop
+paper-to-NEST/NESTML modeling), pid-rs, CREBAIN, and NCP.
 
 ## Unlisted mural archive
 The animated mural system is intentionally omitted from the visible GitHub
@@ -628,9 +626,9 @@ ${more.join("\n")}
 
 ## Research and writing
 - Linssen, N Babu, Mahmoudian, Rumpe, & Morrison (2026). NESTML 9.0.1 (peer-reviewed research software, credited contributor). https://doi.org/10.5281/zenodo.23758548
-- Mahmoudian (2026). Cobot Atlas — end-to-end Python synthetic 3D data generation pipeline and published MIT robot-manipulation dataset (3,479+ Hugging Face downloads). Hugging Face: https://doi.org/10.57967/hf/9199 · Zenodo: https://doi.org/10.5281/zenodo.20707070
+- Mahmoudian (2026). Cobot Atlas — end-to-end Python synthetic 3D data generation pipeline and published MIT robot-manipulation dataset on Hugging Face. Hugging Face: https://doi.org/10.57967/hf/9199 · Zenodo: https://doi.org/10.5281/zenodo.20707070
 - Mahmoudian (2026). Relief Atlas — local/cloud synthetic 3D data generation pipeline (10,079-item manifest, policy screening, QA-gated mesh & Gaussian-splat export). https://github.com/sepahead/relief-atlas
-- Mahmoudian (2026). pid-rs — 15 technical reports and Mathematical Results Guide establishing 51 proved results (25 theorems, 16 propositions, 4 lemmas, 6 corollaries) across discrete, continuous, and hyperbolic PID with Lean 4 & SMT (Z3, cvc5). https://github.com/sepahead/pid-rs
+- Mahmoudian (2026). pid-rs — safe Rust library with Python bindings for partial information decomposition and mutual information, with reports on sensor summaries, contribution signs, and estimator assumptions. https://github.com/sepahead/pid-rs
 - Mahmoudian (2026). brojapid-activationfunctions v2.0.0 — standalone target-correct BROJA-PID analysis of binary contextual neural activation functions (non-peer-reviewed standalone software; sole author). https://doi.org/10.5281/zenodo.25132267 · https://github.com/sepahead/brojapid-activationfunctions
 - [[Re] Measures for investigating the contextual modulation of information transmission](https://doi.org/10.5281/zenodo.3885793): ReScience C 6(3), 2020 (peer-reviewed); reproducibility repository: https://github.com/sepahead/mahmoudian-2020-rescience.
 - [Passing the Message: Representation Transfer in Modular Balanced Networks](https://doi.org/10.3389/fncom.2019.00079): Frontiers in Computational Neuroscience 13, 79, 2019 (peer-reviewed).
