@@ -10,7 +10,7 @@
 //   • line patterns, arrowheads, labels, and a visible legend identify each
 //     relationship without requiring color or animation.
 // NCP is the central shared interface, not a runtime broker or required bundle.
-// The overview separates local adapters, Haldir's NCP 1.0 interface,
+// The overview separates local adapters, Haldir's NCP interface,
 // library dependencies, and asset/tool/export context.
 // The project marks share dark surfaces, faceted geometry, and metal rims.
 // NCP has opposed contract rails and separate request/outcome paths.

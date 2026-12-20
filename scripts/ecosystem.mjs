@@ -37,7 +37,7 @@ export const HALDIR_NCP = { wire: "1.0", candidate: "1.0.0-rc.1", crate: "haldir
 // the NCP colour: paired rails carry local requests and results, and Haldir's single rail
 // carries commands in one direction.
 export const EDGE_TYPES = {
-  protocol: { label: "Local NCP 1.0 interface", pattern: "solid paired arrows for requests and results on each owner's own process channel, with the released local SDK 1.0.0" },
+  protocol: { label: "Local NCP interface", pattern: "solid paired arrows for requests and results on each owner's own process channel, through the released local NCP SDK" },
   library: { label: "Uses a library", pattern: "dashed line with an open arrowhead at the library" },
   environment: { label: "Sensor data path", pattern: "long dashed line with a filled arrowhead toward the recorder" },
   contract: { label: "Haldir: authorized commands", pattern: "single solid arrow into NCP: Haldir stops unauthorized or replayed actions until signed intent and rules pass. It checks each signed controller intent and publishes only the command it authorizes, with its own authority lease, on its own NCP interface outside the local profile. Nothing returns to Haldir over NCP: intents arrive through Haldir's own admission interface" },
