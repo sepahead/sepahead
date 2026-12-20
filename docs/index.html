@@ -1078,7 +1078,7 @@
       "@id": "https://github.com/sepahead/prisoma#project",
       "name": "prisoma",
       "url": "https://github.com/sepahead/prisoma",
-      "description": "Prisoma evaluates action-conditioned world models by recording commands and NCP exchanges before outcomes occur, so every run can be replayed and analyzed exactly. It optionally calls pid-rs for information analysis of CREBAIN sensor logs.",
+      "description": "Prisoma is a research harness for pre-registered, action-conditioned experiments. Its exact-fork reference commits candidate actions and forecasts before outcomes, executes the selected action through Agent Bridge, restores branch labels from one saved state, and verifies replay. An optional CREBAIN adapter records canonical commands alongside original NCP exchanges and reconstructs sensor observations; the pinned pid-rs submodule supplies run-log validation and opt-in PID analysis on declared datasets. These software paths are separate from scientific validation.",
       "creativeWorkStatus": "Research software. Version 0.9.0 source prerelease.",
       "author": {
         "@id": "https://sepahead.github.io/sepahead/#person"
@@ -1411,7 +1411,7 @@
         <a class="tool-name" href="https://github.com/sepahead/prisoma" target="_blank" rel="noopener noreferrer"><b>prisoma</b></a>
         <span class="tool-lang">Rust · Python</span>
       </div>
-      <p class="tool-summary"><span>Prisoma evaluates action-conditioned world models by recording commands and NCP exchanges before outcomes occur, so every run can be replayed and analyzed exactly. It optionally calls pid-rs for information analysis of CREBAIN sensor logs.</span></p>
+      <p class="tool-summary"><span>Prisoma is a research harness for pre-registered, action-conditioned experiments. Its exact-fork reference commits candidate actions and forecasts before outcomes, executes the selected action through Agent Bridge, restores branch labels from one saved state, and verifies replay. An optional CREBAIN adapter records canonical commands alongside original NCP exchanges and reconstructs sensor observations; the pinned pid-rs submodule supplies run-log validation and opt-in PID analysis on declared datasets. These software paths are separate from scientific validation.</span></p>
     </li>
     <li class="tool-row proj" id="work-manwe" style="--card-accent-d:#38bdf8;--card-accent-l:#0369a1">
       <div class="tool-head">
@@ -1466,10 +1466,10 @@
 <li><strong>Mesh dataset</strong>: dotted line with a filled arrowhead toward the simulator.</li>
 <li><strong>Asset or model tool</strong>: dashed line with a filled arrowhead toward the simulator.</li>
 </ul>
-<p>CREBAIN has no pid-rs dependency. Its recordings reach pid-rs through Prisoma&#39;s optional information analysis. Engram renders its figures through Cortexel&#39;s figure contracts.</p>
+<p>CREBAIN has no pid-rs dependency. Prisoma links pid-rs for declared datasets and run-log validation; no CREBAIN-log PID route is implemented. Engram renders its figures through Cortexel&#39;s figure contracts.</p>
 <p><strong>Different jobs:</strong> Engram runs neural models. CREBAIN runs a standalone 3D environment and sensor fusion. Galadriel optionally checks sensors for possible tampering. Prisoma organizes experiments and evidence for embodied agents. NCP defines their shared messages.</p>
 <p><strong>Neural loop:</strong> Engram runs NEST networks. It sends action proposals to the CREBAIN body simulation and receives sensor data through NCP.</p>
-<p><strong>CREBAIN and Prisoma:</strong> Prisoma records each command before CREBAIN executes it. It joins the related sensor and neural steps into one experiment record.</p>
+<p><strong>CREBAIN and Prisoma:</strong> Prisoma records each command before CREBAIN executes it. Its sensor adapter joins the command to the original NCP sensor exchanges; a complete embodied experiment remains under qualification.</p>
 <p><strong>Local four-program composition.</strong> Engram, CREBAIN, Prisoma, and Galadriel can run together as one local experiment. Each program owns its state.</p>
 <p>The Engram source is in the private Paper2Brain repository. The public Engram repository is a placeholder. <a href="https://github.com/sepahead/NCP" target="_blank" rel="noopener noreferrer">Read about NCP</a>.</p>
 <details>

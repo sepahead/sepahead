@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 52" width="820" height="52" role="img" aria-label="prisoma (research): Commits world-model forecasts before outcomes exist via exact replay.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 52" width="820" height="52" role="img" aria-label="prisoma (research): Pre-registered exact-fork harness for world-model action forecasts and replay.">
   <defs>
     <linearGradient id="wash0" x1="0%" y1="50%" x2="32%" y2="50%"><stop offset="0%" stop-color="#241a44" stop-opacity="0.72"/><stop offset="100%" stop-color="#241a44" stop-opacity="0"/></linearGradient>
   </defs>
@@ -20,7 +20,7 @@
     <path d="M3.75 11 v30" class="spine c0" stroke-width="3.5" stroke-linecap="round"/>
     <text x="22" y="30.5" class="row-title c0">prisoma</text>
     <line x1="134" y1="15" x2="134" y2="37" class="row-divider"/>
-    <text x="150" y="30" class="desc">Commits world-model forecasts before outcomes exist via exact replay.</text>
+    <text x="150" y="30" class="desc">Pre-registered exact-fork harness for world-model action forecasts and replay.</text>
     <circle cx="792" cy="26" r="4.5" fill="none" stroke-width="1.4" class="glyph-stroke c0"/><circle cx="792" cy="26" r="1.5" class="glyph-fill c0"/><text x="781" y="30" text-anchor="end" class="badge c0">research</text>
   </g>
 </svg>

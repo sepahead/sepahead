@@ -15,10 +15,10 @@ export const LOCAL_NCP = {
   target: "Engram runs NEST networks. It sends action proposals to the CREBAIN body simulation and receives sensor data through NCP.",
   sensors: "Each camera and microphone keeps its identity and timing. Prisoma defines features, source groups, targets, and statistical assumptions. pid-rs estimates the declared quantities for two to four source variables. NCP does not limit the number of sensors.",
   monitor: "Galadriel compares at least two sensor modalities. It reports when the evidence is not sufficient.",
-  environment: "Prisoma records each command before CREBAIN executes it. It joins the related sensor and neural steps into one experiment record.",
+  environment: "Prisoma records each command before CREBAIN executes it. Its sensor adapter joins the command to the original NCP sensor exchanges; a complete embodied experiment remains under qualification.",
   assets: "cobot-atlas supplies robotics meshes, and relief-atlas supplies disaster-relief and defense meshes for CREBAIN scenes. Melkor converts Gaussian-splat scenes for CREBAIN and wraps external reconstruction programs. Manwe makes perception models for CREBAIN sensors.",
   reading: "Filled arrowheads show where data, assets or messages go. Open arrowheads point to a library that a project uses.",
-  pidPaths: "CREBAIN has no pid-rs dependency. Its recordings reach pid-rs through Prisoma's optional information analysis. Engram renders its figures through Cortexel's figure contracts.",
+  pidPaths: "CREBAIN has no pid-rs dependency. Prisoma links pid-rs for declared datasets and run-log validation; no CREBAIN-log PID route is implemented. Engram renders its figures through Cortexel's figure contracts.",
   guide: "https://github.com/sepahead/NCP",
   roles: [
     { id: "engram", name: "Engram", role: "Neural owner", lines: ["Persistent network", "Private neural state", "Exact readout interval"] },

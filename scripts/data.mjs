@@ -112,12 +112,12 @@ export const PROJECTS = [
   // --- Supporting tools & specialized modules (compact rows below featured) ---
   {
     name: "prisoma", slug: "prisoma", featured: false,
-    headline: "Replayable world-model evaluation",
+    headline: "World-model experiment harness",
     accent: "#a78bfa", light: "#58488a", grad: "#241a44",
     phase: "research", repo: "sepahead/prisoma",
-    desc: "Commits world-model forecasts before outcomes exist via exact replay.",
+    desc: "Pre-registered exact-fork harness for world-model action forecasts and replay.",
     stack: ["Rust", "Python"],
-    summary: "Prisoma evaluates action-conditioned world models by recording commands and NCP exchanges before outcomes occur, so every run can be replayed and analyzed exactly. It optionally calls pid-rs for information analysis of CREBAIN sensor logs.",
+    summary: "Prisoma is a research harness for pre-registered, action-conditioned experiments. Its exact-fork reference commits candidate actions and forecasts before outcomes, executes the selected action through Agent Bridge, restores branch labels from one saved state, and verifies replay. An optional CREBAIN adapter records canonical commands alongside original NCP exchanges and reconstructs sensor observations; the pinned pid-rs submodule supplies run-log validation and opt-in PID analysis on declared datasets. These software paths are separate from scientific validation.",
     status: "Research software. Version 0.9.0 source prerelease.",
     schemaType: "SoftwareSourceCode",
     languages: ["Rust", "Python"],
