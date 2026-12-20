@@ -64,7 +64,7 @@ export const PROJECTS = [
     headline: "Modular microsecond-latency lockstep simulation protocol",
     accent: "#fbbf24", light: "#b45309", grad: "#2b1e0d",
     stars: 16, repo: "sepahead/NCP",
-    desc: "NCP 2 links independent programs: at-most-once steps, honest verdicts, authenticated frames, and verifiable transcripts.",
+    desc: "Neuro-Cybernetic Protocol for embodied agents: at-most-once steps, honest verdicts, authenticated frames, and verifiable transcripts.",
     stack: ["Distributed Systems", "Formal Verification", "Fault Tolerance"],
     summary: "Neuro-Cybernetic Protocol (NCP) is a modular, microsecond-latency lockstep protocol (9.9 µs median Rust, 52.4 µs Python) coupling independent simulators, neural controllers, sensor monitors, and experiment recorders while each keeps its own process and state. Unlike generic messaging transports (gRPC, ZeroMQ, Zenoh), it blocks duplicate steps, reports uncertain failure states honestly instead of guessing, verifies message integrity (SHA-256/HMAC), and creates hash-chained tamper-evident run records backed by 19 Lean 4 proofs over its owner model. Engram, CREBAIN, Prisoma, and Galadriel use the released ncp-local SDK 1.0.1 (no application qualification claimed); Haldir speaks the separate unreleased wire 1.0 candidate. NCP 2.0.0 is prepared with Lean proofs over its owner model and tested Rust/Python SDKs.",
     status: "ncp-local SDK 1.0.1 released; wire 1.0 candidate unreleased; NCP 2.0.0 prepared.",
