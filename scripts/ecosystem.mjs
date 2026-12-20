@@ -8,7 +8,7 @@ export const LOCAL_NCP = {
   example: "The four-owner reference routes CREBAIN observations to Engram and returns its action proposals. Galadriel records diagnostics, and Prisoma captures complete exchanges. Applications can select smaller compositions through the modular interface.",
   summary: "Engram coordinates one local experiment and owns the neural state. CREBAIN owns the body and fusion state. Prisoma records the step pairs. Galadriel records the detector output.",
   transport: "Each owner exchanges bounded requests and results through its own private process channel. NCP defines the shared contract.",
-  boundary: "The composition runs in local simulation. Haldir publishes the commands it authorizes through its own NCP wire 1.0 interface, outside this composition. Capture and monitor results never send commands.",
+  boundary: "The composition runs in local simulation. Haldir publishes the commands it authorizes through its own NCP interface, outside this composition. Capture and monitor results never send commands.",
   availability: "The Engram source is in the private Paper2Brain repository. The public Engram repository is a placeholder.",
   research: "The map shows protocol interfaces, libraries, tools, and assets. Applications select the components they need.",
   composition: "CREBAIN runs standalone. Applications can add Engram neural models, Prisoma recording, or Galadriel monitoring. One endpoint can expose several identified sensors.",
@@ -40,7 +40,7 @@ export const EDGE_TYPES = {
   protocol: { label: "Local NCP 1.0 interface", pattern: "solid paired arrows for requests and results on each owner's own process channel, with the released local SDK 1.0.0" },
   library: { label: "Uses a library", pattern: "dashed line with an open arrowhead at the library" },
   environment: { label: "Sensor data path", pattern: "long dashed line with a filled arrowhead toward the recorder" },
-  contract: { label: `Haldir: authorized commands, NCP wire ${HALDIR_NCP.wire}`, pattern: `single solid arrow into NCP: Haldir checks each signed controller intent and publishes only the command it authorizes, with its own authority lease, on the wire ${HALDIR_NCP.wire} release candidate and outside the local profile. Nothing returns to Haldir over NCP: the candidate wire has no authority feedback, and intents arrive through Haldir's own admission interface` },
+  contract: { label: "Haldir: authorized commands", pattern: "single solid arrow into NCP: Haldir stops unauthorized or replayed actions until signed intent and rules pass. It checks each signed controller intent and publishes only the command it authorizes, with its own authority lease, on its own NCP interface outside the local profile. Nothing returns to Haldir over NCP: intents arrive through Haldir's own admission interface" },
   dataset: { label: "Mesh dataset", pattern: "dotted line with a filled arrowhead toward the simulator" },
   tool: { label: "Asset or model tool", pattern: "dashed line with a filled arrowhead toward the simulator" },
 };

@@ -20,10 +20,11 @@ test("every edge names its evidence and Haldir's interface follows its declared 
   for (const edge of ECOSYSTEM_EDGES) assert.ok(edge.evidence && edge.evidence.length > 10, `${edge.a}-${edge.b} lacks evidence`);
   assert.throws(() => validateEcosystemEdges(nodes, copy().map((edge) => ({ ...edge, evidence: undefined }))), /without evidence/);
   const haldir = ECOSYSTEM_EDGES.find((edge) => edge.b === "haldir");
-  // The arrow carries its role like the other NCP arrows; the legend and evidence name the wire.
+  // The arrow carries its role like the other NCP arrows; the legend names the social-preview behavior without a wire version.
   assert.equal(haldir.label, "Authorization");
   assert.ok(haldir.evidence.includes(HALDIR_NCP.wire) && haldir.evidence.includes(HALDIR_NCP.crate));
-  assert.ok(EDGE_TYPES.contract.label.includes(HALDIR_NCP.wire));
+  assert.match(EDGE_TYPES.contract.pattern, /Stops unauthorized or replayed actions until signed intent and rules pass/i);
+  assert.doesNotMatch(`${EDGE_TYPES.contract.label} ${EDGE_TYPES.contract.pattern}`, /wire\s+1\.0/i);
 });
 
 test("environment relation is directional, qualified, and separate from runtime channels", () => {
@@ -79,7 +80,8 @@ test("both SVG views retain accessible candidate and exclusion boundaries in bot
       assert.match(svg, /<title(?:\s|>)/);
       assert.match(svg, /<desc(?:\s|>)/);
       assert.match(svg, /prefers-reduced-motion:\s*reduce/);
-      assert.match(svg, /Haldir publishes the commands it authorizes through its own NCP wire 1\.0 interface/);
+      assert.match(svg, /Haldir publishes the commands it authorizes through its own NCP interface/);
+      assert.doesNotMatch(svg, /NCP wire 1\.0/);
       assert.match(svg, /never send commands/);
       assert.doesNotMatch(svg, /\bNEST\b/);
       assert.doesNotMatch(svg, /Haldir-local signed intent|deny-only assessment|out-of-band CREBAIN telemetry/);

@@ -262,7 +262,7 @@ function renderEcosystem(isHtml = false) {
   };
   return `<h3>How the work relates</h3>
 <p>${html(LOCAL_NCP.research)}</p>
-${figure("work-graph", 977, `NCP connects Engram, CREBAIN, Prisoma, and Galadriel through local interfaces. Haldir keeps a separate NCP ${HALDIR_NCP.wire} interface. A long dashed line with a filled arrowhead carries CREBAIN sensor data to Prisoma. Dashed lines with open arrowheads point to libraries: Galadriel and Prisoma use pid-rs, and Engram uses Cortexel. Grey lines mark candidate inputs to CREBAIN without an adapter: the cobot-atlas and relief-atlas datasets and the Melkor and Manwe tools.`)}
+${figure("work-graph", 977, `NCP connects Engram, CREBAIN, Prisoma, and Galadriel through local interfaces. Haldir keeps a separate authorization interface into NCP. A long dashed line with a filled arrowhead carries CREBAIN sensor data to Prisoma. Dashed lines with open arrowheads point to libraries: Galadriel and Prisoma use pid-rs, and Engram uses Cortexel. Grey lines mark candidate inputs to CREBAIN without an adapter: the cobot-atlas and relief-atlas datasets and the Melkor and Manwe tools.`)}
 <p><strong>Read the connections:</strong> ${html(LOCAL_NCP.reading)}</p>
 <ul>
 ${Object.values(EDGE_TYPES).map(({ label, pattern }) => `<li><strong>${html(label)}</strong>: ${html(pattern)}.</li>`).join("\n")}
