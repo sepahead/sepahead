@@ -482,7 +482,7 @@ function buildMergedDatasetCard(datasets) {
   const fmtNum = (n) => Number(n).toLocaleString("en-US");
   const titleText = "cobot-atlas · relief-atlas";
   const descText =
-    "Synthetic 3D pipelines & datasets: Cobot Atlas pairs its Python generator with 2,023 MIT robotics meshes (HF & Zenodo DOIs); Relief Atlas builds QA-gated disaster-relief meshes & Gaussian splats.";
+    "Synthetic 3D pipelines & datasets: Cobot Atlas pairs a Python generator with 2,023 MIT robotics meshes (HF & Zenodo DOIs); Relief Atlas builds a 10,079-item QA-gated disaster-relief mesh & splat manifest.";
   const tags = ["Synthetic Data", "Data Pipelines", "3D Meshes & Splats", "Embodied Agents / VLA", "Robotics"];
 
   const gradDef =
