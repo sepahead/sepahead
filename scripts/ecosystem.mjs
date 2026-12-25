@@ -16,7 +16,7 @@ export const LOCAL_NCP = {
   sensors: "Each camera and microphone keeps its identity and timing. Prisoma defines features, source groups, targets, and statistical assumptions. pid-rs estimates the declared quantities for two to four source variables. NCP does not limit the number of sensors.",
   monitor: "Galadriel compares at least two sensor modalities. It reports when the evidence is not sufficient.",
   environment: "Prisoma records each command before CREBAIN executes it. Its sensor adapter joins the command to the original NCP sensor exchanges; a complete embodied experiment remains under qualification.",
-  assets: "cobot-atlas supplies robotics meshes, and relief-atlas supplies disaster-relief and defense meshes for CREBAIN scenes. Melkor converts Gaussian-splat scenes for CREBAIN and wraps external reconstruction programs. Manwe makes perception models for CREBAIN sensors.",
+  assets: "cobot-atlas supplies robotics meshes and Gaussian splats, and relief-atlas supplies disaster-relief and civil-protection meshes and splats for CREBAIN scenes. Melkor converts Gaussian-splat scenes for CREBAIN and wraps external reconstruction programs. Manwe makes perception models for CREBAIN sensors.",
   reading: "Filled arrowheads show where data, assets or messages go. Open arrowheads point to a library that a project uses.",
   pidPaths: "CREBAIN has no pid-rs dependency. Prisoma links pid-rs for declared datasets and run-log validation; no CREBAIN-log PID route is implemented. Engram renders its figures through Cortexel's figure contracts.",
   guide: "https://github.com/sepahead/NCP",
@@ -58,7 +58,7 @@ export const ECOSYSTEM_EDGES = [
   { a: "engram", b: "cortexel", kind: "library", label: "Figure contracts", labelAt: [109, 448], labelAngle: -82, bow: -24, evidence: "Paper2Brain frontend, backend and scripts/cortexel-postimages use Cortexel" },
   { a: "crebain", b: "prisoma", kind: "environment", label: "Sensor data", labelAt: [488, 443], labelAngle: -61, route: [[528, 400]], evidence: "crebain integrations/ncp-force-ground-sensors: camera and microphone cases recorded by Prisoma" },
   { a: "cobotatlas", b: "crebain", kind: "dataset", label: "Robotics meshes", labelAt: [626, 430], labelAngle: -29, bow: 0, evidence: "cobot-atlas GLB meshes for robot simulation; crebain loads GLB scenes (src/lib/glbSceneBudget.ts)" },
-  { a: "reliefatlas", b: "crebain", kind: "dataset", label: "Relief and defense meshes", labelAt: [614, 578], labelAngle: 18, bow: 0, evidence: "relief-atlas meshes for disaster relief and civil protection; crebain loads GLB scenes" },
+  { a: "reliefatlas", b: "crebain", kind: "dataset", label: "Disaster-relief meshes", labelAt: [614, 578], labelAngle: 18, bow: 0, evidence: "relief-atlas meshes for disaster relief and civil protection; crebain loads GLB scenes" },
   { a: "melkor", b: "crebain", kind: "tool", label: "Splat scenes", labelAt: [626, 505], labelAngle: -4, bow: 0, evidence: "melkor converts Gaussian-splat scenes (PLY, SPZ, glTF, GLB) and wraps reconstruction programs" },
   { a: "manwe", b: "crebain", kind: "tool", label: "Perception models", labelAt: [327, 596], labelAngle: -33, bow: -8, evidence: "manwe: vision, audio, camera geometry and multi-target tracking; no adapter merged yet" },
 ];

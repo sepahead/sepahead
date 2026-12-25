@@ -81,10 +81,10 @@ export const PROJECTS = [
     // (ALL-TIME, not 30-day) from the public HF API on each run, `downloads`
     // here is the offline fallback (same pattern as `stars`). relief-atlas
     // gets its own `hf` once it is published on the Hub.
-    hf: "torusprime/cobot-atlas", downloads: 3518,
-    desc: "End-to-end Python synthetic 3D data generation pipeline and 2,023 MIT robot-manipulation meshes on Hugging Face.",
+    hf: "torusprime/cobot-atlas", downloads: 3579,
+    desc: "Offline/cloud synthetic 3D pipeline and 2,024 MIT robot-manipulation meshes + 4,048 paired SPZ/SOG Gaussian splats on Hugging Face.",
     stack: ["Synthetic Data", "Data Pipelines", "3D Meshes & Splats", "Embodied Agents / VLA", "Robotics"],
-    summary: "cobot-atlas pairs an end-to-end Python synthetic 3D data generation pipeline with its published MIT dataset of 2,023 unique 3D objects (2,024 GLB files, 33.5 GB) for robot manipulation and Vision-Language-Action (VLA) benchmarking on Hugging Face with citable Hugging Face and Zenodo DOIs.",
+    summary: "cobot-atlas pairs an online/offline Python synthetic 3D data generation pipeline with its published MIT dataset (v1.1.0: 2,024 GLB meshes + 2,024 SPZ v2 + 2,024 SOG v2 Gaussian splats, ~38.8 GB; 2,023 manifest records across 31 categories) for robot manipulation, Vision-Language-Action (VLA) benchmarking, and 3DGS viewers on Hugging Face with citable Hugging Face and Zenodo DOIs.",
     status: "Public synthetic 3D generation pipeline and MIT dataset on Hugging Face with dataset and pipeline DOIs.",
     schemaType: "Dataset",
     languages: ["Python"],
@@ -92,7 +92,7 @@ export const PROJECTS = [
     externalLinks: [
       { label: "Hugging Face dataset", url: "https://huggingface.co/datasets/torusprime/cobot-atlas", kind: "dataset", schemaRelation: "sameAs" },
       { label: "HF DOI", url: "https://doi.org/10.57967/hf/9199", kind: "doi", identifier: "10.57967/hf/9199", schemaRelation: "sameAs" },
-      { label: "Zenodo Dataset DOI", url: "https://doi.org/10.5281/zenodo.20707070", kind: "doi", identifier: "10.5281/zenodo.20707070", schemaRelation: "sameAs" },
+      { label: "Zenodo Pipeline v1.1.0 DOI", url: "https://doi.org/10.5281/zenodo.25641695", kind: "doi", identifier: "10.5281/zenodo.25641695", schemaRelation: "isBasedOn" },
       { label: "Pipeline DOI", url: "https://doi.org/10.5281/zenodo.20697491", kind: "doi", identifier: "10.5281/zenodo.20697491", schemaRelation: "isBasedOn" },
     ],
   },
@@ -103,7 +103,7 @@ export const PROJECTS = [
     dataset: true, stars: 1, repo: "sepahead/relief-atlas",
     desc: "Local/cloud synthetic 3D pipeline (10,079-item manifest): policy-screened, QA-gated disaster-relief meshes & Gaussian splats.",
     stack: ["Synthetic Data", "Data Pipelines", "3D Meshes & Splats", "Embodied Agents / VLA", "Robotics"],
-    summary: "relief-atlas is a manifest-driven local and cloud synthetic 3D data generation pipeline (Qwen-Image-2.1 to TRELLIS.2 and cloud backends) spanning 10,079 planned disaster-relief, humanitarian-aid, and civil-protection items (9,509 default-eligible), with policy screening, automated quality assurance, hash-bound certification, and dual GLB mesh plus Gaussian splat (SPZ/SPLAT) export.",
+    summary: "relief-atlas is a manifest-driven local and cloud synthetic 3D data generation pipeline (Qwen-Image-2.1 to TRELLIS.2 on Apple Silicon plus cloud/Colab backends) spanning 10,079 planned disaster-relief, humanitarian-aid, and civil-protection items (10,010 default-eligible), with policy screening, deterministic-by-default seeding, automated multi-view & optional oMLX vision QA, hash-bound certification, and dual GLB mesh plus Gaussian splat (SPZ v2 / SOG v2) export.",
     status: "Public manifest-driven synthetic 3D generation pipeline (10,079-item catalog, dual mesh and Gaussian-splat export); full asset publication in progress.",
     schemaType: "Dataset",
     languages: ["Python"],

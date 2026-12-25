@@ -153,7 +153,7 @@ function renderReadmeCards() {
       `\n\n<p align="center">\n` +
       `<a href="https://github.com/sepahead/cobot-atlas" title="cobot-atlas &amp; relief-atlas — Synthetic 3D data generation pipelines &amp; datasets"><picture><source media="(prefers-color-scheme: dark)" srcset="${imageBase}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="${imageBase}-light.svg"><img src="${imageBase}-light.svg" width="820" height="132" decoding="async" alt="${html(alt)}" loading="lazy"></picture></a>\n` +
       `<br/>\n` +
-      `<sub>&#8599;&nbsp;&nbsp;<a href="https://github.com/sepahead/cobot-atlas">cobot-atlas (GitHub)</a>&nbsp;&middot;&nbsp;<a href="https://huggingface.co/datasets/torusprime/cobot-atlas">cobot-atlas (Hugging Face)</a>&nbsp;&middot;&nbsp;<a href="https://github.com/sepahead/relief-atlas">relief-atlas (GitHub)</a>&nbsp;&middot;&nbsp;<a href="https://doi.org/10.57967/hf/9199">HF DOI</a>&nbsp;&middot;&nbsp;<a href="https://doi.org/10.5281/zenodo.20707070">Zenodo DOI</a></sub>\n` +
+      `<sub>&#8599;&nbsp;&nbsp;<a href="https://github.com/sepahead/cobot-atlas">cobot-atlas (GitHub)</a>&nbsp;&middot;&nbsp;<a href="https://huggingface.co/datasets/torusprime/cobot-atlas">cobot-atlas (Hugging Face)</a>&nbsp;&middot;&nbsp;<a href="https://github.com/sepahead/relief-atlas">relief-atlas (GitHub)</a>&nbsp;&middot;&nbsp;<a href="https://doi.org/10.57967/hf/9199">HF DOI</a>&nbsp;&middot;&nbsp;<a href="https://doi.org/10.5281/zenodo.25641695">Zenodo DOI</a></sub>\n` +
       `</p>`;
   }
 
@@ -206,7 +206,7 @@ function renderVisibleWork() {
       `<a class="ext-link" href="https://huggingface.co/datasets/torusprime/cobot-atlas" target="_blank" rel="noopener noreferrer">Hugging Face dataset</a>`,
       `<a class="ext-link" href="https://github.com/sepahead/relief-atlas" target="_blank" rel="noopener noreferrer">relief-atlas GitHub</a>`,
       `<a class="ext-link" href="https://doi.org/10.57967/hf/9199" target="_blank" rel="noopener noreferrer">HF DOI</a>`,
-      `<a class="ext-link" href="https://doi.org/10.5281/zenodo.20707070" target="_blank" rel="noopener noreferrer">Zenodo DOI</a>`,
+      `<a class="ext-link" href="https://doi.org/10.5281/zenodo.25641695" target="_blank" rel="noopener noreferrer">Zenodo DOI</a>`,
     ].join("");
     const summaryParagraphs = datasets
       .map((project) => `<span id="work-${project.slug}">${html(project.summary)}</span>`)
@@ -508,7 +508,7 @@ function renderJsonLd() {
           name: "What are his main open-source projects and datasets?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "His highlighted work centers on four flagship systems plus a paired synthetic-3D dataset initiative: Engram (domain-specific agentic system for computational neuroscientists turning papers into knowledge graphs and NEST/NESTML models with budgeted closed-loop healing), pid-rs (safe Rust library with Python bindings for partial information decomposition and mutual information), CREBAIN (standalone 3D embodied-agent simulator fusing Gaussian splats, meshes, and synced camera/audio/thermal feeds), NCP (modular lockstep simulation protocol with Lean-checked protocol claims), and the cobot-atlas / relief-atlas synthetic 3D data generation pipelines & datasets (2,023 published MIT robot-manipulation objects on Hugging Face with HF/Zenodo DOIs, plus a 10,079-item local/cloud disaster-relief mesh & Gaussian-splat pipeline), supported by focused tools for world-model replay, airspace tracking, Gaussian-splat validation, sensor monitoring, scientific figures, and command gating.",
+            text: "His highlighted work centers on four flagship systems plus a paired synthetic-3D dataset initiative: Engram (domain-specific agentic system for computational neuroscientists turning papers into knowledge graphs and NEST/NESTML models with budgeted closed-loop healing), pid-rs (safe Rust library with Python bindings for partial information decomposition and mutual information), CREBAIN (standalone 3D embodied-agent simulator fusing Gaussian splats, meshes, and synced camera/audio/thermal feeds), NCP (modular lockstep simulation protocol with Lean-checked protocol claims), and the cobot-atlas / relief-atlas synthetic 3D data generation pipelines & datasets (v1.1.0 with 2,024 MIT robot-manipulation GLB meshes & 4,048 paired SPZ/SOG Gaussian splats on Hugging Face with HF/Zenodo DOIs, plus a 10,079-item local/cloud disaster-relief mesh & Gaussian-splat pipeline), supported by focused tools for world-model replay, airspace tracking, Gaussian-splat validation, sensor monitoring, scientific figures, and command gating.",
           },
         },
         {
@@ -626,7 +626,7 @@ ${more.join("\n")}
 
 ## Research and writing
 - Linssen, N Babu, Mahmoudian, Rumpe, & Morrison (2026). NESTML 9.0.1 (peer-reviewed research software, credited contributor). https://doi.org/10.5281/zenodo.23758548
-- Mahmoudian (2026). Cobot Atlas — end-to-end Python synthetic 3D data generation pipeline and published MIT robot-manipulation dataset on Hugging Face. Hugging Face: https://doi.org/10.57967/hf/9199 · Zenodo: https://doi.org/10.5281/zenodo.20707070
+- Mahmoudian (2026). Cobot Atlas — end-to-end Python synthetic 3D data generation pipeline and published MIT robot-manipulation dataset on Hugging Face. Hugging Face: https://doi.org/10.57967/hf/9199 · Zenodo: https://doi.org/10.5281/zenodo.25641695
 - Mahmoudian (2026). Relief Atlas — local/cloud synthetic 3D data generation pipeline (10,079-item manifest, policy screening, QA-gated mesh & Gaussian-splat export). https://github.com/sepahead/relief-atlas
 - Mahmoudian (2026). pid-rs — safe Rust library with Python bindings for partial information decomposition and mutual information, with reports on sensor summaries, contribution signs, and estimator assumptions. https://github.com/sepahead/pid-rs
 - Mahmoudian (2026). brojapid-activationfunctions v2.0.0 — standalone target-correct BROJA-PID analysis of binary contextual neural activation functions (non-peer-reviewed standalone software; sole author). https://doi.org/10.5281/zenodo.25132267 · https://github.com/sepahead/brojapid-activationfunctions
