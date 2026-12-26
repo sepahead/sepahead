@@ -28,7 +28,7 @@ const MURAL_ATLAS_URL = `${MURAL_URL}atlas/`;
 const CV_EN_URL = `${CV_URL}001_Sepehr_Mahmoudian_CV_EN.pdf`;
 const CV_DE_URL = `${CV_URL}001_Sepehr_Mahmoudian_CV_DE.pdf`;
 const PROFESSIONAL_TITLE = "Senior Research Scientist";
-const PROFILE_DESCRIPTION = "High-agency, fast-moving Senior Research Scientist in Berlin delivering production-grade agentic AI and reliable systems engineering across formal verification (Lean, SMT/Z3/cvc5), computational neuroscience, and applied AI: domain-specific AI agents and custom harnesses, knowledge graphs, Graph RAG, workflow automation, LLM/VLM/VLA and world-model evaluation, synthetic 3D data pipelines, embodied agents, multimodal 3D perception, and peer-reviewed open-source software (NESTML, NEST).";
+const PROFILE_DESCRIPTION = "High-agency, fast-moving Senior Research Scientist in Berlin delivering production-grade agentic AI and reliable systems engineering across formal verification (Lean, SMT/Z3/cvc5), computational neuroscience, and applied AI: domain-specific AI agents and custom harnesses, knowledge graphs, Graph RAG, workflow automation, LLM/VLM/VLA and world-model evaluation, synthetic 3D data pipelines, embodied agents, multimodal 3D perception, and open-source software contributions including peer-reviewed NESTML and NEST plus oMLX (v0.8.9).";
 const DATE_CREATED = "2026-06-21";
 const MODES = new Set(["--write", "--check"]);
 const mode = process.argv[2];
@@ -492,7 +492,7 @@ function renderJsonLd() {
           name: "Who is Sepehr Mahmoudian?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Sepehr Mahmoudian is a high-agency, fast-moving Senior Research Scientist in Berlin with more than ten years of work across systems engineering, formal verification (Lean, SMT/Z3/cvc5), computational neuroscience, and applied AI. He combines doctoral research at Technische Universität Darmstadt with freelance and startup engineering in production-grade agentic AI, workflow automation, LLM/VLM/VLA and world-model evaluation, knowledge graphs, synthetic 3D data pipelines, and custom AI agent harnesses in Rust, Python, TypeScript, and Tauri, alongside peer-reviewed open-source contributions (NESTML, NEST).",
+            text: "Sepehr Mahmoudian is a high-agency, fast-moving Senior Research Scientist in Berlin with more than ten years of work across systems engineering, formal verification (Lean, SMT/Z3/cvc5), computational neuroscience, and applied AI. He combines doctoral research at Technische Universität Darmstadt with freelance and startup engineering in production-grade agentic AI, workflow automation, LLM/VLM/VLA and world-model evaluation, knowledge graphs, synthetic 3D data pipelines, and custom AI agent harnesses in Rust, Python, TypeScript, and Tauri, alongside open-source contributions including peer-reviewed NESTML and NEST plus oMLX (v0.8.9).",
           },
         },
         {
@@ -508,7 +508,7 @@ function renderJsonLd() {
           name: "What are his main open-source projects and datasets?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "His highlighted work centers on four flagship systems plus a paired synthetic-3D dataset initiative: Engram (domain-specific agentic system for computational neuroscientists turning papers into knowledge graphs and NEST/NESTML models with budgeted closed-loop healing), pid-rs (safe Rust library with Python bindings for partial information decomposition and mutual information), CREBAIN (standalone 3D embodied-agent simulator fusing Gaussian splats, meshes, and synced camera/audio/thermal feeds), NCP (modular lockstep simulation protocol with Lean-checked protocol claims), and the cobot-atlas / relief-atlas synthetic 3D data generation pipelines & datasets (v1.1.0 with 2,024 MIT robot-manipulation GLB meshes & 4,048 paired SPZ/SOG Gaussian splats on Hugging Face with HF/Zenodo DOIs, plus a 10,079-item local/cloud disaster-relief mesh & Gaussian-splat pipeline), supported by focused tools for world-model replay, airspace tracking, Gaussian-splat validation, sensor monitoring, scientific figures, and command gating.",
+            text: "His highlighted work centers on four flagship systems plus a paired synthetic-3D dataset initiative: Engram (domain-specific agentic system for computational neuroscientists turning papers into knowledge graphs and NEST/NESTML models with budgeted closed-loop healing), pid-rs (safe Rust library with Python bindings for partial information decomposition and mutual information), CREBAIN (standalone 3D embodied-agent simulator fusing Gaussian splats, meshes, and synced camera/audio/thermal feeds), NCP (modular lockstep simulation protocol with Lean-checked protocol claims), and the cobot-atlas / relief-atlas synthetic 3D data generation pipelines & datasets (v1.1.0 with 2,024 MIT robot-manipulation objects (each shipping as a GLB mesh plus both SPZ v2 and SOG v2 Gaussian splats) on Hugging Face with HF/Zenodo DOIs, plus a 10,079-item local/cloud disaster-relief mesh & Gaussian-splat pipeline), supported by focused tools for world-model replay, airspace tracking, Gaussian-splat validation, sensor monitoring, scientific figures, and command gating.",
           },
         },
         {
@@ -550,7 +550,7 @@ function renderLlms() {
 > and custom harnesses, knowledge graphs, Graph RAG, synthetic 3D data
 > generation pipelines, embodied agents, and evaluation tools for LLMs, VLMs,
 > VLAs, world models, and multimodal 3D systems in Rust, Python, TypeScript,
-> and Tauri, alongside peer-reviewed open-source contributions (NESTML, NEST).
+> and Tauri, alongside open-source contributions including peer-reviewed NESTML and NEST plus oMLX (v0.8.9).
 > GitHub member since 2014.
 
 ## Focus
@@ -563,7 +563,7 @@ information-theoretic representation analysis, computational neuroscience,
 embodied agents, physical intelligence, robotics, synthetic 3D data generation
 pipelines, multimodal 3D perception, 3D Gaussian splatting, data provenance,
 model validation, multi-cloud and edge computing (Cloudflare Workers, GCP, AWS,
-Azure), peer-reviewed open-source scientific software (NESTML, NEST), Rust,
+Azure), open-source scientific & AI software (peer-reviewed NESTML, NEST; oMLX v0.8.9), Rust,
 Python, TypeScript, C++, and Tauri.
 
 ## Current research
@@ -626,7 +626,8 @@ ${more.join("\n")}
 
 ## Research and writing
 - Linssen, N Babu, Mahmoudian, Rumpe, & Morrison (2026). NESTML 9.0.1 (peer-reviewed research software, credited contributor). https://doi.org/10.5281/zenodo.23758548
-- Mahmoudian (2026). Cobot Atlas — end-to-end Python synthetic 3D data generation pipeline and published MIT robot-manipulation dataset on Hugging Face. Hugging Face: https://doi.org/10.57967/hf/9199 · Zenodo: https://doi.org/10.5281/zenodo.25641695
+- oMLX v0.8.9 (open-source Apple Silicon MLX inference server, credited contributor, PR #6803). https://github.com/jundot/omlx/releases/tag/v0.8.9
+- Mahmoudian (2026). Cobot Atlas (v1.1.0) — online/offline Python synthetic 3D generation pipeline and published MIT robot-manipulation dataset (2,024 objects, each with GLB mesh + both SPZ v2 and SOG v2 Gaussian splats) on Hugging Face. Hugging Face: https://doi.org/10.57967/hf/9199 · Zenodo: https://doi.org/10.5281/zenodo.25641695
 - Mahmoudian (2026). Relief Atlas — local/cloud synthetic 3D data generation pipeline (10,079-item manifest, policy screening, QA-gated mesh & Gaussian-splat export). https://github.com/sepahead/relief-atlas
 - Mahmoudian (2026). pid-rs — safe Rust library with Python bindings for partial information decomposition and mutual information, with reports on sensor summaries, contribution signs, and estimator assumptions. https://github.com/sepahead/pid-rs
 - Mahmoudian (2026). brojapid-activationfunctions v2.0.0 — standalone target-correct BROJA-PID analysis of binary contextual neural activation functions (non-peer-reviewed standalone software; sole author). https://doi.org/10.5281/zenodo.25132267 · https://github.com/sepahead/brojapid-activationfunctions

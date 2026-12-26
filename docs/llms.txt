@@ -8,7 +8,7 @@
 > and custom harnesses, knowledge graphs, Graph RAG, synthetic 3D data
 > generation pipelines, embodied agents, and evaluation tools for LLMs, VLMs,
 > VLAs, world models, and multimodal 3D systems in Rust, Python, TypeScript,
-> and Tauri, alongside peer-reviewed open-source contributions (NESTML, NEST).
+> and Tauri, alongside open-source contributions including peer-reviewed NESTML and NEST plus oMLX (v0.8.9).
 > GitHub member since 2014.
 
 ## Focus
@@ -21,7 +21,7 @@ information-theoretic representation analysis, computational neuroscience,
 embodied agents, physical intelligence, robotics, synthetic 3D data generation
 pipelines, multimodal 3D perception, 3D Gaussian splatting, data provenance,
 model validation, multi-cloud and edge computing (Cloudflare Workers, GCP, AWS,
-Azure), peer-reviewed open-source scientific software (NESTML, NEST), Rust,
+Azure), open-source scientific & AI software (peer-reviewed NESTML, NEST; oMLX v0.8.9), Rust,
 Python, TypeScript, C++, and Tauri.
 
 ## Current research
@@ -50,7 +50,7 @@ profile and Pages homepage. Its complete archive remains directly accessible:
 - [pid-rs](https://github.com/sepahead/pid-rs): pid-rs is a safe Rust library with Python bindings for partial information decomposition and mutual information. Its reports explain when sensor summaries preserve a decision, how to check the sign of a contribution, and which assumptions each estimate needs.
 - [crebain](https://github.com/sepahead/crebain): CREBAIN is a standalone 3D simulator fusing Gaussian splats, meshes, and aligned camera, audio, and thermal sensor feeds for embodied-agent and physical-intelligence research. It scales multi-agent embodied fleets, enables closed-loop neural control, and branches rival controllers from one exact saved world state to compare them fairly. Optional NCP adapters connect it to Engram neural controllers, Prisoma experiment capture, and Galadriel sensor checks; scenes can load meshes from cobot-atlas and relief-atlas or Gaussian splats converted by Melkor.
 - [NCP](https://github.com/sepahead/NCP): Neuro-Cybernetic Protocol (NCP) is a modular lockstep protocol coupling independent simulators, neural controllers, sensor monitors, and experiment recorders while each keeps its own process and state. Unlike generic messaging transports (gRPC, ZeroMQ, Zenoh), it limits a wire request to at most one start, reports uncertain failure states instead of guessing, verifies message integrity (SHA-256/HMAC), and creates hash-chained tamper-evident run records with Lean-checked protocol claims and offline transcript verifiers. Its released local SDK supports current local integrations. NCP 2 development replaces the earlier NCP 1 protocol families; Haldir's NCP interface remains unreleased, and application qualification stays with each composition.
-- [cobot-atlas](https://github.com/sepahead/cobot-atlas): cobot-atlas pairs an online/offline Python synthetic 3D data generation pipeline with its published MIT dataset (v1.1.0: 2,024 GLB meshes + 2,024 SPZ v2 + 2,024 SOG v2 Gaussian splats, ~38.8 GB; 2,023 manifest records across 31 categories) for robot manipulation, Vision-Language-Action (VLA) benchmarking, and 3DGS viewers on Hugging Face with citable Hugging Face and Zenodo DOIs. Hugging Face dataset: https://huggingface.co/datasets/torusprime/cobot-atlas; HF DOI: https://doi.org/10.57967/hf/9199; Zenodo Pipeline v1.1.0 DOI: https://doi.org/10.5281/zenodo.25641695; Pipeline DOI: https://doi.org/10.5281/zenodo.20697491.
+- [cobot-atlas](https://github.com/sepahead/cobot-atlas): cobot-atlas pairs an online/offline Python synthetic 3D data generation pipeline with its published MIT dataset (v1.1.0: 2,024 objects across 31 categories, each shipping as a GLB mesh plus both SPZ v2 and SOG v2 Gaussian splats; ~38.8 GB total) for robot manipulation, Vision-Language-Action (VLA) benchmarking, and 3DGS viewers on Hugging Face with citable Hugging Face and Zenodo DOIs. Hugging Face dataset: https://huggingface.co/datasets/torusprime/cobot-atlas; HF DOI: https://doi.org/10.57967/hf/9199; Zenodo Pipeline v1.1.0 DOI: https://doi.org/10.5281/zenodo.25641695; Pipeline DOI: https://doi.org/10.5281/zenodo.20697491.
 - [relief-atlas](https://github.com/sepahead/relief-atlas): relief-atlas is a manifest-driven local and cloud synthetic 3D data generation pipeline (Qwen-Image-2.1 to TRELLIS.2 on Apple Silicon plus cloud/Colab backends) spanning 10,079 planned disaster-relief, humanitarian-aid, and civil-protection items (10,010 default-eligible), with policy screening, deterministic-by-default seeding, automated multi-view & optional oMLX vision QA, hash-bound certification, and dual GLB mesh plus Gaussian splat (SPZ v2 / SOG v2) export.
 
 ### Supporting tools and modules
@@ -97,7 +97,8 @@ NCP repository and release status: https://github.com/sepahead/NCP
 
 ## Research and writing
 - Linssen, N Babu, Mahmoudian, Rumpe, & Morrison (2026). NESTML 9.0.1 (peer-reviewed research software, credited contributor). https://doi.org/10.5281/zenodo.23758548
-- Mahmoudian (2026). Cobot Atlas — end-to-end Python synthetic 3D data generation pipeline and published MIT robot-manipulation dataset on Hugging Face. Hugging Face: https://doi.org/10.57967/hf/9199 · Zenodo: https://doi.org/10.5281/zenodo.25641695
+- oMLX v0.8.9 (open-source Apple Silicon MLX inference server, credited contributor, PR #6803). https://github.com/jundot/omlx/releases/tag/v0.8.9
+- Mahmoudian (2026). Cobot Atlas (v1.1.0) — online/offline Python synthetic 3D generation pipeline and published MIT robot-manipulation dataset (2,024 objects, each with GLB mesh + both SPZ v2 and SOG v2 Gaussian splats) on Hugging Face. Hugging Face: https://doi.org/10.57967/hf/9199 · Zenodo: https://doi.org/10.5281/zenodo.25641695
 - Mahmoudian (2026). Relief Atlas — local/cloud synthetic 3D data generation pipeline (10,079-item manifest, policy screening, QA-gated mesh & Gaussian-splat export). https://github.com/sepahead/relief-atlas
 - Mahmoudian (2026). pid-rs — safe Rust library with Python bindings for partial information decomposition and mutual information, with reports on sensor summaries, contribution signs, and estimator assumptions. https://github.com/sepahead/pid-rs
 - Mahmoudian (2026). brojapid-activationfunctions v2.0.0 — standalone target-correct BROJA-PID analysis of binary contextual neural activation functions (non-peer-reviewed standalone software; sole author). https://doi.org/10.5281/zenodo.25132267 · https://github.com/sepahead/brojapid-activationfunctions
