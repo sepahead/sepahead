@@ -626,7 +626,7 @@ ${more.join("\n")}
 
 ## Research and writing
 - Linssen, N Babu, Mahmoudian, Rumpe, & Morrison (2026). NESTML 9.0.1 (peer-reviewed research software, credited contributor). https://doi.org/10.5281/zenodo.23758548
-- oMLX v0.8.9 (open-source Apple Silicon MLX inference server, credited contributor, PR #6803). https://github.com/jundot/omlx/releases/tag/v0.8.9
+- oMLX v0.8.9 (open-source Apple Silicon MLX inference server, credited contributor). https://github.com/jundot/omlx/releases/tag/v0.8.9
 - Mahmoudian (2026). Cobot Atlas (v1.1.0) — online/offline Python synthetic 3D generation pipeline and published MIT robot-manipulation dataset (2,023 objects, each with GLB mesh + both SPZ v2 and SOG v2 Gaussian splats) on Hugging Face. Hugging Face: https://doi.org/10.57967/hf/9199 · Zenodo: https://doi.org/10.5281/zenodo.25641695
 - Mahmoudian (2026). Relief Atlas — local/cloud synthetic 3D data generation pipeline (10,079-item manifest, policy screening, QA-gated mesh & Gaussian-splat export). https://github.com/sepahead/relief-atlas
 - Mahmoudian (2026). pid-rs — safe Rust library with Python bindings for partial information decomposition and mutual information, with reports on sensor summaries, contribution signs, and estimator assumptions. https://github.com/sepahead/pid-rs
