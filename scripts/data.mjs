@@ -82,9 +82,9 @@ export const PROJECTS = [
     // here is the offline fallback (same pattern as `stars`). relief-atlas
     // gets its own `hf` once it is published on the Hub.
     hf: "torusprime/cobot-atlas", downloads: 3579,
-    desc: "Offline/cloud synthetic 3D pipeline and 2,024 MIT robot-manipulation objects (GLB mesh + both SPZ & SOG splats each) on Hugging Face.",
+    desc: "Offline/cloud synthetic 3D pipeline and 2,023 MIT robot-manipulation objects (GLB mesh + both SPZ & SOG splats each) on Hugging Face.",
     stack: ["Synthetic Data", "Data Pipelines", "3D Meshes & Splats", "Embodied Agents / VLA", "Robotics"],
-    summary: "cobot-atlas pairs an online/offline Python synthetic 3D data generation pipeline with its published MIT dataset (v1.1.0: 2,024 objects across 31 categories, each shipping as a GLB mesh plus both SPZ v2 and SOG v2 Gaussian splats; ~38.8 GB total) for robot manipulation, Vision-Language-Action (VLA) benchmarking, and 3DGS viewers on Hugging Face with citable Hugging Face and Zenodo DOIs.",
+    summary: "cobot-atlas pairs an online/offline Python synthetic 3D data generation pipeline with its published MIT dataset (v1.1.0: 2,023 objects across 31 categories, each shipping as a GLB mesh plus both SPZ v2 and SOG v2 Gaussian splats; ~37.3 GB total) for robot manipulation, Vision-Language-Action (VLA) benchmarking, and 3DGS viewers on Hugging Face with citable Hugging Face and Zenodo DOIs.",
     status: "Public synthetic 3D generation pipeline and MIT dataset on Hugging Face with dataset and pipeline DOIs.",
     schemaType: "Dataset",
     languages: ["Python"],
