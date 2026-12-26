@@ -1021,8 +1021,8 @@
       "@id": "https://github.com/sepahead/NCP#project",
       "name": "NCP",
       "url": "https://github.com/sepahead/NCP",
-      "description": "Neuro-Cybernetic Protocol (NCP) is a modular lockstep protocol coupling independent simulators, neural controllers, sensor monitors, and experiment recorders while each keeps its own process and state. Unlike generic messaging transports (gRPC, ZeroMQ, Zenoh), it limits a wire request to at most one start, reports uncertain failure states instead of guessing, verifies message integrity (SHA-256/HMAC), and creates hash-chained tamper-evident run records with Lean-checked protocol claims and offline transcript verifiers. Its released local SDK supports current local integrations. NCP 2 development replaces the earlier NCP 1 protocol families; Haldir's NCP interface remains unreleased, and application qualification stays with each composition.",
-      "creativeWorkStatus": "Released local SDK; NCP 2 development in progress; Haldir interface unreleased.",
+      "description": "Neuro-Cybernetic Protocol (NCP 2) is a modular lockstep protocol coupling independent simulators, neural controllers, sensor monitors, and experiment recorders while each keeps its own process and state. Unlike generic messaging transports (gRPC, ZeroMQ, Zenoh), it limits a wire request to at most one start, reports uncertain failure states instead of guessing, verifies message integrity (SHA-256/HMAC), and creates hash-chained tamper-evident run records with 48 Lean 4-checked protocol claims and offline transcript verifiers. NCP 2 (revision 7 release candidate 2.0.0rc7 / 2.0.0-rc.7) ships Python and Rust SDKs plus optional Zenoh bindings; historical NCP 1 code stays archived in Git history and tags, Haldir's NCP interface remains unreleased, and application qualification stays with each composition.",
+      "creativeWorkStatus": "NCP 2 release candidate (revision 7, 2.0.0rc7 / 2.0.0-rc.7); historical NCP 1 archived in Git tags; Haldir interface unreleased.",
       "alternateName": "Neuro-Cybernetic Protocol",
       "author": {
         "@id": "https://sepahead.github.io/sepahead/#person"
@@ -1030,10 +1030,8 @@
       "codeRepository": "https://github.com/sepahead/NCP",
       "programmingLanguage": [
         "Rust",
-        "TypeScript",
         "Python",
-        "C",
-        "C++"
+        "Lean"
       ],
       "license": [
         "https://spdx.org/licenses/MIT.html",
@@ -1381,7 +1379,7 @@
         <span class="work-badge">Core system</span>
       </div>
       <div class="work-headline">Modular microsecond-latency lockstep simulation protocol</div>
-      <p class="work-summary"><span>Neuro-Cybernetic Protocol (NCP) is a modular lockstep protocol coupling independent simulators, neural controllers, sensor monitors, and experiment recorders while each keeps its own process and state. Unlike generic messaging transports (gRPC, ZeroMQ, Zenoh), it limits a wire request to at most one start, reports uncertain failure states instead of guessing, verifies message integrity (SHA-256/HMAC), and creates hash-chained tamper-evident run records with Lean-checked protocol claims and offline transcript verifiers. Its released local SDK supports current local integrations. NCP 2 development replaces the earlier NCP 1 protocol families; Haldir&#39;s NCP interface remains unreleased, and application qualification stays with each composition.</span></p>
+      <p class="work-summary"><span>Neuro-Cybernetic Protocol (NCP 2) is a modular lockstep protocol coupling independent simulators, neural controllers, sensor monitors, and experiment recorders while each keeps its own process and state. Unlike generic messaging transports (gRPC, ZeroMQ, Zenoh), it limits a wire request to at most one start, reports uncertain failure states instead of guessing, verifies message integrity (SHA-256/HMAC), and creates hash-chained tamper-evident run records with 48 Lean 4-checked protocol claims and offline transcript verifiers. NCP 2 (revision 7 release candidate 2.0.0rc7 / 2.0.0-rc.7) ships Python and Rust SDKs plus optional Zenoh bindings; historical NCP 1 code stays archived in Git history and tags, Haldir&#39;s NCP interface remains unreleased, and application qualification stays with each composition.</span></p>
       <div class="work-foot">
         <div class="chip-row"><span class="chip">Distributed Systems</span><span class="chip">Formal Verification</span><span class="chip">Fault Tolerance</span></div>
       </div>

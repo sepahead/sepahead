@@ -66,10 +66,10 @@ export const PROJECTS = [
     stars: 16, repo: "sepahead/NCP",
     desc: "Neuro-Cybernetic Protocol for embodied agents: at-most-once steps, honest verdicts, authenticated frames, and verifiable transcripts.",
     stack: ["Distributed Systems", "Formal Verification", "Fault Tolerance"],
-    summary: "Neuro-Cybernetic Protocol (NCP) is a modular lockstep protocol coupling independent simulators, neural controllers, sensor monitors, and experiment recorders while each keeps its own process and state. Unlike generic messaging transports (gRPC, ZeroMQ, Zenoh), it limits a wire request to at most one start, reports uncertain failure states instead of guessing, verifies message integrity (SHA-256/HMAC), and creates hash-chained tamper-evident run records with Lean-checked protocol claims and offline transcript verifiers. Its released local SDK supports current local integrations. NCP 2 development replaces the earlier NCP 1 protocol families; Haldir's NCP interface remains unreleased, and application qualification stays with each composition.",
-    status: "Released local SDK; NCP 2 development in progress; Haldir interface unreleased.",
+    summary: "Neuro-Cybernetic Protocol (NCP 2) is a modular lockstep protocol coupling independent simulators, neural controllers, sensor monitors, and experiment recorders while each keeps its own process and state. Unlike generic messaging transports (gRPC, ZeroMQ, Zenoh), it limits a wire request to at most one start, reports uncertain failure states instead of guessing, verifies message integrity (SHA-256/HMAC), and creates hash-chained tamper-evident run records with 48 Lean 4-checked protocol claims and offline transcript verifiers. NCP 2 (revision 7 release candidate 2.0.0rc7 / 2.0.0-rc.7) ships Python and Rust SDKs plus optional Zenoh bindings; historical NCP 1 code stays archived in Git history and tags, Haldir's NCP interface remains unreleased, and application qualification stays with each composition.",
+    status: "NCP 2 release candidate (revision 7, 2.0.0rc7 / 2.0.0-rc.7); historical NCP 1 archived in Git tags; Haldir interface unreleased.",
     schemaType: "SoftwareSourceCode",
-    languages: ["Rust", "TypeScript", "Python", "C", "C++"],
+    languages: ["Rust", "Python", "Lean"],
     licenses: ["MIT", "Apache-2.0"],
   },
   {
