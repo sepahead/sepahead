@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // scripts/section-titles.mjs
-// Generates assets/title-<slug>.svg — couture Triple-Blade Chiseled Section
-// Headers directly inspired by \cvsection & \cvsubrule in private_CV:
-// faceted Art Deco obelisk accent bar, antique-bronze registration diamond,
-// two-digit index (01..05), tracked uppercase title, three cascading 45°-chiseled
-// metallic stitched blades (Antique Bronze / Prussian Sapphire-Teal / Satin Gold),
-// animated champagne sheen sweep, and right-anchored metadata caption.
+// Generates assets/title-<slug>.svg — open editorial section headers directly
+// matching private_CV/final_generic Page 3 (\portsectionhead & \cvsubrule):
+// antique-bronze registration diamond, optional two-digit index (01..05),
+// tracked Source Sans uppercase title, cascading 3-blade stitched couture rule
+// (Antique Bronze / Prussian Sapphire-Teal / Satin Gold), animated champagne
+// sheen sweep, and right-anchored metadata caption. Deliberately carries NO
+// thick vertical left accent bar.
 // Theme-adaptive (prefers-color-scheme), reduced-motion safe, zero deps.
 
 import { mkdirSync } from "node:fs";
@@ -55,28 +56,15 @@ const HEADING = {
   more: "More repositories",
 };
 
-// Faceted Art Deco obelisk left bar (bronze / turquoise / gold diagonal stripes)
-function obeliskSpine(x = 6, yTop = 10, yBot = 42) {
-  const cx = x;
-  const hw = 2.6;
-  const tip = 3.5;
-  const poly = `M${cx} ${yTop} L${cx + hw} ${yTop + tip} V${yBot - tip} L${cx} ${yBot} L${cx - hw} ${yBot - tip} V${yTop + tip} Z`;
-  return `<g class="obelisk">
-    <path d="${poly}" class="ob-base"/>
-    <path d="M${cx - hw} ${yTop + 10} L${cx + hw} ${yTop + 6} V${yTop + 14} L${cx - hw} ${yTop + 18} Z" class="ob-teal"/>
-    <path d="M${cx - hw} ${yTop + 21} L${cx + hw} ${yTop + 17} V${yTop + 25} L${cx - hw} ${yTop + 29} Z" class="ob-gold"/>
-  </g>`;
-}
-
 function renderBanner({ slug, index = null, label, comment, accent, begin = "0s" }) {
   const [accentD, accentL] = PALETTE.accents[accent];
   const [inkD, inkL] = PALETTE.ink;
   const [mutedD, mutedL] = PALETTE.muted;
 
   const hasIndex = index !== null;
-  const diamondX = hasIndex ? 50 : 24;
-  const labelX = hasIndex ? 66 : 40;
-  // Crisp tracked Source Sans / editorial sans width estimation
+  const diamondX = 8;
+  const idxX = 22;
+  const labelX = hasIndex ? 50 : 22;
   const labelW = Math.round(label.length * 10.6 + Math.max(0, label.length - 1) * 3.1);
   const cursorX = labelX + labelW + 10;
   const commentW = charLen(comment, 11, 1.4);
@@ -100,11 +88,8 @@ function renderBanner({ slug, index = null, label, comment, accent, begin = "0s"
   <defs>${sweep}</defs>
   <style>
     :root { color-scheme: light dark; }
-    .ob-base { fill: ${CV.bannerBronze}; }
-    .ob-teal { fill: ${CV.turquoise[0]}; }
-    .ob-gold { fill: ${CV.bannerChampagne}; }
-    .reg-diamond { fill: ${accentD}; }
-    .idx    { font: 700 13px ${MONO}; fill: ${CV.bannerChampagne}; letter-spacing: 1.2px; }
+    .reg-diamond { fill: ${CV.bannerChampagne}; }
+    .idx    { font: 700 13px ${MONO}; fill: ${CV.bannerGold}; letter-spacing: 1.2px; }
     .label  { font: 700 15px ${SANS}; fill: ${inkD}; letter-spacing: 3.1px; }
     .cap    { font: 600 11px ${MONO}; fill: ${mutedD}; letter-spacing: 1.4px; }
     .cursor { fill: ${accentD}; animation: curblink 1s steps(1) ${begin} infinite; }
@@ -114,10 +99,7 @@ function renderBanner({ slug, index = null, label, comment, accent, begin = "0s"
     text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
     @media (prefers-color-scheme: light) {
       text { stroke: #ffffff; }
-      .ob-base { fill: ${CV.bronze[1]}; }
-      .ob-teal { fill: ${CV.turquoiseMid[1]}; }
-      .ob-gold { fill: ${CV.headerGold}; }
-      .reg-diamond { fill: ${accentL}; }
+      .reg-diamond { fill: ${CV.bronze[1]}; }
       .idx { fill: ${CV.bronze[1]}; }
       .label { fill: ${inkL}; }
       .cap { fill: ${mutedL}; }
@@ -130,15 +112,14 @@ function renderBanner({ slug, index = null, label, comment, accent, begin = "0s"
       .cursor { animation: none; visibility: hidden; }
     }
   </style>
-  ${obeliskSpine(7, 10, 42)}
-  ${hasIndex ? `<text x="20" y="${BASE}" class="idx">${index}</text>` : ""}
-  ${regDiamond(diamondX, MID, 4.1)}
+  ${regDiamond(diamondX, MID, 4.3)}
+  ${hasIndex ? `<text x="${idxX}" y="${BASE}" class="idx">${index}</text>` : ""}
   <text x="${labelX}" y="${BASE}" class="label" textLength="${labelW}" lengthAdjust="spacingAndGlyphs">${escapeXML(label)}</text>
   <rect x="${cursorX}" y="21" width="7" height="13" rx="1" class="cursor"/>
   ${tripleBladeMarkup({ x1: ruleX1, x2: ruleX2, y: MID })}
   <rect x="${ruleX1}" y="${MID - 5.5}" width="${ruleX2 - ruleX1}" height="11" fill="url(#${sweepId})" opacity="0.55"/>
   <text x="854" y="${BASE - 1}" text-anchor="end" class="cap">${escapeXML(comment)}</text>
-  <line x1="20" y1="47.5" x2="854" y2="47.5" class="rule-sub"/>
+  <line x1="6" y1="47.5" x2="854" y2="47.5" class="rule-sub"/>
 </svg>
 `;
 }

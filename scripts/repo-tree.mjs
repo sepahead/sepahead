@@ -89,7 +89,6 @@ const lastBaseline = ROW0_Y + (n - 1) * PITCH;
 const H = lastBaseline + 36;
 const trunkBottom = lastBaseline - 4;
 const railY = H - 20;
-const spineEnd = H - 18;
 
 const [inkD, inkL] = PALETTE.ink;
 const [mutedD, mutedL] = PALETTE.muted;
@@ -140,7 +139,6 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
   <style>
     :root { color-scheme: light dark; }
     ${fCss.dark}
-    .spine { fill: ${goldD}; }
     .prompt{ font: 600 14px ${MONO}; fill: ${goldD}; }
     .cmd   { font: 600 14px ${MONO}; fill: ${inkD}; }
     .arg, .flag { font: 600 14px ${MONO}; fill: ${mutedD}; }
@@ -159,7 +157,6 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
     @media (prefers-color-scheme: light) {
       text { stroke: #fbf9f3; }
       ${fCss.light}
-      .spine { fill: ${goldL}; }
       .branch { stroke: ${goldL}; stroke-opacity: 0.56; }
       .branch-dot { fill: ${tealL}; }
       .prompt, .root, .badge { fill: ${goldL}; }
@@ -179,7 +176,6 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
 
   ${folioFrameMarkup({ x: 0.5, y: 0.5, w: W - 1, h: H - 1, rx: 16, welt: 5.5, idPrefix: "rt", patternId: "rtMina", crownInset: 28, crownHalfH: 1.1 })}
   <rect x="${X}" y="1.5" width="${RIGHT - X}" height="2.4" rx="1.2" fill="url(#sweepFwd)" opacity="0.72"/>
-  <path d="M16 18 L18 22 V${spineEnd - 4} L16 ${spineEnd} L14 ${spineEnd - 4} V22 Z" class="spine"/>
 
   <text x="${X}" y="${PROMPT_Y}"><tspan class="prompt">&#10095;</tspan><tspan class="cmd" dx="8.4">tree</tspan><tspan class="arg" dx="8.4">~/sep</tspan><tspan class="flag" dx="8.4">--pub</tspan><tspan class="flag" dx="8.4">--sort</tspan><tspan class="val" dx="8.4">activity</tspan></text>
   <rect x="${cmdCursorX.toFixed(0)}" y="${PROMPT_Y - 13}" width="8" height="15" rx="1" class="cursor"/>

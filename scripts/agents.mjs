@@ -95,7 +95,6 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
   <style>
     :root { color-scheme: light dark; }
     ${fCss.dark}
-    .spine { fill: ${emD}; }
     .reg-diamond { fill: ${CV.bannerChampagne}; }
     .cap   { font: 700 10.5px ${SANS}; fill: ${CV.bannerLabel}; letter-spacing: 2.2px; }
     .prompt{ font: 600 14px ${MONO}; fill: ${emD}; }
@@ -121,7 +120,6 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
     @media (prefers-color-scheme: light) {
       text { stroke: #fbf9f3; }
       ${fCss.light}
-      .spine { fill: ${emL}; }
       .reg-diamond { fill: ${CV.bronze[1]}; }
       .cap { fill: ${CV.bronze[1]}; }
       .flag, .note, .tag { fill: ${mutedL}; }
@@ -147,7 +145,6 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
 
   ${folioFrameMarkup({ x: 0.5, y: 0.5, w: W - 1, h: H - 1, rx: 16, welt: 5.5, idPrefix: "ag", patternId: "agMina", crownInset: 28, crownHalfH: 1.1 })}
   <rect x="${X}" y="1.5" width="${RIGHT - X}" height="2.4" rx="1.2" fill="url(#sweepFwd)" opacity="0.65"/>
-  <path d="M16 18 L18 22 V${H - 22} L16 ${H - 18} L14 ${H - 22} V22 Z" class="spine"/>
 
   ${regDiamond(X + 4, 30, 3.2)}
   <text x="${X + 14}" y="34" class="cap">AGENTIC STACK // MANIFEST</text>

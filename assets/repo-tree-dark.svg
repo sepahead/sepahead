@@ -57,7 +57,6 @@
     .silk-dot { fill: #eadbb9; fill-opacity: 0.095; }
     .crown-light { display: none; }
     .crown-dark { display: inline; }
-    .spine { fill: #c2a874; }
     .prompt{ font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c2a874; }
     .cmd   { font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #faf8f2; }
     .arg, .flag { font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9baab9; }
@@ -93,7 +92,6 @@
     <path d="M28.5 257.5 L189.48 256.56 L670.52 256.56 L831.5 257.5 L670.52 258.44 L189.48 258.44 Z" class="crown-dark" fill="url(#rtCrownD)"/>
     <path d="M28.5 257.5 L189.48 256.56 L670.52 256.56 L831.5 257.5 L670.52 258.44 L189.48 258.44 Z" class="crown-light" fill="url(#rtCrownL)"/>
   <rect x="40" y="1.5" width="780" height="2.4" rx="1.2" fill="url(#sweepFwd)" opacity="0.72"/>
-  <path d="M16 18 L18 22 V236 L16 240 L14 236 V22 Z" class="spine"/>
 
   <text x="40" y="40"><tspan class="prompt">&#10095;</tspan><tspan class="cmd" dx="8.4">tree</tspan><tspan class="arg" dx="8.4">~/sep</tspan><tspan class="flag" dx="8.4">--pub</tspan><tspan class="flag" dx="8.4">--sort</tspan><tspan class="val" dx="8.4">activity</tspan></text>
   <rect x="332" y="27" width="8" height="15" rx="1" class="cursor"/>

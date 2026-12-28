@@ -349,7 +349,7 @@
   }
   .subhead:first-child { margin-top: 0; }
 
-  /* Featured work grid — Haute-Maroquinerie stitched folio cards */
+  /* Featured work grid — Two-Chamber Architectural Specimen Cards (private_CV Page 3) */
   .work-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -359,12 +359,11 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: 20px 22px 17px;
     border-radius: var(--radius);
     border: 1px solid var(--line);
-    border-top: 2.5px solid var(--card-accent-d);
     background: linear-gradient(160deg, var(--surface) 0%, var(--surface-2) 100%);
-    box-shadow: inset 0 0 0 4px rgba(194, 168, 116, 0.04);
+    box-shadow: inset 0 0 0 4px rgba(194, 168, 116, 0.045);
+    overflow: hidden;
     transition: border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
   }
   .work-card::before {
@@ -374,14 +373,107 @@
     border-radius: 10px;
     border: 1px dashed var(--stitch);
     pointer-events: none;
+    z-index: 2;
+  }
+  .work-card::after {
+    content: "";
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    top: 0;
+    height: 2px;
+    background: var(--crown);
+    opacity: 0.92;
+    pointer-events: none;
+    z-index: 2;
   }
   .work-card:hover {
     border-color: var(--line-strong);
-    border-top-color: var(--card-accent-d);
     transform: translateY(-1px);
   }
   .work-card-wide {
     grid-column: 1 / -1;
+  }
+  .work-body {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    flex: 1;
+  }
+  .work-body-wide {
+    grid-template-columns: 146px minmax(0, 1fr);
+  }
+  .work-gallery {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+    padding: 18px 12px 14px;
+    background: rgba(194, 168, 116, 0.045);
+    border-right: 1px dashed var(--line);
+  }
+  .work-gallery-wide {
+    justify-content: center;
+    padding: 18px 14px;
+  }
+  .work-medallion {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    padding: 5px;
+    background: var(--surface-2);
+    border: 1.2px solid color-mix(in srgb, var(--card-accent-d) 52%, transparent);
+    box-shadow: 0 4px 10px -6px rgba(0, 0, 0, 0.55), inset 0 0 0 2px var(--stitch);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .work-medallion img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 7px;
+    object-fit: contain;
+  }
+  .work-medallion-pair {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .work-medallion-sm {
+    width: 54px;
+    height: 54px;
+    border-radius: 10px;
+    padding: 4px;
+  }
+  .work-gh-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 10px;
+    border-radius: 5px;
+    border: 1px solid color-mix(in srgb, var(--card-accent-d) 46%, transparent);
+    background: color-mix(in srgb, var(--card-accent-d) 12%, transparent);
+    color: var(--card-accent-d);
+    font: 700 10.5px/1.2 var(--sans);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .work-gh-cta:hover {
+    text-decoration: none;
+    background: color-mix(in srgb, var(--card-accent-d) 20%, transparent);
+  }
+  .work-slug {
+    font: 600 9.5px/1.2 var(--sans);
+    color: var(--subtle);
+    text-align: center;
+    word-break: break-word;
+  }
+  .work-slug b { color: var(--card-accent-d); font-weight: 700; }
+  .work-main {
+    display: flex;
+    flex-direction: column;
+    padding: 18px 20px 15px 18px;
   }
   .work-title-group {
     display: inline-flex;
@@ -398,29 +490,33 @@
   }
   .work-title {
     font: 700 17.5px/1.25 var(--sans);
-    color: var(--card-accent-d);
+    color: var(--ink);
   }
   .work-title b { font-weight: 700; }
   .work-badge {
-    font: 600 10.5px/1 var(--mono);
+    font: 600 10px/1 var(--mono);
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--gold);
-    background: rgba(194, 168, 116, 0.09);
+    background: rgba(194, 168, 116, 0.10);
     border: 1px solid var(--line);
-    border-radius: 6px;
+    border-radius: 5px;
     padding: 4px 8px;
     white-space: nowrap;
   }
   .work-headline {
-    font: 600 13px/1.35 var(--sans);
-    color: var(--ink);
-    margin-bottom: 10px;
+    font: 700 11px/1.35 var(--sans);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--card-accent-d);
+    padding-bottom: 8px;
+    margin-bottom: 9px;
+    border-bottom: 1px solid color-mix(in srgb, var(--card-accent-d) 30%, transparent);
   }
   .work-summary {
-    margin: 0 0 14px;
-    font-size: 13.8px;
-    line-height: 1.58;
+    margin: 0;
+    font-size: 13.4px;
+    line-height: 1.56;
     color: var(--muted);
     flex: 1;
   }
@@ -429,32 +525,37 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px 12px;
-    padding-top: 11px;
+    gap: 8px 14px;
+    padding: 10px 20px 11px;
+    background: rgba(194, 168, 116, 0.065);
     border-top: 1px dashed var(--line);
   }
-  .chip-row {
+  .plinth-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    align-items: center;
+    gap: 8px;
   }
-  .chip {
-    font: 600 10.5px/1 var(--mono);
-    color: var(--gold);
-    background: rgba(194, 168, 116, 0.07);
-    border: 1px solid var(--line);
-    border-radius: 5px;
-    padding: 4px 8px;
+  .plinth-item {
+    font: 700 10.8px/1.2 var(--sans);
+    letter-spacing: 0.03em;
+    color: var(--ink);
+  }
+  .plinth-sep {
+    font-size: 7.5px;
+    color: var(--brass);
+    opacity: 0.9;
   }
   .ext-row {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    font: 600 11.5px/1.2 var(--mono);
+    font: 600 11.2px/1.2 var(--mono);
   }
 
-  /* Supporting tools stitched ledger */
+  /* Supporting tools stitched ledger (zero thick vertical left bars) */
   .tool-list {
+    position: relative;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -463,12 +564,45 @@
     background: var(--surface);
     overflow: hidden;
   }
+  .tool-list::after {
+    content: "";
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    top: 0;
+    height: 2px;
+    background: var(--crown);
+    opacity: 0.85;
+    pointer-events: none;
+  }
   .tool-row {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    align-items: start;
+    gap: 13px;
     padding: 13px 20px;
-    border-left: 3.5px solid var(--card-accent-d);
     border-bottom: 1px dashed var(--line);
   }
   .tool-row:last-child { border-bottom: none; }
+  .tool-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+    padding: 3px;
+    background: var(--surface-2);
+    border: 1px solid color-mix(in srgb, var(--card-accent-d) 48%, transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .tool-icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+    object-fit: contain;
+  }
   .tool-head {
     display: flex;
     align-items: baseline;
@@ -478,7 +612,7 @@
   }
   .tool-name {
     font: 700 14.5px/1.3 var(--sans);
-    color: var(--card-accent-d);
+    color: var(--ink);
   }
   .tool-lang {
     font: 600 11px/1 var(--mono);
@@ -517,10 +651,10 @@
   .ecosystem-figure { margin: 16px 0; }
   .ecosystem-figure img { display: block; width: 100%; height: auto; border-radius: 10px; }
 
-  /* Research & Dissertation — Art Deco Tri-Color Obelisk Inlay Rail */
+  /* Research & Dissertation — Stitched Folio Plaque with 3-Zone Top Crown */
   .thesis-card {
     position: relative;
-    padding: 20px 24px 20px 26px;
+    padding: 20px 24px;
     border-radius: var(--radius);
     background: linear-gradient(150deg, var(--surface) 0%, var(--surface-2) 100%);
     border: 1px solid var(--line);
@@ -530,11 +664,21 @@
   .thesis-card::before {
     content: "";
     position: absolute;
-    left: 0;
+    inset: 4px;
+    border-radius: 10px;
+    border: 1px dashed var(--stitch);
+    pointer-events: none;
+  }
+  .thesis-card::after {
+    content: "";
+    position: absolute;
+    left: 24px;
+    right: 24px;
     top: 0;
-    bottom: 0;
-    width: 4px;
-    background: linear-gradient(180deg, #947642 0%, #4ec6c2 50%, #eadbb9 100%);
+    height: 2px;
+    background: var(--crown);
+    opacity: 0.9;
+    pointer-events: none;
   }
   .thesis-eyebrow {
     font: 700 10.5px/1.2 var(--mono);
@@ -780,6 +924,14 @@
   @media (max-width: 760px) {
     .hero { padding: 26px 22px 24px; }
     .work-grid, .edu-grid, .cv-grid { grid-template-columns: 1fr; }
+    .work-body, .work-body-wide { grid-template-columns: 1fr; }
+    .work-gallery, .work-gallery-wide {
+      flex-direction: row;
+      justify-content: flex-start;
+      border-right: none;
+      border-bottom: 1px dashed var(--line);
+      padding: 14px 18px;
+    }
     .tl-item, .pub-item { grid-template-columns: 1fr; gap: 6px; }
     .topbar-inner { padding: 12px 18px; }
     main { padding: 26px 18px 72px; }
@@ -814,16 +966,30 @@
     .topbar { background: rgba(247, 243, 233, 0.90); }
     a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: #8250df; }
     .work-card {
-      border-top-color: var(--card-accent-l);
       box-shadow: 0 8px 20px -16px rgba(35, 52, 70, 0.25), inset 0 0 0 4px rgba(239, 231, 214, 0.55);
     }
-    .work-card:hover { border-top-color: var(--card-accent-l); }
-    .work-title, .tool-name { color: var(--card-accent-l); }
-    .tool-row { border-left-color: var(--card-accent-l); }
+    .work-gallery { background: rgba(145, 100, 0, 0.045); }
+    .work-medallion {
+      background: #f5efe0;
+      border-color: color-mix(in srgb, var(--card-accent-l) 46%, transparent);
+      box-shadow: 0 4px 10px -6px rgba(31, 63, 96, 0.22), inset 0 0 0 2px rgba(145, 100, 0, 0.22);
+    }
+    .work-gh-cta {
+      border-color: color-mix(in srgb, var(--card-accent-l) 44%, transparent);
+      background: color-mix(in srgb, var(--card-accent-l) 9%, #ffffff);
+      color: var(--card-accent-l);
+    }
+    .work-slug b { color: var(--card-accent-l); }
+    .work-title, .tool-name { color: #175251; }
+    .work-headline {
+      color: var(--card-accent-l);
+      border-bottom-color: color-mix(in srgb, var(--card-accent-l) 26%, transparent);
+    }
     .work-badge { background: #f2ebda; color: #6e4b08; }
-    .chip { background: #f7f3e9; color: #2c3e50; }
-    .thesis-card::before {
-      background: linear-gradient(180deg, #8a5e00 0%, #1f6968 50%, #dca520 100%);
+    .work-foot { background: rgba(145, 100, 0, 0.055); }
+    .tool-icon {
+      background: #ffffff;
+      border-color: color-mix(in srgb, var(--card-accent-l) 40%, transparent);
     }
     .contact-actions .btn-primary {
       border-color: rgba(138, 94, 0, 0.52);
@@ -1502,62 +1668,108 @@
 <h3 class="subhead">Featured projects &amp; datasets</h3>
   <div class="work-grid" role="list" aria-label="Featured projects and datasets">
     <article class="work-card proj" id="work-engram" style="--card-accent-d:#48b2c4;--card-accent-l:#1e5f74">
-      <div class="work-card-head">
-        <a class="work-title" href="https://github.com/sepahead/engram" target="_blank" rel="noopener noreferrer"><b>engram</b></a>
-        <span class="work-badge">Research prototype</span>
+      <div class="work-body">
+        <div class="work-gallery">
+          <div class="work-medallion"><img src="icons/engram.png" width="54" height="54" alt="" loading="lazy" decoding="async"></div>
+          <a class="work-gh-cta" href="https://github.com/sepahead/engram" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span class="work-slug"><span>sepahead/</span><b>engram</b></span>
+        </div>
+        <div class="work-main">
+          <div class="work-card-head">
+            <a class="work-title" href="https://github.com/sepahead/engram" target="_blank" rel="noopener noreferrer"><b>engram</b></a>
+            <span class="work-badge">Research prototype</span>
+          </div>
+          <div class="work-headline">Evidence-linked neural modeling from papers</div>
+          <p class="work-summary"><span>Engram is a domain-specific agentic system for computational neuroscientists that turns neuroscience papers and equations into a knowledge graph and runnable NEST/NESTML models using an AI agent and custom harness with rubric-graded, budgeted closed-loop healing (re-extracting, regenerating, and recompiling failures). Instead of silently guessing missing parameters, it separates source facts from inferences, flags and deduces unknowns, and tracks model sources, simulation inputs, and results. An optional NCP controller links its biophysical and functional neural models to the CREBAIN embodied-agent simulation. The public repository remains a placeholder pending source publication; the source lives in the private Paper2Brain repository.</span></p>
+        </div>
       </div>
-      <div class="work-headline">Evidence-linked neural modeling from papers</div>
-      <p class="work-summary"><span>Engram is a domain-specific agentic system for computational neuroscientists that turns neuroscience papers and equations into a knowledge graph and runnable NEST/NESTML models using an AI agent and custom harness with rubric-graded, budgeted closed-loop healing (re-extracting, regenerating, and recompiling failures). Instead of silently guessing missing parameters, it separates source facts from inferences, flags and deduces unknowns, and tracks model sources, simulation inputs, and results. An optional NCP controller links its biophysical and functional neural models to the CREBAIN embodied-agent simulation. The public repository remains a placeholder pending source publication; the source lives in the private Paper2Brain repository.</span></p>
       <div class="work-foot">
-        <div class="chip-row"><span class="chip">Agentic AI</span><span class="chip">Agentic Workflows</span><span class="chip">Knowledge Graphs</span></div>
+        <div class="plinth-row"><span class="plinth-item">Agentic AI</span><span class="plinth-sep" aria-hidden="true">◆</span><span class="plinth-item">Agentic Workflows</span><span class="plinth-sep" aria-hidden="true">◆</span><span class="plinth-item">Knowledge Graphs</span></div>
       </div>
     </article>
     <article class="work-card proj" id="work-pid-rs" style="--card-accent-d:#34d399;--card-accent-l:#14664b">
-      <div class="work-card-head">
-        <a class="work-title" href="https://github.com/sepahead/pid-rs" target="_blank" rel="noopener noreferrer"><b>pid-rs</b></a>
-        <span class="work-badge">Core system</span>
+      <div class="work-body">
+        <div class="work-gallery">
+          <div class="work-medallion"><img src="icons/pid-rs.png" width="54" height="54" alt="" loading="lazy" decoding="async"></div>
+          <a class="work-gh-cta" href="https://github.com/sepahead/pid-rs" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span class="work-slug"><span>sepahead/</span><b>pid-rs</b></span>
+        </div>
+        <div class="work-main">
+          <div class="work-card-head">
+            <a class="work-title" href="https://github.com/sepahead/pid-rs" target="_blank" rel="noopener noreferrer"><b>pid-rs</b></a>
+            <span class="work-badge">Core system</span>
+          </div>
+          <div class="work-headline">Verifiable Partial Information Decomposition in Rust</div>
+          <p class="work-summary"><span>pid-rs is a safe Rust library with Python bindings for partial information decomposition and mutual information. Its reports explain when sensor summaries preserve a decision, how to check the sign of a contribution, and which assumptions each estimate needs.</span></p>
+        </div>
       </div>
-      <div class="work-headline">Verifiable Partial Information Decomposition in Rust</div>
-      <p class="work-summary"><span>pid-rs is a safe Rust library with Python bindings for partial information decomposition and mutual information. Its reports explain when sensor summaries preserve a decision, how to check the sign of a contribution, and which assumptions each estimate needs.</span></p>
       <div class="work-foot">
-        <div class="chip-row"><span class="chip">Information Theory</span><span class="chip">Formal Verification</span><span class="chip">Rust &amp; Python</span></div>
+        <div class="plinth-row"><span class="plinth-item">Information Theory</span><span class="plinth-sep" aria-hidden="true">◆</span><span class="plinth-item">Formal Verification</span><span class="plinth-sep" aria-hidden="true">◆</span><span class="plinth-item">Rust &amp; Python</span></div>
       </div>
     </article>
     <article class="work-card proj" id="work-crebain" style="--card-accent-d:#8fa868;--card-accent-l:#3f522a">
-      <div class="work-card-head">
-        <a class="work-title" href="https://github.com/sepahead/crebain" target="_blank" rel="noopener noreferrer"><b>crebain</b></a>
-        <span class="work-badge">Core system</span>
+      <div class="work-body">
+        <div class="work-gallery">
+          <div class="work-medallion"><img src="icons/crebain.png" width="54" height="54" alt="" loading="lazy" decoding="async"></div>
+          <a class="work-gh-cta" href="https://github.com/sepahead/crebain" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span class="work-slug"><span>sepahead/</span><b>crebain</b></span>
+        </div>
+        <div class="work-main">
+          <div class="work-card-head">
+            <a class="work-title" href="https://github.com/sepahead/crebain" target="_blank" rel="noopener noreferrer"><b>crebain</b></a>
+            <span class="work-badge">Core system</span>
+          </div>
+          <div class="work-headline">Physical intelligence &amp; 3D embodied-agent simulator</div>
+          <p class="work-summary"><span>CREBAIN is a standalone 3D simulator fusing Gaussian splats, meshes, and aligned camera, audio, and thermal sensor feeds for embodied-agent and physical-intelligence research. It scales multi-agent embodied fleets, enables closed-loop neural control, and branches rival controllers from one exact saved world state to compare them fairly. Optional NCP adapters connect it to Engram neural controllers, Prisoma experiment capture, and Galadriel sensor checks; scenes can load meshes from cobot-atlas and relief-atlas or Gaussian splats converted by Melkor.</span></p>
+        </div>
       </div>
-      <div class="work-headline">Physical intelligence &amp; 3D embodied-agent simulator</div>
-      <p class="work-summary"><span>CREBAIN is a standalone 3D simulator fusing Gaussian splats, meshes, and aligned camera, audio, and thermal sensor feeds for embodied-agent and physical-intelligence research. It scales multi-agent embodied fleets, enables closed-loop neural control, and branches rival controllers from one exact saved world state to compare them fairly. Optional NCP adapters connect it to Engram neural controllers, Prisoma experiment capture, and Galadriel sensor checks; scenes can load meshes from cobot-atlas and relief-atlas or Gaussian splats converted by Melkor.</span></p>
       <div class="work-foot">
-        <div class="chip-row"><span class="chip">Physical Intelligence</span><span class="chip">Gaussian Splatting</span><span class="chip">Simulations</span></div>
+        <div class="plinth-row"><span class="plinth-item">Physical Intelligence</span><span class="plinth-sep" aria-hidden="true">◆</span><span class="plinth-item">Gaussian Splatting</span><span class="plinth-sep" aria-hidden="true">◆</span><span class="plinth-item">Simulations</span></div>
       </div>
     </article>
     <article class="work-card proj" id="work-ncp" style="--card-accent-d:#e8b84b;--card-accent-l:#8f5610">
-      <div class="work-card-head">
-        <a class="work-title" href="https://github.com/sepahead/NCP" target="_blank" rel="noopener noreferrer"><b>NCP</b></a>
-        <span class="work-badge">Core system</span>
+      <div class="work-body">
+        <div class="work-gallery">
+          <div class="work-medallion"><img src="icons/ncp.png" width="54" height="54" alt="" loading="lazy" decoding="async"></div>
+          <a class="work-gh-cta" href="https://github.com/sepahead/NCP" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span class="work-slug"><span>sepahead/</span><b>NCP</b></span>
+        </div>
+        <div class="work-main">
+          <div class="work-card-head">
+            <a class="work-title" href="https://github.com/sepahead/NCP" target="_blank" rel="noopener noreferrer"><b>NCP</b></a>
+            <span class="work-badge">Core system</span>
+          </div>
+          <div class="work-headline">Modular microsecond-latency lockstep simulation protocol</div>
+          <p class="work-summary"><span>Neuro-Cybernetic Protocol (NCP 2) is a modular lockstep protocol coupling independent simulators, neural controllers, sensor monitors, and experiment recorders while each keeps its own process and state. Unlike generic messaging transports (gRPC, ZeroMQ, Zenoh), it limits a wire request to at most one start, reports uncertain failure states instead of guessing, verifies message integrity (SHA-256/HMAC), and creates hash-chained tamper-evident run records with 48 Lean 4-checked protocol claims and offline transcript verifiers. NCP 2 (revision 7 release candidate 2.0.0rc7 / 2.0.0-rc.7) ships Python and Rust SDKs plus optional Zenoh bindings; historical NCP 1 code stays archived in Git history and tags, Haldir&#39;s NCP interface remains unreleased, and application qualification stays with each composition.</span></p>
+        </div>
       </div>
-      <div class="work-headline">Modular microsecond-latency lockstep simulation protocol</div>
-      <p class="work-summary"><span>Neuro-Cybernetic Protocol (NCP 2) is a modular lockstep protocol coupling independent simulators, neural controllers, sensor monitors, and experiment recorders while each keeps its own process and state. Unlike generic messaging transports (gRPC, ZeroMQ, Zenoh), it limits a wire request to at most one start, reports uncertain failure states instead of guessing, verifies message integrity (SHA-256/HMAC), and creates hash-chained tamper-evident run records with 48 Lean 4-checked protocol claims and offline transcript verifiers. NCP 2 (revision 7 release candidate 2.0.0rc7 / 2.0.0-rc.7) ships Python and Rust SDKs plus optional Zenoh bindings; historical NCP 1 code stays archived in Git history and tags, Haldir&#39;s NCP interface remains unreleased, and application qualification stays with each composition.</span></p>
       <div class="work-foot">
-        <div class="chip-row"><span class="chip">Distributed Systems</span><span class="chip">Formal Verification</span><span class="chip">Fault Tolerance</span></div>
+        <div class="plinth-row"><span class="plinth-item">Distributed Systems</span><span class="plinth-sep" aria-hidden="true">◆</span><span class="plinth-item">Formal Verification</span><span class="plinth-sep" aria-hidden="true">◆</span><span class="plinth-item">Fault Tolerance</span></div>
       </div>
     </article>
     <article class="work-card work-card-wide proj" id="work-atlas-datasets" style="--card-accent-d:#c99be8;--card-accent-l:#683666">
-      <div class="work-card-head">
-        <div class="work-title-group">
-          <a class="work-title" href="https://github.com/sepahead/cobot-atlas" target="_blank" rel="noopener noreferrer"><b>cobot-atlas</b></a>
-          <span class="dot" aria-hidden="true">·</span>
-          <a class="work-title" href="https://github.com/sepahead/relief-atlas" target="_blank" rel="noopener noreferrer"><b>relief-atlas</b></a>
+      <div class="work-body work-body-wide">
+        <div class="work-gallery work-gallery-wide">
+          <div class="work-medallion-pair">
+            <div class="work-medallion work-medallion-sm"><img src="icons/cobot-atlas.png" width="44" height="44" alt="" loading="lazy" decoding="async"></div>
+            <div class="work-medallion work-medallion-sm"><img src="icons/relief-atlas.png" width="44" height="44" alt="" loading="lazy" decoding="async"></div>
+          </div>
         </div>
-        <span class="work-badge">Synthetic 3D pipelines &amp; datasets</span>
+        <div class="work-main">
+          <div class="work-card-head">
+            <div class="work-title-group">
+              <a class="work-title" href="https://github.com/sepahead/cobot-atlas" target="_blank" rel="noopener noreferrer"><b>cobot-atlas</b></a>
+              <span class="dot" aria-hidden="true">·</span>
+              <a class="work-title" href="https://github.com/sepahead/relief-atlas" target="_blank" rel="noopener noreferrer"><b>relief-atlas</b></a>
+            </div>
+            <span class="work-badge">Synthetic 3D pipelines &amp; datasets</span>
+          </div>
+          <div class="work-headline">Synthetic 3D data generation pipelines &amp; datasets (robotics &amp; disaster relief)</div>
+          <p class="work-summary"><span id="work-cobot-atlas">cobot-atlas pairs an online/offline Python synthetic 3D data generation pipeline with its published MIT dataset (v1.1.0: 2,008 SHA-256-unique objects across 31 categories, each shipping as a GLB mesh plus both SPZ v2 and SOG v2 Gaussian splats; ~37.2 GB total) for robot manipulation, Vision-Language-Action (VLA) benchmarking, and 3DGS viewers on Hugging Face with citable Hugging Face and Zenodo DOIs.</span> <span id="work-relief-atlas">relief-atlas is a manifest-driven local and cloud synthetic 3D data generation pipeline (Qwen-Image-2.1 to TRELLIS.2 on Apple Silicon plus cloud/Colab backends) spanning 10,079 planned disaster-relief, humanitarian-aid, and civil-protection items (10,010 default-eligible), with policy screening, deterministic-by-default seeding, automated multi-view &amp; optional oMLX vision QA, hash-bound certification, and dual GLB mesh plus Gaussian splat (SPZ v2 / SOG v2) export.</span></p>
+        </div>
       </div>
-      <div class="work-headline">Synthetic 3D data generation pipelines &amp; datasets (robotics &amp; disaster relief)</div>
-      <p class="work-summary"><span id="work-cobot-atlas">cobot-atlas pairs an online/offline Python synthetic 3D data generation pipeline with its published MIT dataset (v1.1.0: 2,008 SHA-256-unique objects across 31 categories, each shipping as a GLB mesh plus both SPZ v2 and SOG v2 Gaussian splats; ~37.2 GB total) for robot manipulation, Vision-Language-Action (VLA) benchmarking, and 3DGS viewers on Hugging Face with citable Hugging Face and Zenodo DOIs.</span> <span id="work-relief-atlas">relief-atlas is a manifest-driven local and cloud synthetic 3D data generation pipeline (Qwen-Image-2.1 to TRELLIS.2 on Apple Silicon plus cloud/Colab backends) spanning 10,079 planned disaster-relief, humanitarian-aid, and civil-protection items (10,010 default-eligible), with policy screening, deterministic-by-default seeding, automated multi-view &amp; optional oMLX vision QA, hash-bound certification, and dual GLB mesh plus Gaussian splat (SPZ v2 / SOG v2) export.</span></p>
       <div class="work-foot">
-        <div class="chip-row"><span class="chip">Synthetic Data</span><span class="chip">Data Pipelines</span><span class="chip">3D Meshes &amp; Splats</span><span class="chip">Embodied Agents / VLA</span><span class="chip">Robotics</span></div>
+        <div class="plinth-row"><span class="plinth-item">Synthetic Data</span><span class="plinth-sep" aria-hidden="true">◆</span><span class="plinth-item">Data Pipelines</span><span class="plinth-sep" aria-hidden="true">◆</span><span class="plinth-item">3D Meshes &amp; Splats</span><span class="plinth-sep" aria-hidden="true">◆</span><span class="plinth-item">Embodied Agents / VLA</span><span class="plinth-sep" aria-hidden="true">◆</span><span class="plinth-item">Robotics</span></div>
         <div class="ext-row"><a class="ext-link" href="https://github.com/sepahead/cobot-atlas" target="_blank" rel="noopener noreferrer">cobot-atlas GitHub</a><a class="ext-link" href="https://huggingface.co/datasets/torusprime/cobot-atlas" target="_blank" rel="noopener noreferrer">Hugging Face dataset</a><a class="ext-link" href="https://github.com/sepahead/relief-atlas" target="_blank" rel="noopener noreferrer">relief-atlas GitHub</a><a class="ext-link" href="https://doi.org/10.57967/hf/9199" target="_blank" rel="noopener noreferrer">HF DOI</a><a class="ext-link" href="https://doi.org/10.5281/zenodo.25641695" target="_blank" rel="noopener noreferrer">Zenodo DOI</a></div>
       </div>
     </article>
@@ -1565,46 +1777,64 @@
   <h3 class="subhead">Supporting tools &amp; modules</h3>
   <ul class="tool-list" aria-label="Supporting tools and modules">
     <li class="tool-row proj" id="work-prisoma" style="--card-accent-d:#b09ee8;--card-accent-l:#58488a">
-      <div class="tool-head">
-        <a class="tool-name" href="https://github.com/sepahead/prisoma" target="_blank" rel="noopener noreferrer"><b>prisoma</b></a>
-        <span class="tool-lang">Rust · Python</span>
+      <div class="tool-icon"><img src="icons/prisoma.png" width="26" height="26" alt="" loading="lazy" decoding="async"></div>
+      <div class="tool-body">
+        <div class="tool-head">
+          <a class="tool-name" href="https://github.com/sepahead/prisoma" target="_blank" rel="noopener noreferrer"><b>prisoma</b></a>
+          <span class="tool-lang">Rust · Python</span>
+        </div>
+        <p class="tool-summary"><span>Prisoma is a research harness for pre-registered, action-conditioned experiments. Its exact-fork reference commits candidate actions and forecasts before outcomes, executes the selected action through Agent Bridge, restores branch labels from one saved state, and verifies replay. An optional CREBAIN adapter records canonical commands alongside original NCP exchanges and reconstructs sensor observations; the pinned pid-rs submodule supplies run-log validation and opt-in PID analysis on declared datasets. These software paths are separate from scientific validation.</span></p>
       </div>
-      <p class="tool-summary"><span>Prisoma is a research harness for pre-registered, action-conditioned experiments. Its exact-fork reference commits candidate actions and forecasts before outcomes, executes the selected action through Agent Bridge, restores branch labels from one saved state, and verifies replay. An optional CREBAIN adapter records canonical commands alongside original NCP exchanges and reconstructs sensor observations; the pinned pid-rs submodule supplies run-log validation and opt-in PID analysis on declared datasets. These software paths are separate from scientific validation.</span></p>
     </li>
     <li class="tool-row proj" id="work-manwe" style="--card-accent-d:#64b5e6;--card-accent-l:#24628c">
-      <div class="tool-head">
-        <a class="tool-name" href="https://github.com/sepahead/manwe" target="_blank" rel="noopener noreferrer"><b>manwe</b></a>
-        <span class="tool-lang">Python · Rust</span>
+      <div class="tool-icon"><img src="icons/manwe.png" width="26" height="26" alt="" loading="lazy" decoding="async"></div>
+      <div class="tool-body">
+        <div class="tool-head">
+          <a class="tool-name" href="https://github.com/sepahead/manwe" target="_blank" rel="noopener noreferrer"><b>manwe</b></a>
+          <span class="tool-lang">Python · Rust</span>
+        </div>
+        <p class="tool-summary"><span>Manwe benchmarks vision and audio airspace trackers, multi-camera geometry, and multi-target tracking from a transparent Python numerical core with Rust/Candle inference benchmarks, producing candidate perception outputs for simulators like CREBAIN.</span></p>
       </div>
-      <p class="tool-summary"><span>Manwe benchmarks vision and audio airspace trackers, multi-camera geometry, and multi-target tracking from a transparent Python numerical core with Rust/Candle inference benchmarks, producing candidate perception outputs for simulators like CREBAIN.</span></p>
     </li>
     <li class="tool-row proj" id="work-melkor" style="--card-accent-d:#e09662;--card-accent-l:#7e5236">
-      <div class="tool-head">
-        <a class="tool-name" href="https://github.com/sepahead/melkor" target="_blank" rel="noopener noreferrer"><b>melkor</b></a>
-        <span class="tool-lang">C++ · Python · JavaScript</span>
+      <div class="tool-icon"><img src="icons/melkor.png" width="26" height="26" alt="" loading="lazy" decoding="async"></div>
+      <div class="tool-body">
+        <div class="tool-head">
+          <a class="tool-name" href="https://github.com/sepahead/melkor" target="_blank" rel="noopener noreferrer"><b>melkor</b></a>
+          <span class="tool-lang">C++ · Python · JavaScript</span>
+        </div>
+        <p class="tool-summary"><span>Melkor provides 3D Gaussian-splat pipelines that validate and perform deterministic 3D Gaussian Splatting (3DGS) conversion across PLY, SPZ and glTF into one canonical model. Its inspection reports surface field provenance, bounds and numeric hazards, plus every representational loss without altering source files. The current release candidate is source-only; no production binary is currently supported.</span></p>
       </div>
-      <p class="tool-summary"><span>Melkor provides 3D Gaussian-splat pipelines that validate and perform deterministic 3D Gaussian Splatting (3DGS) conversion across PLY, SPZ and glTF into one canonical model. Its inspection reports surface field provenance, bounds and numeric hazards, plus every representational loss without altering source files. The current release candidate is source-only; no production binary is currently supported.</span></p>
     </li>
     <li class="tool-row proj" id="work-galadriel" style="--card-accent-d:#e5ba48;--card-accent-l:#8a5e10">
-      <div class="tool-head">
-        <a class="tool-name" href="https://github.com/sepahead/galadriel" target="_blank" rel="noopener noreferrer"><b>galadriel</b></a>
-        <span class="tool-lang">Rust</span>
+      <div class="tool-icon"><img src="icons/galadriel.png" width="26" height="26" alt="" loading="lazy" decoding="async"></div>
+      <div class="tool-body">
+        <div class="tool-head">
+          <a class="tool-name" href="https://github.com/sepahead/galadriel" target="_blank" rel="noopener noreferrer"><b>galadriel</b></a>
+          <span class="tool-lang">Rust</span>
+        </div>
+        <p class="tool-summary"><span>Galadriel is an optional Rust monitor that checks whether sensors agree over time and flags possible tampering or persistent anomalies. When evidence is thin, it says so instead of guessing a cause. Its NCP adapter only records assessments and holds zero command power; it uses pid-rs for information diagnostics.</span></p>
       </div>
-      <p class="tool-summary"><span>Galadriel is an optional Rust monitor that checks whether sensors agree over time and flags possible tampering or persistent anomalies. When evidence is thin, it says so instead of guessing a cause. Its NCP adapter only records assessments and holds zero command power; it uses pid-rs for information diagnostics.</span></p>
     </li>
     <li class="tool-row proj" id="work-cortexel" style="--card-accent-d:#ca9be2;--card-accent-l:#744c84">
-      <div class="tool-head">
-        <a class="tool-name" href="https://github.com/sepahead/cortexel" target="_blank" rel="noopener noreferrer"><b>cortexel</b></a>
-        <span class="tool-lang">TypeScript</span>
+      <div class="tool-icon"><img src="icons/cortexel.png" width="26" height="26" alt="" loading="lazy" decoding="async"></div>
+      <div class="tool-body">
+        <div class="tool-head">
+          <a class="tool-name" href="https://github.com/sepahead/cortexel" target="_blank" rel="noopener noreferrer"><b>cortexel</b></a>
+          <span class="tool-lang">TypeScript</span>
+        </div>
+        <p class="tool-summary"><span>Cortexel is an unreleased TypeScript library and CLI for neural-simulation figures. It rejects ambiguous specifications, validates provenance, and emits deterministic SVGs alongside complete exact-value tables. Main is at 0.10.0-dev.0; v0.9.0 is the last tagged preview.</span></p>
       </div>
-      <p class="tool-summary"><span>Cortexel is an unreleased TypeScript library and CLI for neural-simulation figures. It rejects ambiguous specifications, validates provenance, and emits deterministic SVGs alongside complete exact-value tables. Main is at 0.10.0-dev.0; v0.9.0 is the last tagged preview.</span></p>
     </li>
     <li class="tool-row proj" id="work-haldir" style="--card-accent-d:#4ec6c2;--card-accent-l:#1e6b62">
-      <div class="tool-head">
-        <a class="tool-name" href="https://github.com/sepahead/haldir" target="_blank" rel="noopener noreferrer"><b>haldir</b></a>
-        <span class="tool-lang">Rust</span>
+      <div class="tool-icon"><img src="icons/haldir.png" width="26" height="26" alt="" loading="lazy" decoding="async"></div>
+      <div class="tool-body">
+        <div class="tool-head">
+          <a class="tool-name" href="https://github.com/sepahead/haldir" target="_blank" rel="noopener noreferrer"><b>haldir</b></a>
+          <span class="tool-lang">Rust</span>
+        </div>
+        <p class="tool-summary"><span>Haldir Gate is an experimental safety checkpoint that stops unauthorized or replayed actions until signed intent and rules pass. Every requested command is checked one at a time against signed operator intent, active authority, trusted state, replay history, and deterministic safety rules before an audited approval is issued (not certified or airworthy).</span></p>
       </div>
-      <p class="tool-summary"><span>Haldir Gate is an experimental safety checkpoint that stops unauthorized or replayed actions until signed intent and rules pass. Every requested command is checked one at a time against signed operator intent, active authority, trusted state, replay history, and deterministic safety rules before an audited approval is issued (not certified or airworthy).</span></p>
     </li>
   </ul>
 <!-- END GENERATED:selected-work:html -->

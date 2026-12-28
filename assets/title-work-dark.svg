@@ -1,18 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 52" width="860" height="52" role="img" aria-label="Selected work">
   <title>Selected work</title>
-  <defs><linearGradient id="titleSweep-work" gradientUnits="userSpaceOnUse" x1="181" y1="0" x2="271" y2="0">
+  <defs><linearGradient id="titleSweep-work" gradientUnits="userSpaceOnUse" x1="165" y1="0" x2="255" y2="0">
       <stop offset="0" stop-color="#eadbb9" stop-opacity="0"/>
       <stop offset="0.5" stop-color="#eadbb9" stop-opacity="0.88"/>
       <stop offset="1" stop-color="#eadbb9" stop-opacity="0"/>
-      <animate attributeName="x1" from="181" to="661" dur="3.8s" begin="0.3s" repeatCount="indefinite"/>
-      <animate attributeName="x2" from="271" to="751" dur="3.8s" begin="0.3s" repeatCount="indefinite"/>
+      <animate attributeName="x1" from="165" to="661" dur="3.8s" begin="0.3s" repeatCount="indefinite"/>
+      <animate attributeName="x2" from="255" to="751" dur="3.8s" begin="0.3s" repeatCount="indefinite"/>
     </linearGradient></defs>
   <style>
-    .ob-base { fill: #947642; }
-    .ob-teal { fill: #4ec6c2; }
-    .ob-gold { fill: #eadbb9; }
-    .reg-diamond { fill: #c2a874; }
-    .idx    { font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #eadbb9; letter-spacing: 1.2px; }
+    .reg-diamond { fill: #eadbb9; }
+    .idx    { font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c2a874; letter-spacing: 1.2px; }
     .label  { font: 700 15px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #faf8f2; letter-spacing: 3.1px; }
     .cap    { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9baab9; letter-spacing: 1.4px; }
     .cursor { fill: #c2a874; animation: curblink 1s steps(1) 0.3s infinite; }
@@ -29,24 +26,19 @@
       .cursor { animation: none; visibility: hidden; }
     }
   </style>
-  <g class="obelisk">
-    <path d="M7 10 L9.6 13.5 V38.5 L7 42 L4.4 38.5 V13.5 Z" class="ob-base"/>
-    <path d="M4.4 20 L9.6 16 V24 L4.4 28 Z" class="ob-teal"/>
-    <path d="M4.4 31 L9.6 27 V35 L4.4 39 Z" class="ob-gold"/>
-  </g>
-  <text x="20" y="32" class="idx">02</text>
-  <polygon points="50,22.9 54.1,27 50,31.1 45.9,27" class="reg-diamond"/>
-  <text x="66" y="32" class="label" textLength="175" lengthAdjust="spacingAndGlyphs">SELECTED WORK</text>
-  <rect x="251" y="21" width="7" height="13" rx="1" class="cursor"/>
+  <polygon points="8,22.7 12.3,27 8,31.3 3.7,27" class="reg-diamond"/>
+  <text x="22" y="32" class="idx">02</text>
+  <text x="50" y="32" class="label" textLength="175" lengthAdjust="spacingAndGlyphs">SELECTED WORK</text>
+  <rect x="235" y="21" width="7" height="13" rx="1" class="cursor"/>
   <g class="triple-blade">
-    <path d="M272.35 21.45 H661 L659.65 24.15 H271 Z" class="blade-bronze"/>
-    <line x1="274" y1="22.8" x2="658" y2="22.8" class="blade-stitch"/>
-    <path d="M278.05 25.95 H655 L653.95 28.05 H277 Z" class="blade-teal"/>
-    <line x1="280" y1="27" x2="652" y2="27" class="blade-stitch"/>
-    <path d="M284.1 30.1 H649 L647.9 32.3 H283 Z" class="blade-gold"/>
-    <line x1="286" y1="31.2" x2="646" y2="31.2" class="blade-stitch"/>
+    <path d="M256.35 21.45 H661 L659.65 24.15 H255 Z" class="blade-bronze"/>
+    <line x1="258" y1="22.8" x2="658" y2="22.8" class="blade-stitch"/>
+    <path d="M262.05 25.95 H655 L653.95 28.05 H261 Z" class="blade-teal"/>
+    <line x1="264" y1="27" x2="652" y2="27" class="blade-stitch"/>
+    <path d="M268.1 30.1 H649 L647.9 32.3 H267 Z" class="blade-gold"/>
+    <line x1="270" y1="31.2" x2="646" y2="31.2" class="blade-stitch"/>
   </g>
-  <rect x="271" y="21.5" width="390" height="11" fill="url(#titleSweep-work)" opacity="0.55"/>
+  <rect x="255" y="21.5" width="406" height="11" fill="url(#titleSweep-work)" opacity="0.55"/>
   <text x="854" y="31" text-anchor="end" class="cap"># 6 featured · 6 tools</text>
-  <line x1="20" y1="47.5" x2="854" y2="47.5" class="rule-sub"/>
+  <line x1="6" y1="47.5" x2="854" y2="47.5" class="rule-sub"/>
 </svg>

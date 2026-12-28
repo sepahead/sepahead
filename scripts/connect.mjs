@@ -70,7 +70,6 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
   <style>
     :root { color-scheme: light dark; }
     ${fCss.dark}
-    .spine { fill: ${pomD}; }
     .reg-diamond { fill: ${CV.bannerChampagne}; }
     .star-spark { fill: ${CV.bannerChampagne}; color: ${CV.bannerGold}; opacity: 0.42; }
     .cap   { font: 700 10.5px ${SANS}; fill: ${CV.bannerLabel}; letter-spacing: 2.2px; }
@@ -87,7 +86,6 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
     @media (prefers-color-scheme: light) {
       text { stroke: #fbf9f3; }
       ${fCss.light}
-      .spine { fill: ${pomL}; }
       .reg-diamond { fill: ${CV.bronze[1]}; }
       .star-spark { fill: ${CV.bronze[1]}; color: ${CV.bronze[1]}; opacity: 0.34; }
       .cap { fill: ${CV.bronze[1]}; }
@@ -107,7 +105,6 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
 
   ${folioFrameMarkup({ x: 0.5, y: 0.5, w: W - 1, h: H - 1, rx: 16, welt: 5.5, idPrefix: "cn", patternId: "cnGirih", crownInset: 28, crownHalfH: 1.1 })}
   <rect x="${X}" y="1.5" width="${RIGHT - X}" height="2.4" rx="1.2" fill="url(#sweepFwd)" opacity="0.65"/>
-  <path d="M16 18 L18 22 V110 L16 114 L14 110 V22 Z" class="spine"/>
   ${starSpark(804, 62, 18)}
 
   ${regDiamond(X + 4, 30, 3.2)}
