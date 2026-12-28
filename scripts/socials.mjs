@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 // scripts/socials.mjs
 // Generates embossed stitched-leather / warm-parchment social pills matching
-// the private_CV Haute-Maroquinerie material language: assets/social-<slug>.svg.
-// Preserves exact pill dimensions so README widths remain unchanged.
+// private_CV/final_generic's Haute-Maroquinerie material language with crisp
+// Source Sans typography (zero monospace). Preserves exact pill dimensions.
 // Theme-adaptive (prefers-color-scheme), reduced-motion safe, zero deps.
 
 import { mkdirSync } from "node:fs";
 import { writeThemedPair } from "./theme-split.mjs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CV, PALETTE, MONO, escapeXML, charLen } from "./tokens.mjs";
+import { CV, PALETTE, SANS, escapeXML, charLen } from "./tokens.mjs";
 import { SOCIALS } from "./data.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -22,12 +22,12 @@ const SEAT_RX = 9;
 const SEAT_X = PAD + 12;
 const SEAT_Y = (H - SEAT) / 2;
 const GLYPH = 19;
-const NAME_PX = 14;
-const NAME_TRACK = 0.5;
-const NAME_X = SEAT_X + SEAT + 12;
-const NAME_Y = 29.5;
+const NAME_PX = 13.5;
+const NAME_TRACK = 0.35;
+const NAME_X = SEAT_X + SEAT + 13;
+const NAME_Y = 29;
 const PAD_R = 18;
-const RX = 14;
+const RX = 13;
 
 const [inkD, inkL] = PALETTE.ink;
 
@@ -37,7 +37,7 @@ function render(s) {
   // Preserve exact pill widths matching existing README embeds
   const W = s.iconOnly
     ? 58
-    : 58 + charLen(label, NAME_PX, NAME_TRACK) + PAD_R + PAD;
+    : 58 + charLen(label, 14, 0.5) + PAD_R + PAD;
 
   const scale = (GLYPH / 24).toFixed(4);
   const gx = SEAT_X + (SEAT - GLYPH) / 2;
@@ -60,37 +60,31 @@ function render(s) {
       <stop offset="0%" stop-color="#fcfaf4"/>
       <stop offset="100%" stop-color="${CV.weltLight}"/>
     </linearGradient>
-    <radialGradient id="wash" cx="0%" cy="50%" r="120%">
-      <stop offset="0" stop-color="${aD}" stop-opacity="0.18"/>
-      <stop offset="65%" stop-color="${aD}" stop-opacity="0"/>
-    </radialGradient>
   </defs>
   <style>
     :root { color-scheme: light dark; }
-    .pill   { fill: url(#pillBgD); stroke: ${CV.bannerGold}; stroke-opacity: 0.40; stroke-width: 1; }
+    .pill   { fill: url(#pillBgD); stroke: ${CV.bannerGold}; stroke-opacity: 0.42; stroke-width: 1; }
     .stitch { fill: none; stroke: ${CV.bannerGold}; stroke-opacity: 0.34; stroke-width: 0.7; stroke-linecap: round; stroke-dasharray: 2.8 2.8; }
-    .seat   { fill: ${aD}; fill-opacity: 0.14; stroke: ${CV.bannerGold}; stroke-opacity: 0.62; stroke-width: 1.1; }
-    .seat-in{ fill: none; stroke: ${aD}; stroke-opacity: 0.55; stroke-width: 0.75; }
+    .seat   { fill: #0d1826; stroke: ${CV.bannerGold}; stroke-opacity: 0.56; stroke-width: 1; }
+    .seat-in{ fill: ${aD}; fill-opacity: 0.14; stroke: ${aD}; stroke-opacity: 0.55; stroke-width: 0.7; }
     .glyph  { fill: ${aD}; }
-    .name   { font: 700 ${NAME_PX}px ${MONO}; fill: ${inkD}; letter-spacing: ${NAME_TRACK}px; }
-    text { paint-order: stroke; stroke: #0d1826; stroke-width: 2.2; stroke-linejoin: round; }
+    .name   { font: 600 ${NAME_PX}px ${SANS}; fill: ${inkD}; letter-spacing: ${NAME_TRACK}px; }
+    text { paint-order: stroke; stroke: #0d1826; stroke-width: 2.0; stroke-linejoin: round; }
     @media (prefers-color-scheme: light) {
       text { stroke: #faf7ef; }
       .pill   { fill: url(#pillBgL); stroke: #947a4e; stroke-opacity: 0.54; }
-      .stitch { stroke: #a58449; stroke-opacity: 0.44; }
-      .wash   { display: none; }
-      .seat   { fill: ${aL}; fill-opacity: 0.09; stroke: #947a4e; stroke-opacity: 0.56; }
-      .seat-in{ stroke: ${aL}; stroke-opacity: 0.48; }
+      .stitch { stroke: #a58449; stroke-opacity: 0.46; }
+      .seat   { fill: #ffffff; stroke: #947a4e; stroke-opacity: 0.56; }
+      .seat-in{ fill: ${aL}; fill-opacity: 0.08; stroke: ${aL}; stroke-opacity: 0.46; }
       .glyph  { fill: ${aL}; }
       .name   { fill: ${inkL}; }
     }
   </style>
   <g class="badge-group">
     <rect x="${rectX}" y="0.5" width="${rectW}" height="${rectH}" rx="${RX}" class="pill"/>
-    <rect x="${rectX}" y="0.5" width="${rectW}" height="${rectH}" rx="${RX}" fill="url(#wash)" class="wash"/>
     <rect x="${(rectX + 3).toFixed(1)}" y="3.5" width="${(rectW - 6).toFixed(1)}" height="${(rectH - 6).toFixed(1)}" rx="${RX - 3}" class="stitch"/>
     <rect x="${SEAT_X}" y="${SEAT_Y}" width="${SEAT}" height="${SEAT}" rx="${SEAT_RX}" class="seat"/>
-    <rect x="${SEAT_X + 1.5}" y="${SEAT_Y + 1.5}" width="${SEAT - 3}" height="${SEAT - 3}" rx="${SEAT_RX - 1.5}" class="seat-in"/>
+    <rect x="${SEAT_X + 1.6}" y="${SEAT_Y + 1.6}" width="${SEAT - 3.2}" height="${SEAT - 3.2}" rx="${SEAT_RX - 1.5}" class="seat-in"/>
     <g transform="translate(${gx} ${gy}) scale(${scale})" class="glyph"><path fill-rule="evenodd" d="${s.glyph}"/></g>${
       s.iconOnly ? "" : `
     <text x="${NAME_X}" y="${NAME_Y}" class="name">${escapeXML(label)}</text>`}

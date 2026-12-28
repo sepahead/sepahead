@@ -150,8 +150,8 @@
     gap: 16px;
   }
   .brand {
-    font: 700 13px/1 var(--mono);
-    letter-spacing: 0.08em;
+    font: 700 12.5px/1 var(--sans);
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink);
   }
@@ -162,8 +162,8 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 22px;
-    font: 600 12.5px/1 var(--mono);
-    letter-spacing: 0.05em;
+    font: 600 11.8px/1 var(--sans);
+    letter-spacing: 0.1em;
     text-transform: uppercase;
   }
   .topnav a { color: var(--subtle); }
@@ -213,8 +213,8 @@
     pointer-events: none;
   }
   .eyebrow {
-    font: 700 11px/1.2 var(--mono);
-    letter-spacing: 0.18em;
+    font: 700 10.5px/1.2 var(--sans);
+    letter-spacing: 0.22em;
     text-transform: uppercase;
     color: #c8b99b;
     margin: 0 0 10px;
@@ -230,8 +230,8 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 10px 14px;
-    font: 600 13px/1.4 var(--mono);
-    letter-spacing: 0.04em;
+    font: 600 12.5px/1.4 var(--sans);
+    letter-spacing: 0.06em;
     color: #d6dee6;
     margin: 0 0 20px;
     padding-bottom: 16px;
@@ -267,7 +267,8 @@
     border: 1px solid rgba(194, 168, 116, 0.38);
     background: rgba(255, 255, 255, 0.04);
     color: #faf8f2;
-    font: 600 12.5px/1.2 var(--mono);
+    font: 600 12.2px/1.2 var(--sans);
+    letter-spacing: 0.03em;
     cursor: pointer;
     transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
   }
@@ -336,13 +337,14 @@
     color: var(--brass);
   }
   .sec-note {
-    font: 600 11.5px/1.2 var(--mono);
-    letter-spacing: 0.04em;
+    font: 600 10.8px/1.2 var(--sans);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     color: var(--subtle);
   }
   .subhead {
-    font: 700 11px/1.2 var(--mono);
-    letter-spacing: 0.15em;
+    font: 700 10.8px/1.2 var(--sans);
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--brass);
     margin: 26px 0 14px;
@@ -494,8 +496,8 @@
   }
   .work-title b { font-weight: 700; }
   .work-badge {
-    font: 600 10px/1 var(--mono);
-    letter-spacing: 0.06em;
+    font: 700 9.8px/1 var(--sans);
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--gold);
     background: rgba(194, 168, 116, 0.10);
@@ -550,7 +552,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    font: 600 11.2px/1.2 var(--mono);
+    font: 600 11.4px/1.2 var(--sans);
   }
 
   /* Supporting tools stitched ledger (zero thick vertical left bars) */
@@ -615,7 +617,9 @@
     color: var(--ink);
   }
   .tool-lang {
-    font: 600 11px/1 var(--mono);
+    font: 600 10.8px/1 var(--sans);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--brass);
   }
   .tool-summary {
@@ -681,8 +685,8 @@
     pointer-events: none;
   }
   .thesis-eyebrow {
-    font: 700 10.5px/1.2 var(--mono);
-    letter-spacing: 0.14em;
+    font: 700 10.2px/1.2 var(--sans);
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--brass);
     margin-bottom: 6px;
@@ -714,7 +718,8 @@
   }
   .pub-item:last-child { border-bottom: none; }
   .pub-year {
-    font: 700 12.5px/1.6 var(--mono);
+    font: 700 12.5px/1.6 var(--sans);
+    font-variant-numeric: tabular-nums;
     color: var(--brass);
   }
   .pub-body { color: var(--muted); }
@@ -742,7 +747,9 @@
     border-radius: 6px;
     background: var(--date-bg);
     border: 1px solid var(--date-border);
-    font: 600 11.5px/1.5 var(--mono);
+    font: 700 11px/1.5 var(--sans);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
     color: var(--date-ink);
     white-space: nowrap;
   }
@@ -751,7 +758,7 @@
     color: var(--accent);
   }
   .tl-org {
-    font: 600 12.5px/1.4 var(--mono);
+    font: 600 12.8px/1.4 var(--sans);
     color: var(--brass);
     margin-bottom: 5px;
   }
@@ -777,7 +784,7 @@
     background: var(--surface);
   }
   .edu-deg { font: 700 14px/1.35 var(--sans); color: var(--accent); margin-bottom: 4px; }
-  .edu-inst { font: 600 12px/1.4 var(--mono); color: var(--brass); margin-bottom: 5px; }
+  .edu-inst { font: 600 12.2px/1.4 var(--sans); color: var(--brass); margin-bottom: 5px; }
   .edu-note { font-size: 12.6px; line-height: 1.5; color: var(--muted); }
 
   .tags {
@@ -791,7 +798,7 @@
     background: var(--surface);
     border-radius: 6px;
     padding: 4px 10px;
-    font: 600 11.5px/1.25 var(--mono);
+    font: 600 11.4px/1.25 var(--sans);
     color: var(--muted);
   }
 
@@ -821,7 +828,7 @@
   }
   .cv-card:hover { border-color: var(--brass); transform: translateY(-1px); text-decoration: none; }
   .cv-card strong { display: block; font-size: 15.8px; margin-bottom: 5px; color: var(--ink); }
-  .cv-card span { font: 500 12.2px/1.4 var(--mono); color: var(--subtle); }
+  .cv-card span { font: 500 12.4px/1.4 var(--sans); color: var(--subtle); }
 
   /* Contact & anti-spam reveal */
   .contact-card {
@@ -906,7 +913,7 @@
     flex-wrap: wrap;
     gap: 10px 20px;
     margin-top: 18px;
-    font: 600 12.8px/1.4 var(--mono);
+    font: 600 12.8px/1.4 var(--sans);
   }
 
   footer {
@@ -918,7 +925,7 @@
     justify-content: space-between;
     gap: 10px;
     color: var(--subtle);
-    font: 500 12.2px/1.4 var(--mono);
+    font: 500 12px/1.4 var(--sans);
   }
 
   @media (max-width: 760px) {

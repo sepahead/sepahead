@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 // scripts/agents.mjs
-// Generates assets/agents.svg — Haute-Maroquinerie stitched-leather folio
-// manifest for the Agentic Engineering stack: Prussian Sapphire stitched leather
-// (dark) / Warm Alabaster Parchment stitched leather (light) with Mina-Khani
-// silk watermark, 3-zone metallic crowns, malachite-emerald live telemetry pips
-// (matching private_CV's portagent hue), and brass-rimmed role pills.
-// Theme-adaptive, reduced-motion safe, zero deps.
+// Generates assets/agents.svg — pure private_CV/final_generic embossed
+// stitched-leather architectural workflow & toolchain ledger (matching Page 3's
+// Technical Skills & Supporting Modules folios): clean header register,
+// alternating ledger rows with whisper stitched seams, restrained enamel jewel
+// indicators (double-ringed antique gold for lead harness OMP, Persian turquoise
+// for companion tools), Source Sans typography, brass/mineral role badges, and
+// a quiet editorial colophon. Zero terminal prompts, zero '//' comments, zero
+// blinking cursors or neon effects. Theme-adaptive, reduced-motion safe, zero deps.
 
 import { mkdirSync } from "node:fs";
 import { writeThemedPair } from "./theme-split.mjs";
@@ -14,150 +16,147 @@ import { fileURLToPath } from "node:url";
 import {
   CV,
   PALETTE,
-  MONO,
   SANS,
-  CURBLINK_KEYFRAMES,
+  SERIF,
   escapeXML,
-  charLen,
   folioCSS,
   folioFrameMarkup,
   folioGradientDefs,
   minaKhaniPattern,
   regDiamond,
-  sweepDefs,
 } from "./tokens.mjs";
 import { AGENTS } from "./data.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(__dirname, "..", "assets", "agents.svg");
 
+// Exact 860 x 282 viewBox preserved for README layout parity
 const W = 860;
-const X = 40;
-const RIGHT = 820;
-const ROW0_Y = 92;
-const PITCH = 30;
-const H = ROW0_Y + AGENTS.length * PITCH + 40; // 282
+const H = 282;
+const INNER_X = 6;
+const INNER_W = W - 12;
+const HEADER_BOTTOM = 46;
+const FOOTER_TOP = 248;
+const ROW_H = (FOOTER_TOP - HEADER_BOTTOM) / AGENTS.length; // 40.4
+const ROLE_X = 166;
+const DIVIDER_X = 314;
 
 const [inkD, inkL] = PALETTE.ink;
 const [mutedD, mutedL] = PALETTE.muted;
-const [ruleD, ruleL] = PALETTE.rule;
-const [emD, emL] = PALETTE.accents.agentic;
-const [flowD, flowL] = PALETTE.flow;
 const fCss = folioCSS("ag");
 
-const HEADER = "❯ stack --status live";
-const cmdCursorX = X + charLen(HEADER, 14, 0) + 6;
-
 const rows = AGENTS.map((a, i) => {
-  const y = ROW0_Y + i * PITCH;
-  const cy = y - 4;
-  const nameW = charLen(a.name, 15, 0);
-  const chipX = X + 22 + nameW + 14;
-  const chipW = Math.round(a.role.length * 7.8 + 18);
-  const noteX = chipX + chipW + 12;
-  const ring = a.lead
-    ? `<circle cx="${X + 6}" cy="${cy}" r="7.5" fill="none" class="pip-ring"/>`
+  const y0 = HEADER_BOTTOM + i * ROW_H;
+  const midY = y0 + ROW_H / 2;
+  const altBg = i % 2 === 1
+    ? `<rect x="${INNER_X + 1}" y="${y0.toFixed(1)}" width="${INNER_W - 2}" height="${ROW_H.toFixed(1)}" class="row-alt"/>`
     : "";
+  const seam = i > 0
+    ? `<line x1="20" y1="${y0.toFixed(1)}" x2="${W - 20}" y2="${y0.toFixed(1)}" class="inner-seam-line"/><line x1="24" y1="${y0.toFixed(1)}" x2="${W - 24}" y2="${y0.toFixed(1)}" class="inner-seam-stitch"/>`
+    : "";
+
+  const seal = a.lead
+    ? `<circle cx="34" cy="${midY.toFixed(1)}" r="7.2" fill="none" class="seal-ring-lead"/><circle cx="34" cy="${midY.toFixed(1)}" r="3.4" class="seal-lead"/>`
+    : `<circle cx="34" cy="${midY.toFixed(1)}" r="3.4" class="seal"/>`;
+
+  const roleText = a.role.toUpperCase();
+  const roleW = Math.max(84, Math.round(roleText.length * 6.8 + 22));
+  const roleChip =
+    `<rect x="${ROLE_X}" y="${(midY - 10).toFixed(1)}" width="${roleW}" height="20" rx="4.5" class="chip${a.lead ? " chip-lead" : ""}"/>` +
+    `<text x="${(ROLE_X + roleW / 2).toFixed(1)}" y="${(midY + 3.5).toFixed(1)}" text-anchor="middle" class="chip-label${a.lead ? " chip-label-lead" : ""}">${escapeXML(roleText)}</text>`;
+
   return `  <g>
-    ${ring}
-    <circle cx="${X + 6}" cy="${cy}" r="3.8" class="pip${a.lead ? " pip-lead" : ""}">
-      <animate attributeName="opacity" values="1;0.38;1" dur="1.8s" begin="${(i * 0.25).toFixed(2)}s" repeatCount="indefinite"/>
-    </circle>
-    <text x="${X + 22}" y="${y + 4.5}" class="name${a.lead ? " name-lead" : ""}">${escapeXML(a.name)}</text>
-    <rect x="${chipX}" y="${y - 9.5}" width="${chipW}" height="21" rx="5.5" class="chip${a.lead ? " chip-lead" : ""}"/>
-    <text x="${chipX + chipW / 2}" y="${y + 4.5}" text-anchor="middle" class="chip-label${a.lead ? " chip-label-lead" : ""}">${escapeXML(a.role)}</text>
-    <text x="${noteX}" y="${y + 4}" class="note">// ${escapeXML(a.note)}</text>
+    ${altBg}
+    ${seam}
+    ${seal}
+    <text x="52" y="${(midY + 4.8).toFixed(1)}" class="name${a.lead ? " name-lead" : ""}">${escapeXML(a.name)}</text>
+    ${roleChip}
+    <line x1="${DIVIDER_X}" y1="${(y0 + 10.5).toFixed(1)}" x2="${DIVIDER_X}" y2="${(y0 + ROW_H - 10.5).toFixed(1)}" class="col-sep"/>
+    <text x="${DIVIDER_X + 16}" y="${(midY + 4.2).toFixed(1)}" class="note">${escapeXML(a.note)}</text>
   </g>`;
 }).join("\n");
 
-const sweepFwd = sweepDefs("sweepFwd", {
-  x1from: -120,
-  x1to: RIGHT,
-  x2from: 0,
-  x2to: RIGHT + 120,
-  color: emD,
-  dur: "3.6s",
-});
-
-const railY = H - 22;
 const aria =
-  "Agentic stack manifest: the agents and environment I build with. " +
+  "Agentic workflow and toolchain: the agents and environment I build with. " +
   AGENTS.map((agent) => `${agent.name} (${agent.role}, ${agent.note})`).join("; ") +
-  ". The loop never sleeps.";
+  ". Human-directed agency and continuous verification.";
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${escapeXML(aria)}">
-  <title>Agents manifest</title>
+  <title>Agentic engineering toolchain</title>
   <defs>
     ${folioGradientDefs("ag")}
     ${minaKhaniPattern("agMina", "silk-stroke", "silk-dot")}
-    ${sweepFwd}
+    <clipPath id="agWellClip"><rect x="${INNER_X}" y="${INNER_X}" width="${INNER_W}" height="${H - 12}" rx="10.5"/></clipPath>
   </defs>
   <style>
     :root { color-scheme: light dark; }
     ${fCss.dark}
-    .reg-diamond { fill: ${CV.bannerChampagne}; }
-    .cap   { font: 700 10.5px ${SANS}; fill: ${CV.bannerLabel}; letter-spacing: 2.2px; }
-    .prompt{ font: 600 14px ${MONO}; fill: ${emD}; }
-    .cmd   { font: 600 14px ${MONO}; fill: ${inkD}; }
-    .flag  { font: 600 14px ${MONO}; fill: ${mutedD}; }
-    .live  { font: 700 14px ${MONO}; fill: ${emD}; }
-    .name  { font: 600 14.5px ${MONO}; fill: ${inkD}; }
-    .name-lead { fill: ${CV.bannerChampagne}; font-weight: 700; }
-    .chip  { fill: ${emD}; fill-opacity: 0.09; stroke: ${emD}; stroke-opacity: 0.52; stroke-width: 1; }
-    .chip-lead { fill: ${CV.headerGold}; fill-opacity: 0.14; stroke: ${CV.bannerGold}; stroke-opacity: 0.65; }
-    .chip-label { font: 600 10.5px ${MONO}; fill: ${emD}; }
+    .hdr-bg { fill: ${CV.turquoise[0]}; fill-opacity: 0.055; }
+    .hdr-diamond { fill: ${CV.bannerChampagne}; }
+    .hdr-title { font: 700 10.2px ${SANS}; fill: ${CV.bannerChampagne}; letter-spacing: 2.2px; }
+    .hdr-meta  { font: 600 9.5px ${SANS}; fill: ${mutedD}; letter-spacing: 1.4px; }
+    .row-alt   { fill: #1b2e43; fill-opacity: 0.36; }
+    .inner-seam-line   { stroke: ${CV.bannerGold}; stroke-opacity: 0.18; stroke-width: 0.65; }
+    .inner-seam-stitch { stroke: ${CV.bannerGold}; stroke-opacity: 0.36; stroke-width: 0.65; stroke-dasharray: 2.4 2.8; stroke-linecap: round; }
+    .seal { fill: ${CV.turquoise[0]}; }
+    .seal-lead { fill: ${CV.bannerChampagne}; }
+    .seal-ring-lead { stroke: ${CV.bannerGold}; stroke-opacity: 0.72; stroke-width: 1; stroke-dasharray: 2.4 2.2; }
+    .name { font: 700 14px ${SANS}; fill: ${inkD}; letter-spacing: 0.15px; }
+    .name-lead { fill: ${CV.bannerChampagne}; }
+    .chip { fill: ${CV.turquoise[0]}; fill-opacity: 0.09; stroke: ${CV.turquoise[0]}; stroke-opacity: 0.44; stroke-width: 0.85; }
+    .chip-lead { fill: ${CV.headerGold}; fill-opacity: 0.14; stroke: ${CV.bannerGold}; stroke-opacity: 0.58; }
+    .chip-label { font: 700 9.0px ${SANS}; fill: ${CV.turquoise[0]}; letter-spacing: 1.1px; }
     .chip-label-lead { fill: ${CV.bannerChampagne}; }
-    .note  { font: 400 12.2px ${MONO}; fill: ${mutedD}; }
-    .pip   { fill: ${emD}; }
-    .pip-lead { fill: ${CV.bannerChampagne}; }
-    .pip-ring { stroke: ${CV.bannerGold}; stroke-opacity: 0.65; stroke-width: 1.1; stroke-dasharray: 2.2 2.2; }
-    .rail  { stroke: ${ruleD}; stroke-width: 1; }
-    .flow  { fill: none; stroke: ${flowD}; stroke-width: 2.2; stroke-dasharray: 1.5 9; stroke-linecap: round; opacity: 0.85; }
-    .tag   { font: 400 12.5px ${MONO}; fill: ${mutedD}; }
-    .cursor{ fill: ${emD}; animation: curblink 1s steps(1) infinite; }
-    ${CURBLINK_KEYFRAMES}
-    text { paint-order: stroke; stroke: #0d1826; stroke-width: 2.2; stroke-linejoin: round; }
+    .col-sep { stroke: ${CV.bannerGold}; stroke-opacity: 0.30; stroke-width: 0.85; }
+    .note { font: 400 12.6px ${SANS}; fill: #cad5e0; }
+    .foot-bg { fill: ${CV.bannerGold}; fill-opacity: 0.05; }
+    .foot-text { font: italic 500 11.2px ${SERIF}; fill: ${CV.bannerLabel}; letter-spacing: 0.45px; }
+    .foot-diamond { fill: ${CV.bannerGold}; opacity: 0.75; }
+    text { paint-order: stroke; stroke: #0d1826; stroke-width: 1.8; stroke-linejoin: round; }
     @media (prefers-color-scheme: light) {
-      text { stroke: #fbf9f3; }
+      text { stroke: #fcfaf5; }
       ${fCss.light}
-      .reg-diamond { fill: ${CV.bronze[1]}; }
-      .cap { fill: ${CV.bronze[1]}; }
-      .flag, .note, .tag { fill: ${mutedL}; }
-      .prompt, .live, .chip-label, .cursor { fill: ${emL}; }
-      .name-lead { fill: ${emL}; }
-      .chip { fill: ${emL}; fill-opacity: 0.07; stroke: ${emL}; stroke-opacity: 0.44; }
-      .chip-lead { fill: ${CV.bronze[1]}; fill-opacity: 0.10; stroke: ${CV.bronze[1]}; stroke-opacity: 0.48; }
+      .hdr-bg { fill: ${CV.turquoiseMid[1]}; fill-opacity: 0.055; }
+      .hdr-diamond { fill: ${CV.bronze[1]}; }
+      .hdr-title { fill: ${CV.bronze[1]}; }
+      .hdr-meta { fill: ${mutedL}; }
+      .row-alt { fill: ${CV.parchment}; fill-opacity: 0.72; }
+      .inner-seam-line { stroke: #b49a6c; stroke-opacity: 0.28; }
+      .inner-seam-stitch { stroke: #9c7e47; stroke-opacity: 0.44; }
+      .seal { fill: ${CV.turquoiseMid[1]}; }
+      .seal-lead { fill: ${CV.bronze[1]}; }
+      .seal-ring-lead { stroke: ${CV.bronze[1]}; stroke-opacity: 0.62; }
+      .name { fill: ${CV.pineTeal}; }
+      .name-lead { fill: ${CV.lapis[1]}; }
+      .chip { fill: ${CV.turquoiseMid[1]}; fill-opacity: 0.07; stroke: ${CV.turquoiseMid[1]}; stroke-opacity: 0.38; }
+      .chip-lead { fill: #916400; fill-opacity: 0.085; stroke: #916400; stroke-opacity: 0.44; }
+      .chip-label { fill: ${CV.turquoise[1]}; }
       .chip-label-lead { fill: ${CV.bronze[1]}; }
-      .pip { fill: ${emL}; }
-      .pip-lead { fill: ${CV.bronze[1]}; }
-      .pip-ring { stroke: ${CV.bronze[1]}; stroke-opacity: 0.55; }
-      .cmd, .name { fill: ${inkL}; }
-      .rail { stroke: ${ruleL}; }
-      .flow { stroke: ${flowL}; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      animate { display: none; }
-      .cursor { animation: none; visibility: hidden; }
-      .flow { display: none; }
-      .pip { opacity: 1; }
+      .col-sep { stroke: #1f6968; stroke-opacity: 0.34; }
+      .note { fill: ${CV.primary}; }
+      .foot-bg { fill: #916400; fill-opacity: 0.05; }
+      .foot-text { fill: ${mutedL}; }
+      .foot-diamond { fill: ${CV.bronze[1]}; opacity: 0.72; }
     }
   </style>
 
-  ${folioFrameMarkup({ x: 0.5, y: 0.5, w: W - 1, h: H - 1, rx: 16, welt: 5.5, idPrefix: "ag", patternId: "agMina", crownInset: 28, crownHalfH: 1.1 })}
-  <rect x="${X}" y="1.5" width="${RIGHT - X}" height="2.4" rx="1.2" fill="url(#sweepFwd)" opacity="0.65"/>
+  ${folioFrameMarkup({ x: 0.5, y: 0.5, w: W - 1, h: H - 1, rx: 15, welt: 5.5, idPrefix: "ag", patternId: "agMina", crownInset: 28, crownHalfH: 1.1 })}
 
-  ${regDiamond(X + 4, 30, 3.2)}
-  <text x="${X + 14}" y="34" class="cap">AGENTIC STACK // MANIFEST</text>
-  <text x="${X}" y="60"><tspan class="prompt">&#10095;</tspan><tspan class="cmd" dx="8.4">stack</tspan><tspan class="flag" dx="8.4">--status</tspan><tspan class="live" dx="8.4">live</tspan></text>
-  <rect x="${cmdCursorX.toFixed(0)}" y="47" width="8" height="15" rx="1" class="cursor"/>
-
+  <g clip-path="url(#agWellClip)">
+    <rect x="${INNER_X}" y="${INNER_X}" width="${INNER_W}" height="${HEADER_BOTTOM - INNER_X}" class="hdr-bg"/>
+    ${regDiamond(34, 26.5, 3.2, "hdr-diamond")}
+    <text x="48" y="30" class="hdr-title">AGENTIC WORKFLOW &amp; TOOLCHAIN</text>
+    <text x="828" y="30" text-anchor="end" class="hdr-meta">DAILY ENGINEERING ENVIRONMENT</text>
+    <line x1="${INNER_X + 1}" y1="${HEADER_BOTTOM}" x2="${W - INNER_X - 1}" y2="${HEADER_BOTTOM}" class="inner-seam-line"/>
+    <line x1="18" y1="${HEADER_BOTTOM}" x2="${W - 18}" y2="${HEADER_BOTTOM}" class="inner-seam-stitch"/>
 ${rows}
-
-  <text x="${X}" y="${railY - 8}" class="tag">// the loop never sleeps</text>
-  <line x1="${X}" y1="${railY}" x2="${RIGHT}" y2="${railY}" class="rail"/>
-  <path d="M${X} ${railY} H${RIGHT}" class="flow">
-    <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.6s" repeatCount="indefinite"/>
-  </path>
+    <rect x="${INNER_X}" y="${FOOTER_TOP}" width="${INNER_W}" height="${H - INNER_X - FOOTER_TOP}" class="foot-bg"/>
+    <line x1="${INNER_X + 1}" y1="${FOOTER_TOP}" x2="${W - INNER_X - 1}" y2="${FOOTER_TOP}" class="inner-seam-line"/>
+    <line x1="18" y1="${FOOTER_TOP}" x2="${W - 18}" y2="${FOOTER_TOP}" class="inner-seam-stitch"/>
+    ${regDiamond(266, 262.5, 2.4, "foot-diamond")}
+    <text x="430" y="266.2" text-anchor="middle" class="foot-text">Human-directed agency  &#183;  Continuous verification</text>
+    ${regDiamond(594, 262.5, 2.4, "foot-diamond")}
+  </g>
 </svg>
 `;
 

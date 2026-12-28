@@ -764,7 +764,7 @@ function renderCardSvg({ width, height, aria, gradDef, body, dark, light }) {
     .desc       { font: 400 11.1px ${SANS}; fill: #ced8e2; }
     .plinth-tag { font: 700 9.1px ${SANS}; letter-spacing: 0.3px; }
     .plinth-diamond { fill: ${CV.bannerChampagne}; opacity: 0.88; }
-    .badge      { font: 700 10.6px ${MONO}; }
+    .badge      { font: 700 10.6px ${SANS}; font-variant-numeric: tabular-nums; }
     .badge-pill-gold  { fill: ${CV.headerGold}; fill-opacity: 0.13; stroke: ${CV.bannerGold}; stroke-opacity: 0.50; stroke-width: 0.85; }
     .badge-pill-slate { fill: #9baab9; fill-opacity: 0.11; stroke: #9baab9; stroke-opacity: 0.38; stroke-width: 0.85; }
     .badge-pill-teal  { fill: ${CV.turquoise[0]}; fill-opacity: 0.13; stroke: ${CV.turquoise[0]}; stroke-opacity: 0.50; stroke-width: 0.85; }

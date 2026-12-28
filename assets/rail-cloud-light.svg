@@ -1,43 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 30" width="860" height="30" role="img" aria-label="CLOUD &amp; DEVOPS stack">
   <title>CLOUD &amp; DEVOPS stack</title>
-  <defs><linearGradient id="rail-cloud" gradientUnits="userSpaceOnUse" x1="89" y1="0" x2="199" y2="0">
-      <stop offset="0" stop-color="#eadbb9" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#eadbb9" stop-opacity="0.88"/>
-      <stop offset="1" stop-color="#eadbb9" stop-opacity="0"/>
-      <animate attributeName="x1" from="89" to="775" dur="3.4s" begin="0.6s" repeatCount="indefinite"/>
-      <animate attributeName="x2" from="199" to="885" dur="3.4s" begin="0.6s" repeatCount="indefinite"/>
-    </linearGradient></defs>
   <style>
-    .reg-diamond { fill: #dca520; }
-    .label { font: 700 12.5px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #faf8f2; letter-spacing: 2.5px; }
-    .cap   { font: 600 10px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9baab9; letter-spacing: 1.6px; }
+    .reg-diamond { fill: #eadbb9; }
+    .label { font: 700 11.2px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #faf8f2; letter-spacing: 2.2px; }
+    .cap   { font: 600 9.2px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #9baab9; letter-spacing: 1.4px; }
 
-    .blade-bronze { fill: #947642; opacity: 0.92; }
-    .blade-teal   { fill: #4ec6c2; opacity: 0.82; }
-    .blade-gold   { fill: #eadbb9; opacity: 0.88; }
-    .blade-stitch { stroke: #0d1826; stroke-opacity: 0.42; stroke-width: 0.7; stroke-dasharray: 2.2 2.4; stroke-linecap: round; }
-    text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.4; stroke-linejoin: round; }
+    .blade-bronze { fill: #947642; opacity: 0.90; }
+    .blade-teal   { fill: #4ec6c2; opacity: 0.78; }
+    .blade-gold   { fill: #eadbb9; opacity: 0.86; }
+    .blade-stitch { stroke: #0d1826; stroke-opacity: 0.42; stroke-width: 0.65; stroke-dasharray: 2.2 2.4; stroke-linecap: round; }
+    text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.2; stroke-linejoin: round; }
     text { stroke: #ffffff; }
       .reg-diamond { fill: #8a5e00; }
-      .label { fill: #233446; }
+      .label { fill: #1f3f60; }
       .cap { fill: #51606e; }
 
-      .blade-bronze { fill: #8a5e00; opacity: 0.88; }
-      .blade-teal   { fill: #1f6968; opacity: 0.82; }
-      .blade-gold   { fill: #dca520; opacity: 0.88; }
+      .blade-bronze { fill: #8a5e00; opacity: 0.86; }
+      .blade-teal   { fill: #1f6968; opacity: 0.80; }
+      .blade-gold   { fill: #dca520; opacity: 0.86; }
       .blade-stitch { stroke: #ffffff; stroke-opacity: 0.55; }
-    @media (prefers-reduced-motion: reduce) { animate { display: none; } }
   </style>
-  <polygon points="9,10.8 13.2,15 9,19.2 4.8,15" class="reg-diamond"/>
-  <text x="24" y="19.5" class="label" textLength="159" lengthAdjust="spacingAndGlyphs">CLOUD &amp; DEVOPS</text>
+  <polygon points="9,11.4 12.6,15 9,18.6 5.4,15" class="reg-diamond"/>
+  <text x="22" y="19" class="label">CLOUD &amp; DEVOPS</text>
   <g class="triple-blade">
-    <path d="M200 10.8 H775 L774 12.8 H199 Z" class="blade-bronze"/>
-    <line x1="202" y1="11.8" x2="772" y2="11.8" class="blade-stitch"/>
-    <path d="M205.85 14.15 H769 L768.15 15.85 H205 Z" class="blade-teal"/>
-    <line x1="208" y1="15" x2="766" y2="15" class="blade-stitch"/>
-    <path d="M211.9 17.3 H763 L762.1 19.1 H211 Z" class="blade-gold"/>
-    <line x1="214" y1="18.2" x2="760" y2="18.2" class="blade-stitch"/>
+    <path d="M162.9 11 H794 L793.1 12.8 H162 Z" class="blade-bronze"/>
+    <line x1="165" y1="11.9" x2="791" y2="11.9" class="blade-stitch"/>
+    <path d="M167.78 14.22 H789 L788.22 15.78 H167 Z" class="blade-teal"/>
+    <line x1="170" y1="15" x2="786" y2="15" class="blade-stitch"/>
+    <path d="M172.82 17.28 H784 L783.18 18.92 H172 Z" class="blade-gold"/>
+    <line x1="175" y1="18.1" x2="781" y2="18.1" class="blade-stitch"/>
   </g>
-  <rect x="199" y="11" width="576" height="8" fill="url(#rail-cloud)" opacity="0.52"/>
-  <text x="856" y="19.5" text-anchor="end" class="cap"># 8 tools</text>
+  <text x="856" y="18.5" text-anchor="end" class="cap">8 TOOLS</text>
 </svg>

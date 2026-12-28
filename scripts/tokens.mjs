@@ -1,11 +1,12 @@
 // scripts/tokens.mjs
 // Shared design tokens + Haute-Maroquinerie / Bāgh-e Sepahr SVG craft helpers
-// synchronized with the private_CV visual system (Prussian Sapphire, Warm
+// synchronized 1:1 with private_CV/final_generic (Prussian Sapphire, Warm
 // Alabaster Parchment, Satin Champagne-Brass, Persian Turquoise, Antique Bronze,
-// 8-point Girih rosettes, Mina-Khani vines, 28-SPI saddle stitching, and
-// 45°-chiseled triple-blade couture rules). Zero dependencies; deterministic.
+// 8-point Girih rosettes, lotus-fan palmettes, Mina-Khani vines, 28-SPI saddle
+// stitching, 45°-chiseled triple-blade couture rules, and traced calligraphic
+// signature strokes). Zero dependencies; deterministic.
 
-// Canonical CV color tokens (exact sRGB values from private_CV/DESIGN.md & main_en.tex)
+// Canonical CV color tokens (exact sRGB values from private_CV/final_generic)
 export const CV = {
   // Midnight Prussian Sapphire leather & satin brass (dark mode + luxury masthead)
   bannerDeep: "#0d1826",
@@ -29,6 +30,7 @@ export const CV = {
   dateBg: "#f2ebda",
   prussianInk: "#233446",
   primary: "#2c3e50",
+  pineTeal: "#175251",
   mutedLight: "#51606e",
   hairlineLight: "#b8c1c7",
   hairlineDark: "#263a4f",
@@ -85,29 +87,76 @@ export const PALETTE = {
 export const MONO = "ui-monospace, SFMono-Regular, Menlo, monospace";
 export const SANS =
   "'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif";
+export const SERIF =
+  "'Latin Modern Roman', 'Palatino Linotype', 'Book Antiqua', Georgia, serif";
 
 const XML = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" };
 export const escapeXML = (s) => String(s).replace(/[&<>"']/g, (c) => XML[c]);
 
-// Approx rendered width of monospace text: ~0.6em advance per glyph + tracking.
+// Proportional Source Sans advance estimator (including optional tracking).
+export function sansLen(str, fontpx, track = 0) {
+  let units = 0;
+  for (const ch of str) {
+    if ("ilI1.,:;|!' ".includes(ch)) units += 0.32;
+    else if ("mwMW@#%&".includes(ch)) units += 0.84;
+    else if (/[A-Z]/.test(ch)) units += 0.64;
+    else units += 0.54;
+  }
+  return Math.round(units * fontpx + Math.max(0, str.length - 1) * track);
+}
+
+// Approx rendered width of monospace text (retained for compatibility).
 export const charLen = (str, fontpx, track = 0) =>
   Math.round(str.length * 0.6 * fontpx + Math.max(0, str.length - 1) * track);
 
-// A re-parametrised 3-stop sweep gradient (satin champagne/gold sheen gliding
-// left→right along a metallic rail).
-export function sweepDefs(id, { x1from, x1to, x2from, x2to, color, dur = "3.4s" }) {
+// A re-parametrised 3-stop subtle metallic sheen gradient.
+export function sweepDefs(id, { x1from, x1to, x2from, x2to, color, dur = "4.8s" }) {
   return `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1from}" y1="0" x2="${x2from}" y2="0">
       <stop offset="0" stop-color="${color}" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="${color}" stop-opacity="0.88"/>
+      <stop offset="0.5" stop-color="${color}" stop-opacity="0.72"/>
       <stop offset="1" stop-color="${color}" stop-opacity="0"/>
       <animate attributeName="x1" from="${x1from}" to="${x1to}" dur="${dur}" repeatCount="indefinite"/>
       <animate attributeName="x2" from="${x2from}" to="${x2to}" dur="${dur}" repeatCount="indefinite"/>
     </linearGradient>`;
 }
 
-// The verbatim hero/work-card block-cursor blink (1s, hard on/off).
-export const CURBLINK_KEYFRAMES =
-  "@keyframes curblink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }";
+// ---------------------------------------------------------------------------
+// Authentic Calligraphic "SM" Signature Monogram
+// Traced directly from private_CV/final_generic/my_signature.png into three
+// continuous pen-order cubic Bézier strokes (normalized 0..100 x 0..130) plus
+// an optional graceful reed-pen flourish for live ink-drawing animation.
+// ---------------------------------------------------------------------------
+export const SIGNATURE_STROKES = [
+  // Stroke 1: Upper S-hook -> tall crest -> sharp left elbow -> rising waist -> plunging S-stem
+  {
+    id: "sig1",
+    d: "M42 26 C44 19 46 11 46.5 4.5 C40 12 24 34 7.5 58.5 C6 60.5 8 61.5 13 59.5 C26 54.5 44 47.5 56 44.5 C58 44 58.5 46 56.5 49.5 C44 70 25 99 9.5 124.5",
+    length: 300,
+    width: 4.4,
+  },
+  // Stroke 2: Upward serif return from lower S-foot -> sweeping diagonal cross into base of M
+  {
+    id: "sig2",
+    d: "M10.5 123 C16 105 23 85 27.5 66.5 C28.2 64 29.8 64.5 32 67 C45 78 60 88 73.5 113.5",
+    length: 136,
+    width: 4.1,
+  },
+  // Stroke 3: M left inner stroke -> upper dip -> tall right crest -> plunging M right leg
+  {
+    id: "sig3",
+    d: "M58.5 68.5 C63.5 59 68.5 48 73 39.5 C74.2 37.5 75.5 38.5 75.5 42 C75.5 47 75.2 52 76.5 53.5 C78 55 81 51 84.5 44 C88.5 36.5 92 29.5 94.5 24 C95.5 22 96 24.5 94.5 30 C89.5 56 82 88 75 114",
+    length: 192,
+    width: 4.3,
+  },
+];
+
+// Graceful calligraphic reed-pen (qalam) trailing underline flourish beneath the monogram
+export const SIGNATURE_FLOURISH = {
+  id: "sig4",
+  d: "M-8 134 C22 128 62 126 108 131 C116 132 118 135 106 137 C86 140 58 141 36 140",
+  length: 215,
+  width: 2.0,
+};
 
 // ---------------------------------------------------------------------------
 // Heritage Geometric Silk Patterns (pure vector translations from
@@ -156,8 +205,15 @@ export function girihRosettePattern(id, tile = 26, strokeClass = "silk-stroke", 
     </pattern>`;
 }
 
-// Card-scale Mina-Khani continuous vine & 8-lobed contact rosette
-// (cvheritagecardminakhani from heritage_motifs.tex, scaled to crisp SVG px).
+// Compact lotus-fan palmette guard band (cvheritagelotusfan from heritage_motifs.tex).
+export function lotusFanPattern(id, strokeClass = "fan-stroke", dotClass = "fan-dot") {
+  return `<pattern id="${id}" width="22.4" height="19.2" patternUnits="userSpaceOnUse">
+      <path d="M0 10.5 C2.2 10.5 3.3 9.5 4.7 8.1 M22.4 10.5 C20.2 10.5 19.1 9.5 17.7 8.1 M11.2 18.4 V14.5 M10.7 15.6 C8.4 17.2 5.8 16.9 4.2 14.8 C7.3 14.4 9.3 14.6 10.7 15.6 M11.7 15.6 C14.0 17.2 16.6 16.9 18.2 14.8 C15.1 14.4 13.1 14.6 11.7 15.6 M11.2 14.5 C8.4 13.4 6.1 11.5 4.7 8.1 C6.9 8.7 8.2 7.8 8.6 6.1 C7.9 4.8 8.8 3.6 11.2 1.0 C13.6 3.6 14.5 4.8 13.8 6.1 C14.2 7.8 15.5 8.7 17.7 8.1 C16.3 11.5 14.0 13.4 11.2 14.5 M11.2 12.8 L6.0 7.9 M11.2 12.8 L8.6 6.0 M11.2 12.8 L11.2 1.0 M11.2 12.8 L13.8 6.0 M11.2 12.8 L16.4 7.9 M11.2 13.0 L12.8 10.8 L11.2 8.5 L9.6 10.8 Z" fill="none" class="${strokeClass}" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="11.2" cy="10.8" r="0.55" class="${dotClass}"/>
+    </pattern>`;
+}
+
+// Card-scale Mina-Khani continuous vine & 8-lobed contact rosette (cvheritagecardminakhani).
 export function minaKhaniPattern(id, strokeClass = "silk-stroke", dotClass = "silk-dot") {
   const w = 24;
   const h = 16.8;
@@ -171,31 +227,29 @@ export function minaKhaniPattern(id, strokeClass = "silk-stroke", dotClass = "si
     </pattern>`;
 }
 
-// Per-project carpet-family pattern matching private_CV's portfolio taxonomy:
-// engram=Madakhel, pid-rs=Rectilinear Girih Diamond, crebain=Chahar-Bagh,
-// ncp=Mina-Khani, atlas-datasets=Girih Rosette, supporting=Mina-Khani.
+// Per-project carpet-family pattern matching private_CV's portfolio taxonomy.
 export function projectMotifPattern(slug, id, strokeClass = "silk-stroke", dotClass = "silk-dot") {
   if (slug === "engram") {
-    // Madakhel reciprocal crown rails
     return `<pattern id="${id}" width="20" height="15.6" patternUnits="userSpaceOnUse">
       <path d="M0 12.3 C2.1 12.3 2.5 14.9 5 15 C7.5 14.9 7.9 12.3 10 12.3 C8.5 11.5 7.3 9.7 5 8.1 C2.7 9.7 1.5 11.5 0 12.3 M10 3.3 C12.1 3.3 12.5 0.7 15 0.6 C17.5 0.7 17.9 3.3 20 3.3 C18.5 4.1 17.3 5.9 15 7.5 C12.7 5.9 11.5 4.1 10 3.3" fill="none" class="${strokeClass}" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
     </pattern>`;
   }
   if (slug === "pid-rs") {
-    // Nested girih diamond lattice (cvheritagediamond)
     return `<pattern id="${id}" width="16" height="16" patternUnits="userSpaceOnUse">
       <path d="M0 8 L8 0 L16 8 L8 16 Z M5.2 8 L8 5.2 L10.8 8 L8 10.8 Z" fill="none" class="${strokeClass}" stroke-width="0.55" stroke-linejoin="round"/>
     </pattern>`;
   }
   if (slug === "crebain") {
-    // Chahar-bagh octagonal basin + doubled water rills
     return `<pattern id="${id}" width="26" height="18" patternUnits="userSpaceOnUse">
       <path d="M0 8.4 H10.6 M15.4 8.4 H26 M0 9.6 H10.6 M15.4 9.6 H26 M12.4 0 V6.4 M12.4 11.6 V18 M13.6 0 V6.4 M13.6 11.6 V18 M11.6 6.4 H14.4 L15.4 7.6 V10.4 L14.4 11.6 H11.6 L10.6 10.4 V7.6 Z M13 7.5 L14.3 9 L13 10.5 L11.7 9 Z" fill="none" class="${strokeClass}" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M5.5 15 L6.3 13.7 L7.1 15 L6.3 16.3 Z M19.7 3 L20.5 1.7 L21.3 3 L20.5 4.3 Z" class="${dotClass}"/>
     </pattern>`;
   }
-  if (slug === "atlas-datasets") {
+  if (slug === "atlas-datasets" || slug === "cortexel") {
     return girihRosettePattern(id, 22, strokeClass, dotClass);
+  }
+  if (slug === "melkor") {
+    return lotusFanPattern(id, strokeClass, dotClass);
   }
   return minaKhaniPattern(id, strokeClass, dotClass);
 }
@@ -227,7 +281,6 @@ export function crownGradientDefs(idPrefix) {
     </linearGradient>`;
 }
 
-// Tapered lens polygon for a top or bottom Art Deco crown at y.
 export function crownMarkup({ x, w, y, inset = 18, halfH = 1.1, idPrefix }) {
   const x0 = f2(x + inset);
   const x3 = f2(x + w - inset);
@@ -261,7 +314,6 @@ export function folioGradientDefs(idPrefix) {
     ${crownGradientDefs(idPrefix)}`;
 }
 
-// Standard dark + light CSS rules for a stitched leather folio card/panel.
 export function folioCSS(idPrefix) {
   return {
     dark: `
@@ -289,8 +341,6 @@ export function folioCSS(idPrefix) {
   };
 }
 
-// Render the embossed-leather stitched folio frame layers (welt + stitch + well
-// + silk pattern + top & bottom 3-zone metallic crowns).
 export function folioFrameMarkup({
   x = 0.5,
   y = 0.5,
@@ -332,53 +382,51 @@ export function folioFrameMarkup({
 
 // ---------------------------------------------------------------------------
 // Triple-Blade Chiseled Couture Rule (\cvsection & \cvsubrule in main_en.tex).
-// Three parallel 45°-chiseled metallic blades: Antique Bronze (top), Prussian
-// Sapphire-Teal (middle), Satin Champagne-Gold (bottom), with subtle micro
-// saddle stitching along each blade.
+// Three parallel metallic stitched blades: Antique Bronze (top), Prussian
+// Sapphire-Teal (middle), Satin Champagne-Gold (bottom).
+// Supports direction: "both" (default), "left" (tapers outward left),
+// or "right" (tapers outward right) for centered \cvsection symmetry.
 // ---------------------------------------------------------------------------
-export function tripleBladeMarkup({ x1, x2, y, compact = false }) {
-  const dy = compact ? 3.2 : 4.2;
-  const h1 = compact ? 1.0 : 1.35;
-  const h2 = compact ? 0.85 : 1.05;
-  const h3 = compact ? 0.9 : 1.1;
+export function tripleBladeMarkup({ x1, x2, y, compact = false, align = "both" }) {
+  const dy = compact ? 3.1 : 3.9;
+  const h1 = compact ? 0.9 : 1.15;
+  const h2 = compact ? 0.78 : 0.95;
+  const h3 = compact ? 0.82 : 1.0;
+  const step = compact ? 5 : 7;
   const ch = (ax, bx, cy, hh) =>
     `M${f2(ax + hh)} ${f2(cy - hh)} H${f2(bx)} L${f2(bx - hh)} ${f2(cy + hh)} H${f2(ax)} Z`;
-  const b1 = ch(x1, x2, y - dy, h1);
-  const b2 = ch(x1 + 6, x2 - 6, y, h2);
-  const b3 = ch(x1 + 12, x2 - 12, y + dy, h3);
+
+  const l1 = x1;
+  const r1 = x2;
+  const l2 = align === "right" ? x1 : x1 + step;
+  const r2 = align === "left" ? x2 : x2 - step;
+  const l3 = align === "right" ? x1 : x1 + step * 2;
+  const r3 = align === "left" ? x2 : x2 - step * 2;
+
   return `<g class="triple-blade">
-    <path d="${b1}" class="blade-bronze"/>
-    <line x1="${f2(x1 + 3)}" y1="${f2(y - dy)}" x2="${f2(x2 - 3)}" y2="${f2(y - dy)}" class="blade-stitch"/>
-    <path d="${b2}" class="blade-teal"/>
-    <line x1="${f2(x1 + 9)}" y1="${f2(y)}" x2="${f2(x2 - 9)}" y2="${f2(y)}" class="blade-stitch"/>
-    <path d="${b3}" class="blade-gold"/>
-    <line x1="${f2(x1 + 15)}" y1="${f2(y + dy)}" x2="${f2(x2 - 15)}" y2="${f2(y + dy)}" class="blade-stitch"/>
+    <path d="${ch(l1, r1, y - dy, h1)}" class="blade-bronze"/>
+    <line x1="${f2(l1 + 3)}" y1="${f2(y - dy)}" x2="${f2(r1 - 3)}" y2="${f2(y - dy)}" class="blade-stitch"/>
+    <path d="${ch(l2, r2, y, h2)}" class="blade-teal"/>
+    <line x1="${f2(l2 + 3)}" y1="${f2(y)}" x2="${f2(r2 - 3)}" y2="${f2(y)}" class="blade-stitch"/>
+    <path d="${ch(l3, r3, y + dy, h3)}" class="blade-gold"/>
+    <line x1="${f2(l3 + 3)}" y1="${f2(y + dy)}" x2="${f2(r3 - 3)}" y2="${f2(y + dy)}" class="blade-stitch"/>
   </g>`;
 }
 
 export const TRIPLE_BLADE_CSS = {
   dark: `
-    .blade-bronze { fill: ${CV.bannerBronze}; opacity: 0.92; }
-    .blade-teal   { fill: ${CV.turquoise[0]}; opacity: 0.82; }
-    .blade-gold   { fill: ${CV.bannerChampagne}; opacity: 0.88; }
-    .blade-stitch { stroke: ${CV.bannerDeep}; stroke-opacity: 0.42; stroke-width: 0.7; stroke-dasharray: 2.2 2.4; stroke-linecap: round; }`,
+    .blade-bronze { fill: ${CV.bannerBronze}; opacity: 0.90; }
+    .blade-teal   { fill: ${CV.turquoise[0]}; opacity: 0.78; }
+    .blade-gold   { fill: ${CV.bannerChampagne}; opacity: 0.86; }
+    .blade-stitch { stroke: ${CV.bannerDeep}; stroke-opacity: 0.42; stroke-width: 0.65; stroke-dasharray: 2.2 2.4; stroke-linecap: round; }`,
   light: `
-      .blade-bronze { fill: ${CV.bronze[1]}; opacity: 0.88; }
-      .blade-teal   { fill: ${CV.turquoiseMid[1]}; opacity: 0.82; }
-      .blade-gold   { fill: ${CV.headerGold}; opacity: 0.88; }
+      .blade-bronze { fill: ${CV.bronze[1]}; opacity: 0.86; }
+      .blade-teal   { fill: ${CV.turquoiseMid[1]}; opacity: 0.80; }
+      .blade-gold   { fill: ${CV.headerGold}; opacity: 0.86; }
       .blade-stitch { stroke: #ffffff; stroke-opacity: 0.55; }`,
 };
 
-// Faceted Art Deco registration diamond & Morning Star celestial spark
-// (\heritagecornerstarspark / registration diamond in main_en.tex).
-export function regDiamond(cx, cy, r = 4.2, cls = "reg-diamond") {
+// Faceted Art Deco registration diamond (\portsectionhead in portfolio_page.tex).
+export function regDiamond(cx, cy, r = 4.0, cls = "reg-diamond") {
   return `<polygon points="${f2(cx)},${f2(cy - r)} ${f2(cx + r)},${f2(cy)} ${f2(cx)},${f2(cy + r)} ${f2(cx - r)},${f2(cy)}" class="${cls}"/>`;
-}
-
-export function starSpark(cx, cy, r = 9, cls = "star-spark") {
-  const inner = r * 0.16;
-  return `<g class="${cls}">
-    <path d="M${f2(cx)} ${f2(cy - r)} L${f2(cx + inner)} ${f2(cy - inner)} L${f2(cx + r)} ${f2(cy)} L${f2(cx + inner)} ${f2(cy + inner)} L${f2(cx)} ${f2(cy + r)} L${f2(cx - inner)} ${f2(cy + inner)} L${f2(cx - r)} ${f2(cy)} L${f2(cx - inner)} ${f2(cy - inner)} Z"/>
-    <circle cx="${f2(cx)}" cy="${f2(cy)}" r="${f2(r * 0.42)}" fill="none" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.55"/>
-  </g>`;
 }

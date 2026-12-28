@@ -13,13 +13,31 @@
       <stop offset="100%" stop-color="#0a131f" stop-opacity="0.28"/>
     </radialGradient>
     <linearGradient id="pocketBg" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#09131f" stop-opacity="0.62"/>
-      <stop offset="100%" stop-color="#0d1a2a" stop-opacity="0.46"/>
+      <stop offset="0%" stop-color="#08121e" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#0d1a2a" stop-opacity="0.50"/>
+    </linearGradient>
+    <linearGradient id="cartoucheBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#091320" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#122337" stop-opacity="0.48"/>
+    </linearGradient>
+    <linearGradient id="inkGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7ecd2"/>
+      <stop offset="52%" stop-color="#eadbb9"/>
+      <stop offset="100%" stop-color="#c2a874"/>
+    </linearGradient>
+    <linearGradient id="brassSeamFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c2a874" stop-opacity="0.72"/>
+      <stop offset="68%" stop-color="#c2a874" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#c2a874" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="silkClip"><rect x="11" y="11" width="838" height="154" rx="8"/></clipPath>
     <pattern id="heroGirih" width="28" height="28" patternUnits="userSpaceOnUse">
       <path d="M14 25.89 L16.77 20.69 L21.07 21.07 L20.69 16.77 L25.89 14 L20.69 11.23 L21.07 6.93 L16.77 7.31 L14 2.11 L11.23 7.31 L6.93 6.93 L7.31 11.23 L2.11 14 L7.31 16.77 L6.93 21.07 L11.23 20.69 Z M18.93 16.04 L16.04 18.93 L11.96 18.93 L9.07 16.04 L9.07 11.96 L11.96 9.07 L16.04 9.07 L18.93 11.96 Z M15.03 14 C16.58 15.38 18.48 15.38 20.03 14 C18.48 12.62 16.58 12.62 15.03 14 M14.73 14.73 C14.85 16.8 16.19 18.14 18.26 18.26 C18.14 16.19 16.8 14.85 14.73 14.73 M14 15.03 C12.62 16.58 12.62 18.48 14 20.03 C15.38 18.48 15.38 16.58 14 15.03 M13.27 14.73 C11.2 14.85 9.86 16.19 9.74 18.26 C11.81 18.14 13.15 16.8 13.27 14.73 M12.97 14 C11.42 12.62 9.52 12.62 7.97 14 C9.52 15.38 11.42 15.38 12.97 14 M13.27 13.27 C13.15 11.2 11.81 9.86 9.74 9.74 C9.86 11.81 11.2 13.15 13.27 13.27 M14 12.97 C15.38 11.42 15.38 9.52 14 7.97 C12.62 9.52 12.62 11.42 14 12.97 M14.73 13.27 C16.8 13.15 18.14 11.81 18.26 9.74 C16.19 9.86 14.85 11.2 14.73 13.27" fill="none" class="girih-stroke" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
       <circle cx="14" cy="14" r="0.69" class="girih-dot"/>
+    </pattern>
+    <pattern id="heroLotus" width="22.4" height="19.2" patternUnits="userSpaceOnUse">
+      <path d="M0 10.5 C2.2 10.5 3.3 9.5 4.7 8.1 M22.4 10.5 C20.2 10.5 19.1 9.5 17.7 8.1 M11.2 18.4 V14.5 M10.7 15.6 C8.4 17.2 5.8 16.9 4.2 14.8 C7.3 14.4 9.3 14.6 10.7 15.6 M11.7 15.6 C14.0 17.2 16.6 16.9 18.2 14.8 C15.1 14.4 13.1 14.6 11.7 15.6 M11.2 14.5 C8.4 13.4 6.1 11.5 4.7 8.1 C6.9 8.7 8.2 7.8 8.6 6.1 C7.9 4.8 8.8 3.6 11.2 1.0 C13.6 3.6 14.5 4.8 13.8 6.1 C14.2 7.8 15.5 8.7 17.7 8.1 C16.3 11.5 14.0 13.4 11.2 14.5 M11.2 12.8 L6.0 7.9 M11.2 12.8 L8.6 6.0 M11.2 12.8 L11.2 1.0 M11.2 12.8 L13.8 6.0 M11.2 12.8 L16.4 7.9 M11.2 13.0 L12.8 10.8 L11.2 8.5 L9.6 10.8 Z" fill="none" class="lotus-stroke" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="11.2" cy="10.8" r="0.55" class="lotus-dot"/>
     </pattern>
     <linearGradient id="heroCrownD" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#947642" stop-opacity="0"/>
@@ -41,104 +59,102 @@
       <stop offset="90%" stop-color="#dca520" stop-opacity="0.86"/>
       <stop offset="100%" stop-color="#dca520" stop-opacity="0"/>
     </linearGradient>
-    <clipPath id="typing-1" clipPathUnits="userSpaceOnUse"><rect x="40" y="96" width="616" height="36" class="type-window type1"/></clipPath>
-    <clipPath id="typing-2" clipPathUnits="userSpaceOnUse"><rect x="40" y="96" width="561" height="36" class="type-window type2"/></clipPath>
-    <clipPath id="typing-3" clipPathUnits="userSpaceOnUse"><rect x="40" y="96" width="528" height="36" class="type-window type3"/></clipPath>
-    <clipPath id="underline"><rect x="40" y="83.8" width="540" height="2.4" rx="1.2"/></clipPath>
-    <linearGradient id="sweep"><stop offset="0" stop-color="#eadbb9" stop-opacity="0"/><stop offset=".5" stop-color="#eadbb9"/><stop offset="1" stop-color="#eadbb9" stop-opacity="0"/></linearGradient>
-    <linearGradient id="brassRule" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#c2a874" stop-opacity="0.88"/>
-      <stop offset="55%" stop-color="#4ec6c2" stop-opacity="0.68"/>
-      <stop offset="88%" stop-color="#eadbb9" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#eadbb9" stop-opacity="0"/>
-    </linearGradient>
   </defs>
   <style>
     .banner-base { fill: url(#sapphireBg); stroke: rgba(194,168,116,0.44); stroke-width: 1.15; }
     .banner-outer-glow { fill: none; stroke: #07101b; stroke-opacity: 0.6; stroke-width: 1; }
-    .girih-stroke { stroke: #eadbb9; stroke-opacity: 0.095; }
-    .girih-dot { fill: #eadbb9; fill-opacity: 0.11; }
+    .girih-stroke { stroke: #eadbb9; stroke-opacity: 0.085; }
+    .girih-dot { fill: #eadbb9; fill-opacity: 0.10; }
+    .lotus-stroke { stroke: #dca520; stroke-opacity: 0.11; }
+    .lotus-dot { fill: #dca520; fill-opacity: 0.12; }
     .rail-channel { fill: none; stroke: #050b13; stroke-opacity: 0.48; stroke-width: 4.4; }
     .rail-brass-out { fill: none; stroke: #c2a874; stroke-opacity: 0.56; stroke-width: 0.85; }
     .rail-brass-in { fill: none; stroke: #947642; stroke-opacity: 0.48; stroke-width: 0.72; }
     .stitch-shadow { fill: none; stroke: #03080e; stroke-opacity: 0.62; stroke-width: 1.05; stroke-linecap: round; stroke-dasharray: 4.2 3.8; }
     .stitch-gold { fill: none; stroke: #c2a874; stroke-opacity: 0.64; stroke-width: 0.82; stroke-linecap: round; stroke-dasharray: 4.2 3.8; }
     .stitch-glint { fill: none; stroke: #eadbb9; stroke-opacity: 0.36; stroke-width: 0.35; stroke-linecap: round; stroke-dasharray: 2.6 5.4; stroke-dashoffset: -0.7; }
-    .eyebrow { font: 700 10px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #c8b99b; letter-spacing: 2.6px; }
-    .eyebrow-sep { fill: #dca520; }
-    .wordmark { font: 700 37px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #faf8f2; letter-spacing: 0.4px; }
-    .role { font: 500 18px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #eadbb9; }
-    .meta { font: 500 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #d6dee6; letter-spacing: 0.3px; }
-    .role-cur { visibility: hidden; fill: #dca520; }
+    .wordmark { font: 700 36px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #faf8f2; letter-spacing: 0.5px; }
+    .subtitle { font: 700 11.2px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #eadbb9; letter-spacing: 3.3px; }
+    .role { font: 400 14.2px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #e3eaf1; letter-spacing: 0.25px; }
+    .meta { font: 600 10.6px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #d6dee6; letter-spacing: 1.1px; }
+    .meta-dot { fill: #c2a874; }
+    .sig-caption { font: italic 500 10.5px 'Latin Modern Roman', 'Palatino Linotype', 'Book Antiqua', Georgia, serif; fill: #c8b99b; letter-spacing: 0.6px; animation: sigCap 12s ease-in-out infinite; }
     .crown-light { display: none; }
     .crown-dark { display: inline; }
-    .sweep { transform: translateX(0); animation: sweep 3.6s linear infinite; }
-    @keyframes sweep { from { transform: translateX(-110px); } to { transform: translateX(650px); } }
-    @keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+    @keyframes sigCap {
+      0%, 66% { opacity: 0.22; }
+      75%, 89% { opacity: 0.92; }
+      96%, 100% { opacity: 0.22; }
+    }
 
-    .seq1 { animation: seq1 15s linear infinite; }
-    .type1 { animation: type1 15s steps(56, end) infinite; }
-    .cur1 { animation: cursor1 15s steps(56, end) infinite, blink 1s steps(1) infinite; }
+    .seq1 { animation: seq1 15s ease-in-out infinite; }
     @keyframes seq1 {
-      0%, 0% { opacity: 0; }
-      0.0667%, 30.6667% { opacity: 1; }
-      32.6667%, 100% { opacity: 0; }
-    }
-    @keyframes type1 {
-      0%, 0% { width: 0; }
-      12%, 32.6667% { width: 616px; }
-      33.2667%, 100% { width: 0; }
-    }
-    @keyframes cursor1 {
-      0%, 0% { visibility: hidden; transform: translateX(-616px); }
-      0.0667% { visibility: visible; transform: translateX(-616px); }
-      12%, 30.6667% { visibility: visible; transform: translateX(0); }
-      32.6667%, 100% { visibility: hidden; transform: translateX(0); }
+      0%, 0% { opacity: 0; transform: translateY(3px); }
+      3.6667%, 29% { opacity: 1; transform: translateY(0); }
+      32.6667%, 100% { opacity: 0; transform: translateY(-2px); }
     }
 
-    .seq2 { animation: seq2 15s linear infinite; }
-    .type2 { animation: type2 15s steps(51, end) infinite; }
-    .cur2 { animation: cursor2 15s steps(51, end) infinite, blink 1s steps(1) infinite; }
+    .seq2 { animation: seq2 15s ease-in-out infinite; }
     @keyframes seq2 {
-      0%, 33.3333% { opacity: 0; }
-      33.4%, 64% { opacity: 1; }
-      66%, 100% { opacity: 0; }
-    }
-    @keyframes type2 {
-      0%, 33.3333% { width: 0; }
-      45.3333%, 66% { width: 561px; }
-      66.6%, 100% { width: 0; }
-    }
-    @keyframes cursor2 {
-      0%, 33.3333% { visibility: hidden; transform: translateX(-561px); }
-      33.4% { visibility: visible; transform: translateX(-561px); }
-      45.3333%, 64% { visibility: visible; transform: translateX(0); }
-      66%, 100% { visibility: hidden; transform: translateX(0); }
+      0%, 33.3333% { opacity: 0; transform: translateY(3px); }
+      37%, 62.3333% { opacity: 1; transform: translateY(0); }
+      66%, 100% { opacity: 0; transform: translateY(-2px); }
     }
 
-    .seq3 { animation: seq3 15s linear infinite; }
-    .type3 { animation: type3 15s steps(48, end) infinite; }
-    .cur3 { animation: cursor3 15s steps(48, end) infinite, blink 1s steps(1) infinite; }
+    .seq3 { animation: seq3 15s ease-in-out infinite; }
     @keyframes seq3 {
-      0%, 66.6667% { opacity: 0; }
-      66.7333%, 97.3333% { opacity: 1; }
-      99.3333%, 100% { opacity: 0; }
+      0%, 66.6667% { opacity: 0; transform: translateY(3px); }
+      70.3333%, 95.6667% { opacity: 1; transform: translateY(0); }
+      99.3333%, 100% { opacity: 0; transform: translateY(-2px); }
     }
-    @keyframes type3 {
-      0%, 66.6667% { width: 0; }
-      78.6667%, 99.3333% { width: 528px; }
-      99.9333%, 100% { width: 0; }
+
+    .sig-stroke-1 {
+      stroke-dasharray: 300;
+      stroke-dashoffset: 0;
+      animation: drawSig1 12s cubic-bezier(0.38, 0.04, 0.28, 1) infinite;
     }
-    @keyframes cursor3 {
-      0%, 66.6667% { visibility: hidden; transform: translateX(-528px); }
-      66.7333% { visibility: visible; transform: translateX(-528px); }
-      78.6667%, 97.3333% { visibility: visible; transform: translateX(0); }
-      99.3333%, 100% { visibility: hidden; transform: translateX(0); }
+    @keyframes drawSig1 {
+      0%, 2% { stroke-dashoffset: 300; opacity: 0.95; }
+      26%, 89% { stroke-dashoffset: 0; opacity: 1; }
+      96%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    .sig-stroke-2 {
+      stroke-dasharray: 136;
+      stroke-dashoffset: 0;
+      animation: drawSig2 12s cubic-bezier(0.38, 0.04, 0.28, 1) infinite;
+    }
+    @keyframes drawSig2 {
+      0%, 25% { stroke-dashoffset: 136; opacity: 0.95; }
+      42%, 89% { stroke-dashoffset: 0; opacity: 1; }
+      96%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    .sig-stroke-3 {
+      stroke-dasharray: 192;
+      stroke-dashoffset: 0;
+      animation: drawSig3 12s cubic-bezier(0.38, 0.04, 0.28, 1) infinite;
+    }
+    @keyframes drawSig3 {
+      0%, 41% { stroke-dashoffset: 192; opacity: 0.95; }
+      62%, 89% { stroke-dashoffset: 0; opacity: 1; }
+      96%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    .sig-stroke-4 {
+      stroke-dasharray: 215;
+      stroke-dashoffset: 0;
+      animation: drawSig4 12s cubic-bezier(0.38, 0.04, 0.28, 1) infinite;
+    }
+    @keyframes drawSig4 {
+      0%, 61% { stroke-dashoffset: 215; opacity: 0.95; }
+      74%, 89% { stroke-dashoffset: 0; opacity: 1; }
+      96%, 100% { stroke-dashoffset: 0; opacity: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .seq1, .seq2, .seq3, .cur1, .cur2, .cur3 { animation: none; }
-      .type-window, .sweep { animation: none; }
-      .cur1, .cur2, .cur3, .sweep { visibility: hidden; }
+      .seq1, .seq2, .seq3, .sig-stroke, .sig-caption { animation: none; }
+      .sig-stroke { stroke-dashoffset: 0; opacity: 1; }
+      .sig-caption { opacity: 0.85; }
     }
   </style>
 
@@ -148,11 +164,11 @@
   <rect x="1.5" y="1.5" width="857" height="173" rx="15" fill="url(#sapphireSheen)"/>
   <line x1="22" y1="2.4" x2="838" y2="2.4" stroke="#ffffff" stroke-opacity="0.14" stroke-width="0.8"/>
 
-  <!-- Clipped 8-point Girih rosette woven-silk field + subtle spandrel fan arcs -->
+  <!-- Clipped 8-point Girih rosette woven-silk field + lotus-fan palmette guard bands -->
   <g clip-path="url(#silkClip)">
     <rect x="11" y="11" width="838" height="154" fill="url(#heroGirih)"/>
-    <path d="M580 165 Q685 128 848 92 M615 165 Q710 138 848 118 M650 165 Q745 148 848 140" fill="none" stroke="#eadbb9" stroke-opacity="0.10" stroke-width="0.85"/>
-    <path d="M580 11 Q685 42 848 68" fill="none" stroke="#4ec6c2" stroke-opacity="0.10" stroke-width="0.85"/>
+    <rect x="11" y="11" width="838" height="20" fill="url(#heroLotus)"/>
+    <rect x="11" y="145" width="838" height="20" fill="url(#heroLotus)"/>
   </g>
 
   <!-- Double parallel satin-brass tooling rails & 22-SPI waxed-gold saddle stitching -->
@@ -163,60 +179,50 @@
   <rect x="7.5" y="7.5" width="845" height="161" rx="11" class="stitch-gold"/>
   <rect x="7.3" y="7.2" width="845" height="161" rx="11" class="stitch-glint"/>
 
-  <!-- Signature 3-zone Art Deco metallic crowns (Antique Bronze / Turquoise / Champagne) -->
+  <!-- Signature 3-zone Art Deco metallic crowns -->
   <path d="M29.5 1.8 L190.04 0.55 L669.96 0.55 L830.5 1.8 L669.96 3.05 L190.04 3.05 Z" class="crown-dark" fill="url(#heroCrownD)"/>
     <path d="M29.5 1.8 L190.04 0.55 L669.96 0.55 L830.5 1.8 L669.96 3.05 L190.04 3.05 Z" class="crown-light" fill="url(#heroCrownL)"/>
   <path d="M29.5 174.2 L190.04 173.15 L669.96 173.15 L830.5 174.2 L669.96 175.25 L190.04 175.25 Z" class="crown-dark" fill="url(#heroCrownD)"/>
     <path d="M29.5 174.2 L190.04 173.15 L669.96 173.15 L830.5 174.2 L669.96 175.25 L190.04 175.25 Z" class="crown-light" fill="url(#heroCrownL)"/>
 
-  <!-- Right-chamber horological astrolabe & Morning Star emblem -->
-  <g class="astrolabe" opacity="0.72" aria-hidden="true">
-      <circle cx="776" cy="86" r="50" fill="#0d1826" fill-opacity="0.34" stroke="#c2a874" stroke-opacity="0.36" stroke-width="0.9"/>
-      <circle cx="776" cy="86" r="45.5" fill="none" stroke="#947642" stroke-opacity="0.52" stroke-width="0.75"/>
-      <circle cx="776" cy="86" r="42" fill="none" stroke="#c2a874" stroke-opacity="0.48" stroke-width="2" stroke-dasharray="0.9 4.6"/>
-      <circle cx="776" cy="86" r="31.5" fill="none" stroke="#4ec6c2" stroke-opacity="0.34" stroke-width="0.95" stroke-dasharray="145 55" stroke-linecap="round"/>
-      <circle cx="776" cy="86" r="25" fill="none" stroke="#eadbb9" stroke-opacity="0.24" stroke-width="0.65" stroke-dasharray="2.5 3.5"/>
-      <line x1="809.0" y1="86.0" x2="820.0" y2="86.0" stroke="#eadbb9" stroke-width="1.1" stroke-opacity="0.52" stroke-linecap="round"/>
-      <line x1="808.0" y1="104.5" x2="814.1" y2="108.0" stroke="#c2a874" stroke-width="0.7" stroke-opacity="0.32" stroke-linecap="round"/>
-      <line x1="794.5" y1="118.0" x2="798.0" y2="124.1" stroke="#c2a874" stroke-width="0.7" stroke-opacity="0.32" stroke-linecap="round"/>
-      <line x1="776.0" y1="119.0" x2="776.0" y2="130.0" stroke="#eadbb9" stroke-width="1.1" stroke-opacity="0.52" stroke-linecap="round"/>
-      <line x1="757.5" y1="118.0" x2="754.0" y2="124.1" stroke="#c2a874" stroke-width="0.7" stroke-opacity="0.32" stroke-linecap="round"/>
-      <line x1="744.0" y1="104.5" x2="737.9" y2="108.0" stroke="#c2a874" stroke-width="0.7" stroke-opacity="0.32" stroke-linecap="round"/>
-      <line x1="743.0" y1="86.0" x2="732.0" y2="86.0" stroke="#eadbb9" stroke-width="1.1" stroke-opacity="0.52" stroke-linecap="round"/>
-      <line x1="744.0" y1="67.5" x2="737.9" y2="64.0" stroke="#c2a874" stroke-width="0.7" stroke-opacity="0.32" stroke-linecap="round"/>
-      <line x1="757.5" y1="54.0" x2="754.0" y2="47.9" stroke="#c2a874" stroke-width="0.7" stroke-opacity="0.32" stroke-linecap="round"/>
-      <line x1="776.0" y1="53.0" x2="776.0" y2="42.0" stroke="#eadbb9" stroke-width="1.1" stroke-opacity="0.52" stroke-linecap="round"/>
-      <line x1="794.5" y1="54.0" x2="798.0" y2="47.9" stroke="#c2a874" stroke-width="0.7" stroke-opacity="0.32" stroke-linecap="round"/>
-      <line x1="808.0" y1="67.5" x2="814.1" y2="64.0" stroke="#c2a874" stroke-width="0.7" stroke-opacity="0.32" stroke-linecap="round"/>
-      <polygon points="826.2,86.0 823.0,88.2 819.8,86.0 823.0,83.8" fill="#eadbb9" fill-opacity="0.62" stroke="#947642" stroke-width="0.45"/>
-      <polygon points="776.0,136.2 773.8,133.0 776.0,129.8 778.2,133.0" fill="#eadbb9" fill-opacity="0.62" stroke="#947642" stroke-width="0.45"/>
-      <polygon points="725.8,86.0 729.0,83.8 732.2,86.0 729.0,88.2" fill="#eadbb9" fill-opacity="0.62" stroke="#947642" stroke-width="0.45"/>
-      <polygon points="776.0,35.8 778.2,39.0 776.0,42.2 773.8,39.0" fill="#eadbb9" fill-opacity="0.62" stroke="#947642" stroke-width="0.45"/>
-      <path d="M763.5 73.5 L777.8 84.2 L788.5 98.5 L774.2 87.8 Z M788.5 73.5 L777.8 87.8 L763.5 98.5 L774.2 84.2 Z" fill="#4ec6c2" fill-opacity="0.36"/>
-      <path d="M776 64 L778.8 83.2 L798 86 L778.8 88.8 L776 108 L773.2 88.8 L754 86 L773.2 83.2 Z" fill="#eadbb9" fill-opacity="0.58"/>
-      <circle cx="776" cy="86" r="3.2" fill="#0d1826" stroke="#eadbb9" stroke-width="0.9" stroke-opacity="0.75"/>
-      <circle cx="776" cy="86" r="1.2" fill="#4ec6c2" fill-opacity="0.88"/>
+  <!-- Left architectural identity block (exact private_CV Page 1 optical hierarchy) -->
+  <text x="40" y="54" class="wordmark">Sepehr Mahmoudian</text>
+  <text x="40" y="74" class="subtitle">SENIOR RESEARCH SCIENTIST</text>
+
+  <!-- Right-fading double-tooled & micro-stitched satin-brass seam -->
+  <line x1="40" y1="86.5" x2="590" y2="86.5" stroke="url(#brassSeamFade)" stroke-width="0.9"/>
+  <line x1="40" y1="90.0" x2="540" y2="90.0" stroke="url(#brassSeamFade)" stroke-width="0.7" stroke-dasharray="3.0 3.0" stroke-linecap="round"/>
+
+  <!-- Graceful editorial specialty rotation -->
+  <text x="40" y="114" class="role seq1" opacity="1">Formal Verification · Knowledge Graphs · Agent Harnesses</text>
+  <text x="40" y="114" class="role seq2" opacity="0">LLM/VLM Evaluation · World Models · Data Provenance</text>
+  <text x="40" y="114" class="role seq3" opacity="0">PID · Computational Neuroscience · Robotics · 3D</text>
+
+  <!-- Recessed obsidian-sapphire double-brass-stitched credential pocket -->
+  <rect x="34" y="131" width="596" height="27" rx="6" fill="url(#pocketBg)" stroke="#c2a874" stroke-opacity="0.34" stroke-width="0.8"/>
+  <rect x="36.8" y="133.8" width="590.4" height="21.4" rx="4.2" fill="none" stroke="#c2a874" stroke-opacity="0.30" stroke-width="0.65" stroke-dasharray="2.8 2.8" stroke-linecap="round"/>
+  <text x="46" y="148.5" class="meta">BERLIN, GERMANY<tspan class="meta-dot" dx="10">&#183;</tspan><tspan dx="10">HIGH AGENCY</tspan><tspan class="meta-dot" dx="10">&#183;</tspan><tspan dx="10">RESEARCH TO PRODUCTION</tspan><tspan class="meta-dot" dx="10">&#183;</tspan><tspan dx="10">SINCE 2014</tspan></text>
+
+  <!-- Right calligraphy signature chamber (live stroke-by-stroke ink drawing) -->
+  <g class="signature-chamber" aria-hidden="true">
+    <rect x="656" y="22" width="174" height="134" rx="9" fill="url(#cartoucheBg)" stroke="#c2a874" stroke-opacity="0.34" stroke-width="0.85"/>
+    <rect x="660" y="26" width="166" height="126" rx="6.5" fill="none" stroke="#c2a874" stroke-opacity="0.24" stroke-width="0.65" stroke-dasharray="2.6 2.8" stroke-linecap="round"/>
+    <!-- Delicate corner bracket hairlines -->
+    <path d="M666 36 V31 H671 M820 36 V31 H815 M666 142 V147 H671 M820 142 V147 H815" fill="none" stroke="#eadbb9" stroke-opacity="0.46" stroke-width="0.85" stroke-linecap="round"/>
+    <g transform="translate(711 32) scale(0.64)">
+      <path d="M42 26 C44 19 46 11 46.5 4.5 C40 12 24 34 7.5 58.5 C6 60.5 8 61.5 13 59.5 C26 54.5 44 47.5 56 44.5 C58 44 58.5 46 56.5 49.5 C44 70 25 99 9.5 124.5" fill="none" stroke="#040a12" stroke-opacity="0.58" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.2 1.8)" class="sig-stroke sig-stroke-1"/>
+      <path d="M42 26 C44 19 46 11 46.5 4.5 C40 12 24 34 7.5 58.5 C6 60.5 8 61.5 13 59.5 C26 54.5 44 47.5 56 44.5 C58 44 58.5 46 56.5 49.5 C44 70 25 99 9.5 124.5" fill="none" stroke="url(#inkGold)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" class="sig-stroke sig-stroke-1"/>
+      <path d="M42 26 C44 19 46 11 46.5 4.5 C40 12 24 34 7.5 58.5 C6 60.5 8 61.5 13 59.5 C26 54.5 44 47.5 56 44.5 C58 44 58.5 46 56.5 49.5 C44 70 25 99 9.5 124.5" fill="none" stroke="#fff8e8" stroke-opacity="0.45" stroke-width="1.06" stroke-linecap="round" stroke-linejoin="round" transform="translate(-0.5 -0.5)" class="sig-stroke sig-stroke-1"/>
+      <path d="M10.5 123 C16 105 23 85 27.5 66.5 C28.2 64 29.8 64.5 32 67 C45 78 60 88 73.5 113.5" fill="none" stroke="#040a12" stroke-opacity="0.58" stroke-width="5.7" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.2 1.8)" class="sig-stroke sig-stroke-2"/>
+      <path d="M10.5 123 C16 105 23 85 27.5 66.5 C28.2 64 29.8 64.5 32 67 C45 78 60 88 73.5 113.5" fill="none" stroke="url(#inkGold)" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round" class="sig-stroke sig-stroke-2"/>
+      <path d="M10.5 123 C16 105 23 85 27.5 66.5 C28.2 64 29.8 64.5 32 67 C45 78 60 88 73.5 113.5" fill="none" stroke="#fff8e8" stroke-opacity="0.45" stroke-width="0.98" stroke-linecap="round" stroke-linejoin="round" transform="translate(-0.5 -0.5)" class="sig-stroke sig-stroke-2"/>
+      <path d="M58.5 68.5 C63.5 59 68.5 48 73 39.5 C74.2 37.5 75.5 38.5 75.5 42 C75.5 47 75.2 52 76.5 53.5 C78 55 81 51 84.5 44 C88.5 36.5 92 29.5 94.5 24 C95.5 22 96 24.5 94.5 30 C89.5 56 82 88 75 114" fill="none" stroke="#040a12" stroke-opacity="0.58" stroke-width="5.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.2 1.8)" class="sig-stroke sig-stroke-3"/>
+      <path d="M58.5 68.5 C63.5 59 68.5 48 73 39.5 C74.2 37.5 75.5 38.5 75.5 42 C75.5 47 75.2 52 76.5 53.5 C78 55 81 51 84.5 44 C88.5 36.5 92 29.5 94.5 24 C95.5 22 96 24.5 94.5 30 C89.5 56 82 88 75 114" fill="none" stroke="url(#inkGold)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round" class="sig-stroke sig-stroke-3"/>
+      <path d="M58.5 68.5 C63.5 59 68.5 48 73 39.5 C74.2 37.5 75.5 38.5 75.5 42 C75.5 47 75.2 52 76.5 53.5 C78 55 81 51 84.5 44 C88.5 36.5 92 29.5 94.5 24 C95.5 22 96 24.5 94.5 30 C89.5 56 82 88 75 114" fill="none" stroke="#fff8e8" stroke-opacity="0.45" stroke-width="1.03" stroke-linecap="round" stroke-linejoin="round" transform="translate(-0.5 -0.5)" class="sig-stroke sig-stroke-3"/>
+      <path d="M-8 134 C22 128 62 126 108 131 C116 132 118 135 106 137 C86 140 58 141 36 140" fill="none" stroke="#040a12" stroke-opacity="0.58" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.2 1.8)" class="sig-stroke sig-stroke-4"/>
+      <path d="M-8 134 C22 128 62 126 108 131 C116 132 118 135 106 137 C86 140 58 141 36 140" fill="none" stroke="url(#inkGold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sig-stroke sig-stroke-4"/>
+      <path d="M-8 134 C22 128 62 126 108 131 C116 132 118 135 106 137 C86 140 58 141 36 140" fill="none" stroke="#fff8e8" stroke-opacity="0.45" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" transform="translate(-0.5 -0.5)" class="sig-stroke sig-stroke-4"/>
     </g>
-
-  <!-- Identity block -->
-  <text x="40" y="31" class="eyebrow">SENIOR RESEARCH SCIENTIST &#160;<tspan class="eyebrow-sep">&#183;</tspan>&#160; BERLIN &#160;<tspan class="eyebrow-sep">&#183;</tspan>&#160; GITHUB SINCE 2014</text>
-  <text x="40" y="71" class="wordmark" textLength="492" lengthAdjust="spacingAndGlyphs">Sepehr Mahmoudian</text>
-
-  <!-- Double-tooled satin-brass & turquoise rule + animated champagne sweep -->
-  <line x1="40" y1="85" x2="580" y2="85" stroke="url(#brassRule)" stroke-width="1.6"/>
-  <line x1="40" y1="88.5" x2="510" y2="88.5" stroke="#c2a874" stroke-opacity="0.34" stroke-width="0.7" stroke-dasharray="3.2 3.2"/>
-  <g clip-path="url(#underline)"><rect x="0" y="83.8" width="120" height="2.4" fill="url(#sweep)" class="sweep"/></g>
-
-  <!-- Animated capability ticker (exact x=40, advance=11 coordinates preserved) -->
-  <text x="40" y="122" textLength="616" lengthAdjust="spacingAndGlyphs" clip-path="url(#typing-1)" class="role seq1" opacity="1">Formal Verification · Knowledge Graphs · Agent Harnesses</text>
-  <rect x="656" y="106" width="9" height="20" rx="1" visibility="hidden" class="role-cur cur1"/>
-  <text x="40" y="122" textLength="561" lengthAdjust="spacingAndGlyphs" clip-path="url(#typing-2)" class="role seq2" opacity="0">LLM/VLM Evaluation · World Models · Data Provenance</text>
-  <rect x="601" y="106" width="9" height="20" rx="1" visibility="hidden" class="role-cur cur2"/>
-  <text x="40" y="122" textLength="528" lengthAdjust="spacingAndGlyphs" clip-path="url(#typing-3)" class="role seq3" opacity="0">PID · Computational Neuroscience · Robotics · 3D</text>
-  <rect x="568" y="106" width="9" height="20" rx="1" visibility="hidden" class="role-cur cur3"/>
-
-  <!-- Recessed obsidian-sapphire credential pocket -->
-  <rect x="30" y="138" width="656" height="25" rx="6" fill="url(#pocketBg)" stroke="#c2a874" stroke-opacity="0.28" stroke-width="0.75"/>
-  <rect x="32.5" y="140.5" width="651" height="20" rx="4.5" fill="none" stroke="#c2a874" stroke-opacity="0.22" stroke-width="0.55" stroke-dasharray="2.8 2.8"/>
-  <text x="40" y="155" class="meta">High Energy  ·  High Agency  ·  Takes Initiative  ·  Consistent</text>
+    <text x="743" y="141" text-anchor="middle" class="sig-caption">Sepehr Mahmoudian</text>
+  </g>
 </svg>

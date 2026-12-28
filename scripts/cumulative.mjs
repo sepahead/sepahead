@@ -1933,15 +1933,15 @@ function renderSVG(model) {
     :root { color-scheme: light dark; }
     ${fCss.dark}
     .headline { font: 700 28px ${SANS}; fill: ${CV.turquoise[0]}; letter-spacing: -0.5px; }
-    .sub { font: 500 12.5px ${MONO}; fill: #9baab9; }
-    .value { font: 600 12.5px ${MONO}; fill: ${CV.bannerIvory}; }
-    .value-peak { font: 700 16px ${SANS}; fill: ${CV.bannerChampagne}; filter: url(#peakLabelGlow); }
-    .year { font: 500 13px ${MONO}; fill: #9baab9; }
+    .sub { font: 500 12.8px ${SANS}; fill: #9baab9; letter-spacing: 0.2px; }
+    .value { font: 700 12.8px ${SANS}; fill: ${CV.bannerIvory}; font-variant-numeric: tabular-nums; }
+    .value-peak { font: 700 16px ${SANS}; fill: ${CV.bannerChampagne}; filter: url(#peakLabelGlow); font-variant-numeric: tabular-nums; }
+    .year { font: 600 12.8px ${SANS}; fill: #9baab9; font-variant-numeric: tabular-nums; }
     .year-peak { font-weight: 700; fill: ${CV.bannerChampagne}; }
     .year-future { opacity: 0.9; }
     .future-ghost { fill: none; stroke: #6e7681; stroke-width: ${GHOST_STROKE}; stroke-dasharray: ${GHOST_DASH} ${GHOST_DASH}; }
-    .axis { font: 400 10px ${MONO}; fill: #7c8d9e; }
-    .warning { font: 500 10px ${MONO}; fill: ${CV.headerGold}; }
+    .axis { font: 500 10.5px ${SANS}; fill: #7c8d9e; }
+    .warning { font: 500 10.5px ${SANS}; fill: ${CV.headerGold}; }
     .narrative-context.narrative-field,
     .narrative-context.narrative-portal { opacity: 0.80; }
     .narrative-context.narrative-seam { opacity: 0.55; }
@@ -1953,7 +1953,7 @@ function renderSVG(model) {
     .golden-age-ray { fill: url(#goldenAgeRayGrad); stroke: none; mix-blend-mode: screen; }
     .golden-age-fringe { pointer-events: none; stroke-linejoin: round; }
     .golden-age-interference { pointer-events: none; stroke-linecap: butt; }
-    .golden-age-text { font: 600 11px ${MONO}; fill: ${CV.bannerChampagne}; letter-spacing: 2px; }
+    .golden-age-text { font: 700 10.5px ${SANS}; fill: ${CV.bannerChampagne}; letter-spacing: 2.2px; }
     .prism-body { fill: url(#prismGlassGrad); pointer-events: none; }
     .prism-wave { fill: none; stroke: #fef3c7; stroke-width: 1.1; stroke-linecap: round; pointer-events: none; }
     .grid { stroke: #1e3247; stroke-width: 1; }
@@ -1984,7 +1984,7 @@ function renderSVG(model) {
     .pw-gold { stroke: #84cc16; }
     .pw-cyan { stroke: #a3e635; }
     .pw-violet { stroke: #65a30d; }
-    .portal-text { font: 600 11px ${MONO}; fill: #a8d96c; letter-spacing: 2.5px; }
+    .portal-text { font: 700 10.5px ${SANS}; fill: #a8d96c; letter-spacing: 2.4px; }
     .seam-field { fill: url(#seamFieldGrad); }
     .seam-glass { fill: url(#seamGlassGrad); }
     .origin-line { stroke: url(#originGrad); stroke-width: 1.0; stroke-linecap: round; filter: url(#originGlowSoft); }
@@ -1993,7 +1993,7 @@ function renderSVG(model) {
     .origin-pore { fill: none; stroke: url(#originGrad); stroke-width: 0.95; stroke-opacity: 0.8; }
     .origin-nucleolus { fill: #fecdd3; }
     .origin-band { fill: url(#originBand); }
-    .origin-text { font: 600 11px ${MONO}; fill: #f29ca8; letter-spacing: 2.5px; }
+    .origin-text { font: 700 10.5px ${SANS}; fill: #f29ca8; letter-spacing: 2.4px; }
     .gate-jamb { fill: none; stroke: url(#seamGrad); stroke-width: 1.25; filter: url(#seamGlowSoft); }
     .gate-fan { stroke: url(#seamGrad); stroke-width: 1.2; stroke-opacity: 0.60; }
     .gate-iris { fill: url(#seamGlassGrad); stroke: url(#seamGrad); stroke-width: 1.15; }
@@ -2002,7 +2002,7 @@ function renderSVG(model) {
     .gate-rail { stroke: url(#seamGrad); stroke-width: 1.4; stroke-opacity: 0.62; }
     .gate-slit { fill: #fde68a; }
     .gate-led { fill: #fde68a; fill-opacity: 0.9; }
-    .seam-text { font: 600 11px ${MONO}; fill: ${CV.bannerChampagne}; letter-spacing: 2.5px; }
+    .seam-text { font: 700 10.5px ${SANS}; fill: ${CV.bannerChampagne}; letter-spacing: 2.4px; }
     .drift-mote { fill: #fda4af; }
     .seam-mote { fill: #e8b84b; }
     .seam-mote-lime { fill: #bef264; }

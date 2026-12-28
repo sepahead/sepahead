@@ -1,16 +1,25 @@
-// Self-contained Haute-Maroquinerie Prussian Sapphire leather masthead with
-// character-step typing, 8-point girih rosette silk damask, double satin-brass
-// tooling rails, 22-SPI waxed-gold saddle stitching, and horological astrolabe
-// emblem. Readable without animation and reduced-motion safe.
+// scripts/hero.mjs
+// Self-contained Haute-Maroquinerie Prussian Sapphire leather masthead directly
+// matching Page 1 of private_CV/final_generic: 8-point girih rosette damask,
+// lotus-fan palmette guard bands, double satin-brass tooling rails, 22-SPI
+// waxed-gold saddle stitching, right-fading double-stitched brass seam,
+// recessed obsidian-sapphire credential pocket, and a live calligraphy chamber
+// where the personal "SM" signature monogram + reed-pen flourish draw smoothly
+// stroke-by-stroke (zero terminal typing effect, zero Morning Star / North Star,
+// reduced-motion safe, zero external dependencies).
+
 import { writeFileSync } from "node:fs";
 import {
   CV,
-  MONO,
   SANS,
+  SERIF,
+  SIGNATURE_FLOURISH,
+  SIGNATURE_STROKES,
   crownGradientDefs,
   crownMarkup,
   escapeXML,
   girihRosettePattern,
+  lotusFanPattern,
 } from "./tokens.mjs";
 
 const lines = [
@@ -20,107 +29,71 @@ const lines = [
 ];
 const description =
   "Sepehr Mahmoudian is a Senior Research Scientist in Berlin working across formal methods and verification (Lean, SMT), computational neuroscience, and applied AI: domain-specific AI agents and custom harnesses, knowledge graphs, Graph RAG, LLM/VLM and world-model evaluation, Partial Information Decomposition, data provenance, model validation, robotics, and multimodal 3D perception. Primary languages: Rust and Python. Building on GitHub since 2014.";
-const advance = 11;
-
-// Right-side horological astrolabe & Morning Star registration emblem, tucked
-// cleanly in the open right chamber (cx=778, cy=86, well clear of max line end x=654).
-function astrolabeEmblem(cx, cy) {
-  const ticks = Array.from({ length: 12 }, (_, i) => {
-    const a = (i * 30 * Math.PI) / 180;
-    const r0 = i % 3 === 0 ? 33 : 37;
-    const r1 = 44;
-    return `<line x1="${(cx + r0 * Math.cos(a)).toFixed(1)}" y1="${(cy + r0 * Math.sin(a)).toFixed(1)}" x2="${(cx + r1 * Math.cos(a)).toFixed(1)}" y2="${(cy + r1 * Math.sin(a)).toFixed(1)}" stroke="${i % 3 === 0 ? CV.bannerChampagne : CV.bannerGold}" stroke-width="${i % 3 === 0 ? "1.1" : "0.7"}" stroke-opacity="${i % 3 === 0 ? "0.52" : "0.32"}" stroke-linecap="round"/>`;
-  }).join("\n      ");
-
-  const cardinals = [0, 90, 180, 270]
-    .map((deg) => {
-      const a = (deg * Math.PI) / 180;
-      const dx = Math.cos(a);
-      const dy = Math.sin(a);
-      const px = -dy;
-      const py = dx;
-      const r = 47;
-      const pts = [
-        `${(cx + dx * (r + 3.2)).toFixed(1)},${(cy + dy * (r + 3.2)).toFixed(1)}`,
-        `${(cx + dx * r + px * 2.2).toFixed(1)},${(cy + dy * r + py * 2.2).toFixed(1)}`,
-        `${(cx + dx * (r - 3.2)).toFixed(1)},${(cy + dy * (r - 3.2)).toFixed(1)}`,
-        `${(cx + dx * r - px * 2.2).toFixed(1)},${(cy + dy * r - py * 2.2).toFixed(1)}`,
-      ].join(" ");
-      return `<polygon points="${pts}" fill="${CV.bannerChampagne}" fill-opacity="0.62" stroke="${CV.bannerBronze}" stroke-width="0.45"/>`;
-    })
-    .join("\n      ");
-
-  // 8-point Morning Star spires centered inside the astrolabe chamber
-  const starMain = `M${cx} ${cy - 22} L${cx + 2.8} ${cy - 2.8} L${cx + 22} ${cy} L${cx + 2.8} ${cy + 2.8} L${cx} ${cy + 22} L${cx - 2.8} ${cy + 2.8} L${cx - 22} ${cy} L${cx - 2.8} ${cy - 2.8} Z`;
-  const starDiag = `M${(cx - 12.5).toFixed(1)} ${(cy - 12.5).toFixed(1)} L${cx + 1.8} ${cy - 1.8} L${(cx + 12.5).toFixed(1)} ${(cy + 12.5).toFixed(1)} L${cx - 1.8} ${cy + 1.8} Z M${(cx + 12.5).toFixed(1)} ${(cy - 12.5).toFixed(1)} L${cx + 1.8} ${cy + 1.8} L${(cx - 12.5).toFixed(1)} ${(cy + 12.5).toFixed(1)} L${cx - 1.8} ${cy - 1.8} Z`;
-
-  return `<g class="astrolabe" opacity="0.72" aria-hidden="true">
-      <circle cx="${cx}" cy="${cy}" r="50" fill="${CV.bannerDeep}" fill-opacity="0.34" stroke="${CV.bannerGold}" stroke-opacity="0.36" stroke-width="0.9"/>
-      <circle cx="${cx}" cy="${cy}" r="45.5" fill="none" stroke="${CV.bannerBronze}" stroke-opacity="0.52" stroke-width="0.75"/>
-      <circle cx="${cx}" cy="${cy}" r="42" fill="none" stroke="${CV.bannerGold}" stroke-opacity="0.48" stroke-width="2" stroke-dasharray="0.9 4.6"/>
-      <circle cx="${cx}" cy="${cy}" r="31.5" fill="none" stroke="${CV.turquoise[0]}" stroke-opacity="0.34" stroke-width="0.95" stroke-dasharray="145 55" stroke-linecap="round"/>
-      <circle cx="${cx}" cy="${cy}" r="25" fill="none" stroke="${CV.bannerChampagne}" stroke-opacity="0.24" stroke-width="0.65" stroke-dasharray="2.5 3.5"/>
-      ${ticks}
-      ${cardinals}
-      <path d="${starDiag}" fill="${CV.turquoise[0]}" fill-opacity="0.36"/>
-      <path d="${starMain}" fill="${CV.bannerChampagne}" fill-opacity="0.58"/>
-      <circle cx="${cx}" cy="${cy}" r="3.2" fill="${CV.bannerDeep}" stroke="${CV.bannerChampagne}" stroke-width="0.9" stroke-opacity="0.75"/>
-      <circle cx="${cx}" cy="${cy}" r="1.2" fill="${CV.turquoise[0]}" fill-opacity="0.88"/>
-    </g>`;
-}
 
 function render(theme) {
   const dark = theme === "dark";
-  // Signature CV luxury identity: Midnight Prussian Sapphire stitched leather
-  // masthead in BOTH themes (exact sibling to Page 1's sapphire leather banner
-  // on warm parchment), tuned with crisp edge elevation for each page ground.
   const outerRim = dark ? "rgba(194,168,116,0.44)" : "rgba(13,24,38,0.88)";
   const outerGlow = dark ? "#07101b" : "#d8ccb4";
   const pct = (seconds) => `${Number(((seconds / 15) * 100).toFixed(4))}%`;
 
-  const animations = lines
-    .map((line, index) => {
+  // Graceful editorial cross-fade for the three focus lines (no typewriter clip or cursor)
+  const focusAnimations = lines
+    .map((_, index) => {
       const n = index + 1;
       const start = index * 5;
-      const width = line.length * advance;
       return `
-    .seq${n} { animation: seq${n} 15s linear infinite; }
-    .type${n} { animation: type${n} 15s steps(${line.length}, end) infinite; }
-    .cur${n} { animation: cursor${n} 15s steps(${line.length}, end) infinite, blink 1s steps(1) infinite; }
+    .seq${n} { animation: seq${n} 15s ease-in-out infinite; }
     @keyframes seq${n} {
-      0%, ${pct(start)} { opacity: 0; }
-      ${pct(start + 0.01)}, ${pct(start + 4.6)} { opacity: 1; }
-      ${pct(start + 4.9)}, 100% { opacity: 0; }
-    }
-    @keyframes type${n} {
-      0%, ${pct(start)} { width: 0; }
-      ${pct(start + 1.8)}, ${pct(start + 4.9)} { width: ${width}px; }
-      ${pct(start + 4.99)}, 100% { width: 0; }
-    }
-    @keyframes cursor${n} {
-      0%, ${pct(start)} { visibility: hidden; transform: translateX(-${width}px); }
-      ${pct(start + 0.01)} { visibility: visible; transform: translateX(-${width}px); }
-      ${pct(start + 1.8)}, ${pct(start + 4.6)} { visibility: visible; transform: translateX(0); }
-      ${pct(start + 4.9)}, 100% { visibility: hidden; transform: translateX(0); }
+      0%, ${pct(start)} { opacity: 0; transform: translateY(3px); }
+      ${pct(start + 0.55)}, ${pct(start + 4.35)} { opacity: 1; transform: translateY(0); }
+      ${pct(start + 4.9)}, 100% { opacity: 0; transform: translateY(-2px); }
     }`;
     })
     .join("\n");
 
-  const clips = lines
+  const roles = lines
     .map(
       (line, index) =>
-        `    <clipPath id="typing-${index + 1}" clipPathUnits="userSpaceOnUse"><rect x="40" y="96" width="${line.length * advance}" height="36" class="type-window type${index + 1}"/></clipPath>`
+        `  <text x="40" y="114" class="role seq${index + 1}" opacity="${index === 0 ? 1 : 0}">${escapeXML(line)}</text>`
     )
     .join("\n");
 
-  const roles = lines
-    .map((line, index) => {
-      const n = index + 1;
-      const width = line.length * advance;
-      return `  <text x="40" y="122" textLength="${width}" lengthAdjust="spacingAndGlyphs" clip-path="url(#typing-${n})" class="role seq${n}" opacity="${index === 0 ? 1 : 0}">${escapeXML(line)}</text>
-  <rect x="${40 + width}" y="106" width="9" height="20" rx="1" visibility="hidden" class="role-cur cur${n}"/>`;
+  // Live calligraphy pen-drawing strokes (12s gentle cycle; base dashoffset=0
+  // so static viewers and prefers-reduced-motion always see the complete drawn monogram).
+  const allStrokes = [...SIGNATURE_STROKES, SIGNATURE_FLOURISH];
+  const strokeTimings = [
+    [2, 26],   // Stroke 1 (S)
+    [25, 42],  // Stroke 2 (cross sweep)
+    [41, 62],  // Stroke 3 (M)
+    [61, 74],  // Stroke 4 (qalam flourish)
+  ];
+
+  const calligraphyCSS = allStrokes
+    .map((st, idx) => {
+      const [t0, t1] = strokeTimings[idx];
+      const L = st.length;
+      return `
+    .sig-stroke-${idx + 1} {
+      stroke-dasharray: ${L};
+      stroke-dashoffset: 0;
+      animation: drawSig${idx + 1} 12s cubic-bezier(0.38, 0.04, 0.28, 1) infinite;
+    }
+    @keyframes drawSig${idx + 1} {
+      0%, ${t0}% { stroke-dashoffset: ${L}; opacity: 0.95; }
+      ${t1}%, 89% { stroke-dashoffset: 0; opacity: 1; }
+      96%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }`;
     })
     .join("\n");
+
+  const sigGroup = allStrokes
+    .map(
+      (st, idx) => `
+      <path d="${st.d}" fill="none" stroke="#040a12" stroke-opacity="0.58" stroke-width="${(st.width + 1.6).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.2 1.8)" class="sig-stroke sig-stroke-${idx + 1}"/>
+      <path d="${st.d}" fill="none" stroke="url(#inkGold)" stroke-width="${st.width}" stroke-linecap="round" stroke-linejoin="round" class="sig-stroke sig-stroke-${idx + 1}"/>
+      <path d="${st.d}" fill="none" stroke="#fff8e8" stroke-opacity="0.45" stroke-width="${Math.max(0.75, st.width * 0.24).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" transform="translate(-0.5 -0.5)" class="sig-stroke sig-stroke-${idx + 1}"/>`
+    )
+    .join("");
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 176" width="860" height="176" role="img" aria-label="${escapeXML(description)}">
   <title>Sepehr Mahmoudian — Senior Research Scientist, Berlin</title>
@@ -137,49 +110,60 @@ function render(theme) {
       <stop offset="100%" stop-color="#0a131f" stop-opacity="0.28"/>
     </radialGradient>
     <linearGradient id="pocketBg" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#09131f" stop-opacity="0.62"/>
-      <stop offset="100%" stop-color="#0d1a2a" stop-opacity="0.46"/>
+      <stop offset="0%" stop-color="#08121e" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#0d1a2a" stop-opacity="0.50"/>
+    </linearGradient>
+    <linearGradient id="cartoucheBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#091320" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#122337" stop-opacity="0.48"/>
+    </linearGradient>
+    <linearGradient id="inkGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7ecd2"/>
+      <stop offset="52%" stop-color="${CV.bannerChampagne}"/>
+      <stop offset="100%" stop-color="${CV.bannerGold}"/>
+    </linearGradient>
+    <linearGradient id="brassSeamFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="${CV.bannerGold}" stop-opacity="0.72"/>
+      <stop offset="68%" stop-color="${CV.bannerGold}" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="${CV.bannerGold}" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="silkClip"><rect x="11" y="11" width="838" height="154" rx="8"/></clipPath>
     ${girihRosettePattern("heroGirih", 28, "girih-stroke", "girih-dot")}
+    ${lotusFanPattern("heroLotus", "lotus-stroke", "lotus-dot")}
     ${crownGradientDefs("hero")}
-${clips}
-    <clipPath id="underline"><rect x="40" y="83.8" width="540" height="2.4" rx="1.2"/></clipPath>
-    <linearGradient id="sweep"><stop offset="0" stop-color="${CV.bannerChampagne}" stop-opacity="0"/><stop offset=".5" stop-color="${CV.bannerChampagne}"/><stop offset="1" stop-color="${CV.bannerChampagne}" stop-opacity="0"/></linearGradient>
-    <linearGradient id="brassRule" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="${CV.bannerGold}" stop-opacity="0.88"/>
-      <stop offset="55%" stop-color="${CV.turquoise[0]}" stop-opacity="0.68"/>
-      <stop offset="88%" stop-color="${CV.bannerChampagne}" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="${CV.bannerChampagne}" stop-opacity="0"/>
-    </linearGradient>
   </defs>
   <style>
     .banner-base { fill: url(#sapphireBg); stroke: ${outerRim}; stroke-width: 1.15; }
     .banner-outer-glow { fill: none; stroke: ${outerGlow}; stroke-opacity: ${dark ? "0.6" : "0.55"}; stroke-width: 1; }
-    .girih-stroke { stroke: ${CV.bannerChampagne}; stroke-opacity: 0.095; }
-    .girih-dot { fill: ${CV.bannerChampagne}; fill-opacity: 0.11; }
+    .girih-stroke { stroke: ${CV.bannerChampagne}; stroke-opacity: 0.085; }
+    .girih-dot { fill: ${CV.bannerChampagne}; fill-opacity: 0.10; }
+    .lotus-stroke { stroke: ${CV.headerGold}; stroke-opacity: 0.11; }
+    .lotus-dot { fill: ${CV.headerGold}; fill-opacity: 0.12; }
     .rail-channel { fill: none; stroke: #050b13; stroke-opacity: 0.48; stroke-width: 4.4; }
     .rail-brass-out { fill: none; stroke: ${CV.bannerGold}; stroke-opacity: 0.56; stroke-width: 0.85; }
     .rail-brass-in { fill: none; stroke: ${CV.bannerBronze}; stroke-opacity: 0.48; stroke-width: 0.72; }
     .stitch-shadow { fill: none; stroke: #03080e; stroke-opacity: 0.62; stroke-width: 1.05; stroke-linecap: round; stroke-dasharray: 4.2 3.8; }
     .stitch-gold { fill: none; stroke: ${CV.bannerGold}; stroke-opacity: 0.64; stroke-width: 0.82; stroke-linecap: round; stroke-dasharray: 4.2 3.8; }
     .stitch-glint { fill: none; stroke: ${CV.bannerChampagne}; stroke-opacity: 0.36; stroke-width: 0.35; stroke-linecap: round; stroke-dasharray: 2.6 5.4; stroke-dashoffset: -0.7; }
-    .eyebrow { font: 700 10px ${SANS}; fill: ${CV.bannerLabel}; letter-spacing: 2.6px; }
-    .eyebrow-sep { fill: ${CV.headerGold}; }
-    .wordmark { font: 700 37px ${SANS}; fill: ${CV.bannerIvory}; letter-spacing: 0.4px; }
-    .role { font: 500 18px ${MONO}; fill: ${CV.bannerChampagne}; }
-    .meta { font: 500 12px ${MONO}; fill: ${CV.bannerPearl}; letter-spacing: 0.3px; }
-    .role-cur { visibility: hidden; fill: ${CV.headerGold}; }
+    .wordmark { font: 700 36px ${SANS}; fill: ${CV.bannerIvory}; letter-spacing: 0.5px; }
+    .subtitle { font: 700 11.2px ${SANS}; fill: ${CV.bannerChampagne}; letter-spacing: 3.3px; }
+    .role { font: 400 14.2px ${SANS}; fill: #e3eaf1; letter-spacing: 0.25px; }
+    .meta { font: 600 10.6px ${SANS}; fill: ${CV.bannerPearl}; letter-spacing: 1.1px; }
+    .meta-dot { fill: ${CV.bannerGold}; }
+    .sig-caption { font: italic 500 10.5px ${SERIF}; fill: ${CV.bannerLabel}; letter-spacing: 0.6px; animation: sigCap 12s ease-in-out infinite; }
     .crown-light { display: none; }
     .crown-dark { display: inline; }
-    .sweep { transform: translateX(0); animation: sweep 3.6s linear infinite; }
-    @keyframes sweep { from { transform: translateX(-110px); } to { transform: translateX(650px); } }
-    @keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
-${animations}
+    @keyframes sigCap {
+      0%, 66% { opacity: 0.22; }
+      75%, 89% { opacity: 0.92; }
+      96%, 100% { opacity: 0.22; }
+    }
+${focusAnimations}
+${calligraphyCSS}
     @media (prefers-reduced-motion: reduce) {
-      .seq1, .seq2, .seq3, .cur1, .cur2, .cur3 { animation: none; }
-      .type-window, .sweep { animation: none; }
-      .cur1, .cur2, .cur3, .sweep { visibility: hidden; }
+      .seq1, .seq2, .seq3, .sig-stroke, .sig-caption { animation: none; }
+      .sig-stroke { stroke-dashoffset: 0; opacity: 1; }
+      .sig-caption { opacity: 0.85; }
     }
   </style>
 
@@ -189,11 +173,11 @@ ${animations}
   <rect x="1.5" y="1.5" width="857" height="173" rx="15" fill="url(#sapphireSheen)"/>
   <line x1="22" y1="2.4" x2="838" y2="2.4" stroke="#ffffff" stroke-opacity="0.14" stroke-width="0.8"/>
 
-  <!-- Clipped 8-point Girih rosette woven-silk field + subtle spandrel fan arcs -->
+  <!-- Clipped 8-point Girih rosette woven-silk field + lotus-fan palmette guard bands -->
   <g clip-path="url(#silkClip)">
     <rect x="11" y="11" width="838" height="154" fill="url(#heroGirih)"/>
-    <path d="M580 165 Q685 128 848 92 M615 165 Q710 138 848 118 M650 165 Q745 148 848 140" fill="none" stroke="${CV.bannerChampagne}" stroke-opacity="0.10" stroke-width="0.85"/>
-    <path d="M580 11 Q685 42 848 68" fill="none" stroke="${CV.turquoise[0]}" stroke-opacity="0.10" stroke-width="0.85"/>
+    <rect x="11" y="11" width="838" height="20" fill="url(#heroLotus)"/>
+    <rect x="11" y="145" width="838" height="20" fill="url(#heroLotus)"/>
   </g>
 
   <!-- Double parallel satin-brass tooling rails & 22-SPI waxed-gold saddle stitching -->
@@ -204,29 +188,36 @@ ${animations}
   <rect x="7.5" y="7.5" width="845" height="161" rx="11" class="stitch-gold"/>
   <rect x="7.3" y="7.2" width="845" height="161" rx="11" class="stitch-glint"/>
 
-  <!-- Signature 3-zone Art Deco metallic crowns (Antique Bronze / Turquoise / Champagne) -->
+  <!-- Signature 3-zone Art Deco metallic crowns -->
   ${crownMarkup({ x: 1.5, w: 857, y: 1.8, inset: 28, halfH: 1.25, idPrefix: "hero" })}
   ${crownMarkup({ x: 1.5, w: 857, y: 174.2, inset: 28, halfH: 1.05, idPrefix: "hero" })}
 
-  <!-- Right-chamber horological astrolabe & Morning Star emblem -->
-  ${astrolabeEmblem(776, 86)}
+  <!-- Left architectural identity block (exact private_CV Page 1 optical hierarchy) -->
+  <text x="40" y="54" class="wordmark">Sepehr Mahmoudian</text>
+  <text x="40" y="74" class="subtitle">SENIOR RESEARCH SCIENTIST</text>
 
-  <!-- Identity block -->
-  <text x="40" y="31" class="eyebrow">SENIOR RESEARCH SCIENTIST &#160;<tspan class="eyebrow-sep">&#183;</tspan>&#160; BERLIN &#160;<tspan class="eyebrow-sep">&#183;</tspan>&#160; GITHUB SINCE 2014</text>
-  <text x="40" y="71" class="wordmark" textLength="492" lengthAdjust="spacingAndGlyphs">Sepehr Mahmoudian</text>
+  <!-- Right-fading double-tooled & micro-stitched satin-brass seam -->
+  <line x1="40" y1="86.5" x2="590" y2="86.5" stroke="url(#brassSeamFade)" stroke-width="0.9"/>
+  <line x1="40" y1="90.0" x2="540" y2="90.0" stroke="url(#brassSeamFade)" stroke-width="0.7" stroke-dasharray="3.0 3.0" stroke-linecap="round"/>
 
-  <!-- Double-tooled satin-brass & turquoise rule + animated champagne sweep -->
-  <line x1="40" y1="85" x2="580" y2="85" stroke="url(#brassRule)" stroke-width="1.6"/>
-  <line x1="40" y1="88.5" x2="510" y2="88.5" stroke="${CV.bannerGold}" stroke-opacity="0.34" stroke-width="0.7" stroke-dasharray="3.2 3.2"/>
-  <g clip-path="url(#underline)"><rect x="0" y="83.8" width="120" height="2.4" fill="url(#sweep)" class="sweep"/></g>
-
-  <!-- Animated capability ticker (exact x=40, advance=11 coordinates preserved) -->
+  <!-- Graceful editorial specialty rotation -->
 ${roles}
 
-  <!-- Recessed obsidian-sapphire credential pocket -->
-  <rect x="30" y="138" width="656" height="25" rx="6" fill="url(#pocketBg)" stroke="${CV.bannerGold}" stroke-opacity="0.28" stroke-width="0.75"/>
-  <rect x="32.5" y="140.5" width="651" height="20" rx="4.5" fill="none" stroke="${CV.bannerGold}" stroke-opacity="0.22" stroke-width="0.55" stroke-dasharray="2.8 2.8"/>
-  <text x="40" y="155" class="meta">High Energy  ·  High Agency  ·  Takes Initiative  ·  Consistent</text>
+  <!-- Recessed obsidian-sapphire double-brass-stitched credential pocket -->
+  <rect x="34" y="131" width="596" height="27" rx="6" fill="url(#pocketBg)" stroke="${CV.bannerGold}" stroke-opacity="0.34" stroke-width="0.8"/>
+  <rect x="36.8" y="133.8" width="590.4" height="21.4" rx="4.2" fill="none" stroke="${CV.bannerGold}" stroke-opacity="0.30" stroke-width="0.65" stroke-dasharray="2.8 2.8" stroke-linecap="round"/>
+  <text x="46" y="148.5" class="meta">BERLIN, GERMANY<tspan class="meta-dot" dx="10">&#183;</tspan><tspan dx="10">HIGH AGENCY</tspan><tspan class="meta-dot" dx="10">&#183;</tspan><tspan dx="10">RESEARCH TO PRODUCTION</tspan><tspan class="meta-dot" dx="10">&#183;</tspan><tspan dx="10">SINCE 2014</tspan></text>
+
+  <!-- Right calligraphy signature chamber (live stroke-by-stroke ink drawing) -->
+  <g class="signature-chamber" aria-hidden="true">
+    <rect x="656" y="22" width="174" height="134" rx="9" fill="url(#cartoucheBg)" stroke="${CV.bannerGold}" stroke-opacity="0.34" stroke-width="0.85"/>
+    <rect x="660" y="26" width="166" height="126" rx="6.5" fill="none" stroke="${CV.bannerGold}" stroke-opacity="0.24" stroke-width="0.65" stroke-dasharray="2.6 2.8" stroke-linecap="round"/>
+    <!-- Delicate corner bracket hairlines -->
+    <path d="M666 36 V31 H671 M820 36 V31 H815 M666 142 V147 H671 M820 142 V147 H815" fill="none" stroke="${CV.bannerChampagne}" stroke-opacity="0.46" stroke-width="0.85" stroke-linecap="round"/>
+    <g transform="translate(711 32) scale(0.64)">${sigGroup}
+    </g>
+    <text x="743" y="141" text-anchor="middle" class="sig-caption">Sepehr Mahmoudian</text>
+  </g>
 </svg>
 `;
 }

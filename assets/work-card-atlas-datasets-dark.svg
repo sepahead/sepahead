@@ -59,7 +59,7 @@
     .desc       { font: 400 11.1px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #ced8e2; }
     .plinth-tag { font: 700 9.1px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; letter-spacing: 0.3px; }
     .plinth-diamond { fill: #eadbb9; opacity: 0.88; }
-    .badge      { font: 700 10.6px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .badge      { font: 700 10.6px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
     .badge-pill-gold  { fill: #dca520; fill-opacity: 0.13; stroke: #c2a874; stroke-opacity: 0.50; stroke-width: 0.85; }
     .badge-pill-slate { fill: #9baab9; fill-opacity: 0.11; stroke: #9baab9; stroke-opacity: 0.38; stroke-width: 0.85; }
     .badge-pill-teal  { fill: #4ec6c2; fill-opacity: 0.13; stroke: #4ec6c2; stroke-opacity: 0.50; stroke-width: 0.85; }

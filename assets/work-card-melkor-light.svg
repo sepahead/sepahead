@@ -38,13 +38,9 @@
       <stop offset="90%" stop-color="#dca520" stop-opacity="0.86"/>
       <stop offset="100%" stop-color="#dca520" stop-opacity="0"/>
     </linearGradient>
-    <pattern id="motif-melkor" width="24" height="16.8" patternUnits="userSpaceOnUse">
-      <path d="M0 0 C5.3 0.1 6.1 7.5 12 8.4 C17.9 9.3 18.7 16.7 24 16.8 M0 16.8 C5.3 16.7 6.1 9.3 12 8.4 C17.9 7.5 18.7 0.1 24 0" fill="none" class="silk-stroke" stroke-width="0.55" stroke-linecap="round"/>
-      <path d="M12 5.16 C12.36 6.32 13.44 6.76 14.44 6.1 C13.96 7.22 14.44 8.08 15.44 8.4 C14.44 8.72 13.96 9.58 14.44 10.7 C13.44 10.04 12.36 10.48 12 11.64 C11.64 10.48 10.56 10.04 9.56 10.7 C10.04 9.58 9.56 8.72 8.56 8.4 C9.56 8.08 10.04 7.22 9.56 6.1 C10.56 6.76 11.64 6.32 12 5.16 Z" fill="none" class="silk-stroke" stroke-width="0.55" stroke-linejoin="round"/>
-      <circle cx="0" cy="0" r="1.05" class="silk-dot"/>
-      <circle cx="24" cy="0" r="1.05" class="silk-dot"/>
-      <circle cx="0" cy="16.8" r="1.05" class="silk-dot"/>
-      <circle cx="24" cy="16.8" r="1.05" class="silk-dot"/>
+    <pattern id="motif-melkor" width="22.4" height="19.2" patternUnits="userSpaceOnUse">
+      <path d="M0 10.5 C2.2 10.5 3.3 9.5 4.7 8.1 M22.4 10.5 C20.2 10.5 19.1 9.5 17.7 8.1 M11.2 18.4 V14.5 M10.7 15.6 C8.4 17.2 5.8 16.9 4.2 14.8 C7.3 14.4 9.3 14.6 10.7 15.6 M11.7 15.6 C14.0 17.2 16.6 16.9 18.2 14.8 C15.1 14.4 13.1 14.6 11.7 15.6 M11.2 14.5 C8.4 13.4 6.1 11.5 4.7 8.1 C6.9 8.7 8.2 7.8 8.6 6.1 C7.9 4.8 8.8 3.6 11.2 1.0 C13.6 3.6 14.5 4.8 13.8 6.1 C14.2 7.8 15.5 8.7 17.7 8.1 C16.3 11.5 14.0 13.4 11.2 14.5 M11.2 12.8 L6.0 7.9 M11.2 12.8 L8.6 6.0 M11.2 12.8 L11.2 1.0 M11.2 12.8 L13.8 6.0 M11.2 12.8 L16.4 7.9 M11.2 13.0 L12.8 10.8 L11.2 8.5 L9.6 10.8 Z" fill="none" class="silk-stroke" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="11.2" cy="10.8" r="0.55" class="silk-dot"/>
     </pattern>
     <clipPath id="miniClip-melkor"><rect x="18" y="14" width="24" height="24" rx="3.5"/></clipPath>
   </defs>
@@ -70,7 +66,7 @@
     .desc       { font: 400 11.1px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #ced8e2; }
     .plinth-tag { font: 700 9.1px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; letter-spacing: 0.3px; }
     .plinth-diamond { fill: #eadbb9; opacity: 0.88; }
-    .badge      { font: 700 10.6px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .badge      { font: 700 10.6px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
     .badge-pill-gold  { fill: #dca520; fill-opacity: 0.13; stroke: #c2a874; stroke-opacity: 0.50; stroke-width: 0.85; }
     .badge-pill-slate { fill: #9baab9; fill-opacity: 0.11; stroke: #9baab9; stroke-opacity: 0.38; stroke-width: 0.85; }
     .badge-pill-teal  { fill: #4ec6c2; fill-opacity: 0.13; stroke: #4ec6c2; stroke-opacity: 0.50; stroke-width: 0.85; }

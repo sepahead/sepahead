@@ -5,26 +5,21 @@
       <stop offset="0%" stop-color="#17283d"/>
       <stop offset="100%" stop-color="#0d1826"/>
     </linearGradient>
-    <radialGradient id="wash" cx="0%" cy="50%" r="120%">
-      <stop offset="0" stop-color="#4ba3e3" stop-opacity="0.18"/>
-      <stop offset="65%" stop-color="#4ba3e3" stop-opacity="0"/>
-    </radialGradient>
   </defs>
   <style>
-    .pill   { fill: url(#pillBgD); stroke: #c2a874; stroke-opacity: 0.40; stroke-width: 1; }
+    .pill   { fill: url(#pillBgD); stroke: #c2a874; stroke-opacity: 0.42; stroke-width: 1; }
     .stitch { fill: none; stroke: #c2a874; stroke-opacity: 0.34; stroke-width: 0.7; stroke-linecap: round; stroke-dasharray: 2.8 2.8; }
-    .seat   { fill: #4ba3e3; fill-opacity: 0.14; stroke: #c2a874; stroke-opacity: 0.62; stroke-width: 1.1; }
-    .seat-in{ fill: none; stroke: #4ba3e3; stroke-opacity: 0.55; stroke-width: 0.75; }
+    .seat   { fill: #0d1826; stroke: #c2a874; stroke-opacity: 0.56; stroke-width: 1; }
+    .seat-in{ fill: #4ba3e3; fill-opacity: 0.14; stroke: #4ba3e3; stroke-opacity: 0.55; stroke-width: 0.7; }
     .glyph  { fill: #4ba3e3; }
-    .name   { font: 700 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #faf8f2; letter-spacing: 0.5px; }
-    text { paint-order: stroke; stroke: #0d1826; stroke-width: 2.2; stroke-linejoin: round; }
+    .name   { font: 600 13.5px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #faf8f2; letter-spacing: 0.35px; }
+    text { paint-order: stroke; stroke: #0d1826; stroke-width: 2.0; stroke-linejoin: round; }
   </style>
   <g class="badge-group">
-    <rect x="1.5" y="0.5" width="55" height="47" rx="14" class="pill"/>
-    <rect x="1.5" y="0.5" width="55" height="47" rx="14" fill="url(#wash)" class="wash"/>
-    <rect x="4.5" y="3.5" width="49.0" height="41.0" rx="11" class="stitch"/>
+    <rect x="1.5" y="0.5" width="55" height="47" rx="13" class="pill"/>
+    <rect x="4.5" y="3.5" width="49.0" height="41.0" rx="10" class="stitch"/>
     <rect x="13" y="8" width="32" height="32" rx="9" class="seat"/>
-    <rect x="14.5" y="9.5" width="29" height="29" rx="7.5" class="seat-in"/>
+    <rect x="14.6" y="9.6" width="28.8" height="28.8" rx="7.5" class="seat-in"/>
     <g transform="translate(19.5 14.5) scale(0.7917)" class="glyph"><path fill-rule="evenodd" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></g>
   </g>
 </svg>

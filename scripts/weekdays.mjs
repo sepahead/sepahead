@@ -350,7 +350,7 @@ function renderSVG(model) {
     ${fCss.dark}
     .reg-diamond { fill: ${CV.bannerChampagne}; }
     .title { font: 700 13.5px ${SANS}; fill: ${CV.bannerChampagne}; letter-spacing: 2.2px; }
-    .subtitle { font: 500 11px ${MONO}; fill: #9baab9; }
+    .subtitle { font: 500 11.5px ${SANS}; fill: #9baab9; letter-spacing: 0.3px; }
     .head-seam { stroke: ${CV.bannerGold}; stroke-opacity: 0.34; stroke-width: 0.75; stroke-dasharray: 2.8 2.8; stroke-linecap: round; }
     .dial-outer { fill: none; stroke: ${CV.bannerGold}; stroke-opacity: 0.36; stroke-width: 1; }
     .dial-track { fill: none; stroke: ${CV.bannerGold}; stroke-opacity: 0.28; stroke-width: 2.4; stroke-dasharray: 1 5.2; }
@@ -360,18 +360,18 @@ function renderSVG(model) {
     .center-num { font: 700 28px ${SANS}; fill: ${CV.turquoise[0]}; letter-spacing: -0.5px; }
     .center-rule { stroke: ${CV.bannerGold}; stroke-opacity: 0.65; stroke-width: 1.2; stroke-linecap: round; }
     .center-sub { font: 700 9.5px ${SANS}; fill: #9baab9; letter-spacing: 1.8px; }
-    .center-streak { font: 700 11.5px ${MONO}; fill: ${CV.bannerChampagne}; }
+    .center-streak { font: 700 11.5px ${SANS}; fill: ${CV.bannerChampagne}; letter-spacing: 0.3px; }
     .legend-pill-a { fill: #122236; fill-opacity: 0.86; stroke: ${CV.bannerGold}; stroke-opacity: 0.20; stroke-width: 0.75; }
     .legend-pill-b { fill: #0e1b2c; fill-opacity: 0.78; stroke: ${CV.bannerGold}; stroke-opacity: 0.14; stroke-width: 0.75; }
     .legend-pill-peak { stroke: ${CV.bannerChampagne}; stroke-opacity: 0.56; stroke-width: 1; }
-    .legend-label { font: 600 12px ${MONO}; fill: ${CV.bannerIvory}; }
-    .legend-val { font: 500 12px ${MONO}; fill: #b8c6d4; }
+    .legend-label { font: 700 12px ${SANS}; fill: ${CV.bannerIvory}; letter-spacing: 0.2px; }
+    .legend-val { font: 600 12px ${SANS}; fill: #b8c6d4; font-variant-numeric: tabular-nums; }
     .legend-peak { font-weight: 700; fill: ${CV.bannerChampagne}; }
     .legend-swatch { fill-opacity: 0.88; }
     .legend-bar { fill-opacity: 0.72; }
     .swatch-peak { fill-opacity: 1; }
     .slice-label { font: 700 11.5px ${SANS}; fill: #0a1420; stroke: none; }
-    .warning { font: 500 10px ${MONO}; fill: ${CV.headerGold}; }
+    .warning { font: 500 10.5px ${SANS}; fill: ${CV.headerGold}; }
     .slice { fill-opacity: 0.90; stroke: #0d1826; stroke-width: 1; }
     .slice-peak { fill-opacity: 1; filter: url(#glow); }
     ${dayCssDark}

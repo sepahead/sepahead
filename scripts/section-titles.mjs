@@ -1,12 +1,10 @@
 #!/usr/bin/env node
 // scripts/section-titles.mjs
-// Generates assets/title-<slug>.svg — open editorial section headers directly
-// matching private_CV/final_generic Page 3 (\portsectionhead & \cvsubrule):
-// antique-bronze registration diamond, optional two-digit index (01..05),
-// tracked Source Sans uppercase title, cascading 3-blade stitched couture rule
-// (Antique Bronze / Prussian Sapphire-Teal / Satin Gold), animated champagne
-// sheen sweep, and right-anchored metadata caption. Deliberately carries NO
-// thick vertical left accent bar.
+// Generates assets/title-<slug>.svg — pure private_CV/final_generic couture
+// section dividers matching \cvsection (Pages 1–5) & \portmoduleshead (Page 3):
+// symmetrical left/right 3-blade stitched couture rules flanking centered bold
+// tracked Source Sans uppercase titles and antique-bronze registration diamonds
+// (zero blinking cursors, zero bash '#' comments, zero vertical bars).
 // Theme-adaptive (prefers-color-scheme), reduced-motion safe, zero deps.
 
 import { mkdirSync } from "node:fs";
@@ -16,14 +14,11 @@ import { fileURLToPath } from "node:url";
 import {
   CV,
   PALETTE,
-  MONO,
   SANS,
   TRIPLE_BLADE_CSS,
-  CURBLINK_KEYFRAMES,
   escapeXML,
-  charLen,
   regDiamond,
-  sweepDefs,
+  sansLen,
   tripleBladeMarkup,
 } from "./tokens.mjs";
 import { PROJECTS, REPOS, AGENTS, RAILS } from "./data.mjs";
@@ -32,19 +27,19 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ASSETS = resolve(__dirname, "..", "assets");
 
 const W = 860;
-const H = 52;
-const MID = 27;
-const BASE = 32;
+const H = 48;
+const MID = 24;
+const BASE = 29.5;
 
 const FEATURED_COUNT = PROJECTS.filter((p) => p.featured).length;
 const SUPPORTING_COUNT = PROJECTS.length - FEATURED_COUNT;
 
 const SECTIONS = [
-  { slug: "pulse",     index: "01", label: "THE PULSE",           comment: "# active since 2014", accent: "pulse",     begin: "0s" },
-  { slug: "work",      index: "02", label: "SELECTED WORK",       comment: `# ${FEATURED_COUNT} featured · ${SUPPORTING_COUNT} tools`, accent: "work",      begin: "0.3s" },
-  { slug: "toolbox",   index: "03", label: "THE TOOLBOX",         comment: `# ${RAILS.length} stacks`,      accent: "toolbox",   begin: "0.6s" },
-  { slug: "agentic",   index: "04", label: "AGENTIC ENGINEERING", comment: `# ${AGENTS.length} in the loop`, accent: "agentic",   begin: "0.9s" },
-  { slug: "elsewhere", index: "05", label: "ELSEWHERE",           comment: "# always open",                 accent: "elsewhere", begin: "1.2s" },
+  { slug: "pulse",     index: "01", label: "THE PULSE",           note: "ACTIVE SINCE 2014" },
+  { slug: "work",      index: "02", label: "SELECTED WORK",       note: `${FEATURED_COUNT} FEATURED · ${SUPPORTING_COUNT} TOOLS` },
+  { slug: "toolbox",   index: "03", label: "THE TOOLBOX",         note: `${RAILS.length} STACKS` },
+  { slug: "agentic",   index: "04", label: "AGENTIC ENGINEERING", note: `${AGENTS.length} IN THE LOOP` },
+  { slug: "elsewhere", index: "05", label: "ELSEWHERE",           note: "CORRESPONDENCE" },
 ];
 
 const HEADING = {
@@ -56,70 +51,86 @@ const HEADING = {
   more: "More repositories",
 };
 
-function renderBanner({ slug, index = null, label, comment, accent, begin = "0s" }) {
-  const [accentD, accentL] = PALETTE.accents[accent];
+// Centered \cvsection symmetry for the 5 primary sections
+function renderPrimary({ slug, index, label, note }) {
   const [inkD, inkL] = PALETTE.ink;
   const [mutedD, mutedL] = PALETTE.muted;
 
-  const hasIndex = index !== null;
-  const diamondX = 8;
-  const idxX = 22;
-  const labelX = hasIndex ? 50 : 22;
-  const labelW = Math.round(label.length * 10.6 + Math.max(0, label.length - 1) * 3.1);
-  const cursorX = labelX + labelW + 10;
-  const commentW = charLen(comment, 11, 1.4);
-  const ruleX1 = cursorX + 20;
-  const ruleX2 = Math.max(ruleX1 + 40, 852 - commentW - 16);
-
-  const sweepId = `titleSweep-${slug}`;
-  const sweep = sweepDefs(sweepId, {
-    x1from: ruleX1 - 90,
-    x1to: ruleX2,
-    x2from: ruleX1,
-    x2to: ruleX2 + 90,
-    color: CV.bannerChampagne,
-    dur: "3.8s",
-  }).replace(/dur="3.8s"/g, `dur="3.8s" begin="${begin}"`);
+  const titleW = sansLen(label, 15.5, 3.4);
+  const cx = W / 2;
+  const leftDiamondX = Math.round(cx - titleW / 2 - 18);
+  const rightDiamondX = Math.round(cx + titleW / 2 + 18);
+  const leftRuleX1 = 36;
+  const leftRuleX2 = leftDiamondX - 14;
+  const rightRuleX1 = rightDiamondX + 14;
+  const noteW = sansLen(note, 9.2, 1.3);
+  const rightRuleX2 = Math.max(rightRuleX1 + 36, W - noteW - 18);
 
   const aria = HEADING[slug] || label.toLowerCase();
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${escapeXML(aria)}">
   <title>${escapeXML(aria)}</title>
-  <defs>${sweep}</defs>
   <style>
     :root { color-scheme: light dark; }
     .reg-diamond { fill: ${CV.bannerChampagne}; }
-    .idx    { font: 700 13px ${MONO}; fill: ${CV.bannerGold}; letter-spacing: 1.2px; }
-    .label  { font: 700 15px ${SANS}; fill: ${inkD}; letter-spacing: 3.1px; }
-    .cap    { font: 600 11px ${MONO}; fill: ${mutedD}; letter-spacing: 1.4px; }
-    .cursor { fill: ${accentD}; animation: curblink 1s steps(1) ${begin} infinite; }
-    .rule-sub { stroke: ${CV.hairlineDark}; stroke-width: 0.75; stroke-opacity: 0.7; }
+    .idx    { font: 700 10.5px ${SANS}; fill: ${CV.bannerGold}; letter-spacing: 1.6px; }
+    .label  { font: 700 15.5px ${SANS}; fill: ${inkD}; letter-spacing: 3.4px; }
+    .cap    { font: 600 9.2px ${SANS}; fill: ${mutedD}; letter-spacing: 1.3px; }
     ${TRIPLE_BLADE_CSS.dark}
-    ${CURBLINK_KEYFRAMES}
-    text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
+    text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.2; stroke-linejoin: round; }
     @media (prefers-color-scheme: light) {
       text { stroke: #ffffff; }
       .reg-diamond { fill: ${CV.bronze[1]}; }
       .idx { fill: ${CV.bronze[1]}; }
-      .label { fill: ${inkL}; }
+      .label { fill: ${CV.lapis[1]}; }
       .cap { fill: ${mutedL}; }
-      .cursor { fill: ${accentL}; }
-      .rule-sub { stroke: ${CV.hairlineLight}; }
       ${TRIPLE_BLADE_CSS.light}
     }
-    @media (prefers-reduced-motion: reduce) {
-      animate { display: none; }
-      .cursor { animation: none; visibility: hidden; }
+  </style>
+  <text x="6" y="${BASE - 1.5}" class="idx">${index}</text>
+  ${tripleBladeMarkup({ x1: leftRuleX1, x2: leftRuleX2, y: MID, compact: true, align: "left" })}
+  ${regDiamond(leftDiamondX, MID, 3.6)}
+  <text x="${cx}" y="${BASE}" text-anchor="middle" class="label">${escapeXML(label)}</text>
+  ${regDiamond(rightDiamondX, MID, 3.6)}
+  ${tripleBladeMarkup({ x1: rightRuleX1, x2: rightRuleX2, y: MID, compact: true, align: "right" })}
+  <text x="${W - 4}" y="${BASE - 1.5}" text-anchor="end" class="cap">${escapeXML(note)}</text>
+</svg>
+`;
+}
+
+// Left-anchored \portmoduleshead sub-section header for More repositories
+function renderSubhead({ slug, label, note }) {
+  const [inkD, inkL] = PALETTE.ink;
+  const [mutedD, mutedL] = PALETTE.muted;
+
+  const labelX = 22;
+  const labelW = sansLen(label, 12.2, 2.4);
+  const noteW = sansLen(note, 9.2, 1.3);
+  const ruleX1 = labelX + labelW + 16;
+  const ruleX2 = Math.max(ruleX1 + 40, W - noteW - 18);
+  const aria = HEADING[slug] || label.toLowerCase();
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${escapeXML(aria)}">
+  <title>${escapeXML(aria)}</title>
+  <style>
+    :root { color-scheme: light dark; }
+    .reg-diamond { fill: ${CV.bannerChampagne}; }
+    .label  { font: 700 12.2px ${SANS}; fill: ${inkD}; letter-spacing: 2.4px; }
+    .cap    { font: 600 9.2px ${SANS}; fill: ${mutedD}; letter-spacing: 1.3px; }
+    ${TRIPLE_BLADE_CSS.dark}
+    text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.2; stroke-linejoin: round; }
+    @media (prefers-color-scheme: light) {
+      text { stroke: #ffffff; }
+      .reg-diamond { fill: ${CV.bronze[1]}; }
+      .label { fill: ${CV.lapis[1]}; }
+      .cap { fill: ${mutedL}; }
+      ${TRIPLE_BLADE_CSS.light}
     }
   </style>
-  ${regDiamond(diamondX, MID, 4.3)}
-  ${hasIndex ? `<text x="${idxX}" y="${BASE}" class="idx">${index}</text>` : ""}
-  <text x="${labelX}" y="${BASE}" class="label" textLength="${labelW}" lengthAdjust="spacingAndGlyphs">${escapeXML(label)}</text>
-  <rect x="${cursorX}" y="21" width="7" height="13" rx="1" class="cursor"/>
-  ${tripleBladeMarkup({ x1: ruleX1, x2: ruleX2, y: MID })}
-  <rect x="${ruleX1}" y="${MID - 5.5}" width="${ruleX2 - ruleX1}" height="11" fill="url(#${sweepId})" opacity="0.55"/>
-  <text x="854" y="${BASE - 1}" text-anchor="end" class="cap">${escapeXML(comment)}</text>
-  <line x1="6" y1="47.5" x2="854" y2="47.5" class="rule-sub"/>
+  ${regDiamond(9, MID, 3.8)}
+  <text x="${labelX}" y="${BASE - 1}" class="label">${escapeXML(label)}</text>
+  ${tripleBladeMarkup({ x1: ruleX1, x2: ruleX2, y: MID, compact: true })}
+  <text x="${W - 4}" y="${BASE - 1.5}" text-anchor="end" class="cap">${escapeXML(note)}</text>
 </svg>
 `;
 }
@@ -127,13 +138,13 @@ function renderBanner({ slug, index = null, label, comment, accent, begin = "0s"
 mkdirSync(ASSETS, { recursive: true });
 for (const s of SECTIONS) {
   const out = resolve(ASSETS, `title-${s.slug}.svg`);
-  writeThemedPair(out, renderBanner(s));
+  writeThemedPair(out, renderPrimary(s));
   console.log(`[section-titles] wrote ${out}`);
 }
 
 const moreOut = resolve(ASSETS, "title-more.svg");
 writeThemedPair(
   moreOut,
-  renderBanner({ slug: "more", label: "MORE REPOSITORIES", comment: `# ${REPOS.length} repos`, accent: "work", begin: "0.6s" })
+  renderSubhead({ slug: "more", label: "MORE REPOSITORIES", note: `${REPOS.length} PUBLIC REPOSITORIES` })
 );
 console.log(`[section-titles] wrote ${moreOut}`);
