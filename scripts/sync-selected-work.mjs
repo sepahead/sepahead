@@ -179,38 +179,28 @@ function renderVisibleWork() {
       .map((link) => `<a class="ext-link" href="${html(link.url)}" target="_blank" rel="noopener noreferrer">${html(link.label)}</a>`)
       .join("");
     const chips = project.stack
-      .map((item) => `<span class="plinth-item">${html(item)}</span>`)
-      .join('<span class="plinth-sep" aria-hidden="true">◆</span>');
+      .map((item) => `<span class="chip">${html(item)}</span>`)
+      .join("");
     const badge = project.phase
       ? "Research prototype"
       : "Core system";
-    const repoShort = (project.repo || `sepahead/${project.name}`).replace(/^sepahead\//, "");
     return `    <article class="work-card proj" id="work-${project.slug}" style="--card-accent-d:${project.accent};--card-accent-l:${project.light}">
-      <div class="work-body">
-        <div class="work-gallery">
-          <div class="work-medallion"><img src="icons/${html(project.slug)}.png" width="54" height="54" alt="" loading="lazy" decoding="async"></div>
-          <a class="work-gh-cta" href="${repoUrl(project)}" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <span class="work-slug"><span>sepahead/</span><b>${html(repoShort)}</b></span>
-        </div>
-        <div class="work-main">
-          <div class="work-card-head">
-            <a class="work-title" href="${repoUrl(project)}" target="_blank" rel="noopener noreferrer"><b>${html(project.name)}</b></a>
-            <span class="work-badge">${html(badge)}</span>
-          </div>
-          <div class="work-headline">${html(project.headline)}</div>
-          <p class="work-summary"><span>${html(project.summary)}</span></p>
-        </div>
+      <div class="work-card-head">
+        <a class="work-title" href="${repoUrl(project)}" target="_blank" rel="noopener noreferrer"><b>${html(project.name)}</b></a>
+        <span class="work-badge">${html(badge)}</span>
       </div>
+      <div class="work-headline">${html(project.headline)}</div>
+      <p class="work-summary"><span>${html(project.summary)}</span></p>
       <div class="work-foot">
-        <div class="plinth-row">${chips}</div>${links ? `\n        <div class="ext-row">${links}</div>` : ""}
+        <div class="chip-row">${chips}</div>${links ? `\n        <div class="ext-row">${links}</div>` : ""}
       </div>
     </article>`;
   });
 
   if (datasets.length) {
     const combinedChips = ["Synthetic Data", "Data Pipelines", "3D Meshes & Splats", "Embodied Agents / VLA", "Robotics"]
-      .map((item) => `<span class="plinth-item">${html(item)}</span>`)
-      .join('<span class="plinth-sep" aria-hidden="true">◆</span>');
+      .map((item) => `<span class="chip">${html(item)}</span>`)
+      .join("");
     const datasetLinks = [
       `<a class="ext-link" href="https://github.com/sepahead/cobot-atlas" target="_blank" rel="noopener noreferrer">cobot-atlas GitHub</a>`,
       `<a class="ext-link" href="https://huggingface.co/datasets/torusprime/cobot-atlas" target="_blank" rel="noopener noreferrer">Hugging Face dataset</a>`,
@@ -221,29 +211,19 @@ function renderVisibleWork() {
     const summaryParagraphs = datasets
       .map((project) => `<span id="work-${project.slug}">${html(project.summary)}</span>`)
       .join(" ");
-    flagshipCards.push(`    <article class="work-card work-card-wide proj" id="work-atlas-datasets" style="--card-accent-d:#c99be8;--card-accent-l:#683666">
-      <div class="work-body work-body-wide">
-        <div class="work-gallery work-gallery-wide">
-          <div class="work-medallion-pair">
-            <div class="work-medallion work-medallion-sm"><img src="icons/cobot-atlas.png" width="44" height="44" alt="" loading="lazy" decoding="async"></div>
-            <div class="work-medallion work-medallion-sm"><img src="icons/relief-atlas.png" width="44" height="44" alt="" loading="lazy" decoding="async"></div>
-          </div>
+    flagshipCards.push(`    <article class="work-card work-card-wide proj" id="work-atlas-datasets" style="--card-accent-d:#c084fc;--card-accent-l:#6b21a8">
+      <div class="work-card-head">
+        <div class="work-title-group">
+          <a class="work-title" href="https://github.com/sepahead/cobot-atlas" target="_blank" rel="noopener noreferrer"><b>cobot-atlas</b></a>
+          <span class="dot" aria-hidden="true">·</span>
+          <a class="work-title" href="https://github.com/sepahead/relief-atlas" target="_blank" rel="noopener noreferrer"><b>relief-atlas</b></a>
         </div>
-        <div class="work-main">
-          <div class="work-card-head">
-            <div class="work-title-group">
-              <a class="work-title" href="https://github.com/sepahead/cobot-atlas" target="_blank" rel="noopener noreferrer"><b>cobot-atlas</b></a>
-              <span class="dot" aria-hidden="true">·</span>
-              <a class="work-title" href="https://github.com/sepahead/relief-atlas" target="_blank" rel="noopener noreferrer"><b>relief-atlas</b></a>
-            </div>
-            <span class="work-badge">Synthetic 3D pipelines &amp; datasets</span>
-          </div>
-          <div class="work-headline">Synthetic 3D data generation pipelines &amp; datasets (robotics &amp; disaster relief)</div>
-          <p class="work-summary">${summaryParagraphs}</p>
-        </div>
+        <span class="work-badge">Synthetic 3D pipelines &amp; datasets</span>
       </div>
+      <div class="work-headline">Synthetic 3D data generation pipelines &amp; datasets (robotics &amp; disaster relief)</div>
+      <p class="work-summary">${summaryParagraphs}</p>
       <div class="work-foot">
-        <div class="plinth-row">${combinedChips}</div>
+        <div class="chip-row">${combinedChips}</div>
         <div class="ext-row">${datasetLinks}</div>
       </div>
     </article>`);
@@ -254,14 +234,11 @@ function renderVisibleWork() {
       ? `<span class="tool-lang">${html(project.languages.join(" · "))}</span>`
       : "";
     return `    <li class="tool-row proj" id="work-${project.slug}" style="--card-accent-d:${project.accent};--card-accent-l:${project.light}">
-      <div class="tool-icon"><img src="icons/${html(project.slug)}.png" width="26" height="26" alt="" loading="lazy" decoding="async"></div>
-      <div class="tool-body">
-        <div class="tool-head">
-          <a class="tool-name" href="${repoUrl(project)}" target="_blank" rel="noopener noreferrer"><b>${html(project.name)}</b></a>
-          ${langs}
-        </div>
-        <p class="tool-summary"><span>${html(project.summary)}</span></p>
+      <div class="tool-head">
+        <a class="tool-name" href="${repoUrl(project)}" target="_blank" rel="noopener noreferrer"><b>${html(project.name)}</b></a>
+        ${langs}
       </div>
+      <p class="tool-summary"><span>${html(project.summary)}</span></p>
     </li>`;
   });
 

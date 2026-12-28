@@ -1,36 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 48" width="860" height="48" role="img" aria-label="Agentic engineering">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 52" width="860" height="52" role="img" aria-label="Agentic engineering">
   <title>Agentic engineering</title>
   <style>
-    .reg-diamond { fill: #eadbb9; }
-    .idx    { font: 700 10.5px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #c2a874; letter-spacing: 1.6px; }
-    .label  { font: 700 15.5px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #faf8f2; letter-spacing: 3.4px; }
-    .cap    { font: 600 9.2px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #9baab9; letter-spacing: 1.3px; }
-    .blade-bronze { fill: #947642; opacity: 0.90; }
-    .blade-teal   { fill: #4ec6c2; opacity: 0.78; }
-    .blade-gold   { fill: #eadbb9; opacity: 0.86; }
-    .blade-stitch { stroke: #0d1826; stroke-opacity: 0.42; stroke-width: 0.65; stroke-dasharray: 2.2 2.4; stroke-linecap: round; }
-    text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.2; stroke-linejoin: round; }
-
+    .idx    { font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #34d399; letter-spacing: 1px; }
+    .prompt { font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; }
+    .caret  { fill: #34d399; }
+    .label  { font: 700 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c9d1d9; letter-spacing: 4px; }
+    .cap    { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; letter-spacing: 2px; }
+    .spine  { stroke: #34d399; stroke-width: 4; stroke-linecap: round; }
+    .rule   { stroke: #30363d; stroke-width: 1; }
+    .cursor { fill: #34d399; animation: curblink 1s steps(1) 0.9s infinite; }
+    @keyframes curblink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+    text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
+    @media (prefers-reduced-motion: reduce) {
+      animate { display: none; }
+      .cursor { animation: none; visibility: hidden; }
+    }
   </style>
-  <text x="6" y="28" class="idx">04</text>
-  <g class="triple-blade">
-    <path d="M36.9 20 H283 L282.1 21.8 H36 Z" class="blade-bronze"/>
-    <line x1="39" y1="20.9" x2="280" y2="20.9" class="blade-stitch"/>
-    <path d="M41.78 23.22 H283 L282.22 24.78 H41 Z" class="blade-teal"/>
-    <line x1="44" y1="24" x2="280" y2="24" class="blade-stitch"/>
-    <path d="M46.82 26.28 H283 L282.18 27.92 H46 Z" class="blade-gold"/>
-    <line x1="49" y1="27.1" x2="280" y2="27.1" class="blade-stitch"/>
-  </g>
-  <polygon points="297,20.4 300.6,24 297,27.6 293.4,24" class="reg-diamond"/>
-  <text x="430" y="29.5" text-anchor="middle" class="label">AGENTIC ENGINEERING</text>
-  <polygon points="563,20.4 566.6,24 563,27.6 559.4,24" class="reg-diamond"/>
-  <g class="triple-blade">
-    <path d="M577.9 20 H763 L762.1 21.8 H577 Z" class="blade-bronze"/>
-    <line x1="580" y1="20.9" x2="760" y2="20.9" class="blade-stitch"/>
-    <path d="M577.78 23.22 H758 L757.22 24.78 H577 Z" class="blade-teal"/>
-    <line x1="580" y1="24" x2="755" y2="24" class="blade-stitch"/>
-    <path d="M577.82 26.28 H753 L752.18 27.92 H577 Z" class="blade-gold"/>
-    <line x1="580" y1="27.1" x2="750" y2="27.1" class="blade-stitch"/>
-  </g>
-  <text x="856" y="28" text-anchor="end" class="cap">5 IN THE LOOP</text>
+  <path d="M4 13 V39" class="spine"/>
+  <text x="22" y="33" class="idx">04</text>
+  <text x="50" y="33" class="prompt">~/sep <tspan class="caret">&#10095;</tspan></text>
+  <text x="132" y="33" class="label" textLength="232" lengthAdjust="spacingAndGlyphs">AGENTIC ENGINEERING</text>
+  <text x="856" y="33" text-anchor="end" class="cap"># 5 in the loop</text>
+  <line x1="132" y1="42.5" x2="856" y2="42.5" class="rule"/>
+  <rect x="374" y="22" width="9" height="14" rx="1" class="cursor"/>
 </svg>

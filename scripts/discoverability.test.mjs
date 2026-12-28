@@ -381,18 +381,19 @@ test("animated hero themes show only current, evidence-backed focus terms", () =
     for (const term of ["Partial Information Decomposition", "data provenance", "model validation"]) {
       assert.ok(description.toLowerCase().includes(term.toLowerCase()), `${filename} description omits ${term}`);
     }
-    assert.match(hero, /\.seq1 \{ animation: seq1 15s ease-in-out infinite; \}/);
+    assert.match(hero, /\.seq1 \{ animation: seq1 15s linear infinite; \}/);
     assert.match(hero, /@media \(prefers-reduced-motion: reduce\)/);
-    assert.match(hero, /\.seq1, \.seq2, \.seq3, \.sig-stroke, \.sig-caption \{ animation: none; \}/);
+    assert.match(hero, /\.seq1, \.seq2, \.seq3, \.cur1, \.cur2, \.cur3 \{ animation: none; \}/);
     assert.match(hero, /class="role seq1" opacity="1"/);
     assert.match(hero, /class="role seq2" opacity="0"/);
     assert.match(hero, /class="role seq3" opacity="0"/);
 
-    // Calligraphic signature drawing strokes (replaces typewriter block cursor)
-    const sigStrokes = [...hero.matchAll(/class="sig-stroke sig-stroke-(\d+)"/g)];
-    assert.ok(sigStrokes.length >= 4, `${filename} missing calligraphic drawing strokes`);
-    assert.match(hero, /stroke-dashoffset:/);
-    assert.doesNotMatch(hero, /role-cur|astrolabe|star-spark/, `${filename} retains retired cursor or star motif`);
+    const cursors = [...hero.matchAll(/<rect x="([0-9.]+)"[^>]*width="([0-9.]+)"[^>]*class="role-cur cur[123]"\/>/g)];
+    assert.equal(cursors.length, 3);
+    assert.deepEqual(cursors.map((cursor) => Number(cursor[1])), HERO_CURSOR_X);
+    for (const cursor of cursors) {
+      assert.ok(Number(cursor[1]) + Number(cursor[2]) <= 860, `${filename} cursor exceeds its viewBox`);
+    }
   }
 });
 

@@ -1,57 +1,88 @@
 #!/usr/bin/env node
 // scripts/weekdays.mjs
-// Generates assets/weekdays.svg from live GitHub contribution data — styled
-// as a Haute-Maroquinerie embossed-leather horological folio card matching
-// private_CV's Page 3 weekday rhythm & chronometer aesthetic (Haft-Rang jewel
-// palette, concentric astrolabe degree ring, Mina-Khani silk watermark,
-// 28-SPI couture saddle stitching, 3-zone metallic crowns, and alternating
-// mineral-parchment legend pills). Zero npm dependencies.
+// Generates assets/weekdays.svg from live GitHub contribution data.
+// Zero npm dependencies; uses the global `fetch` (Node 20+).
+//
+// What this renders: a DONUT chart of each weekday's % share of contributions
+// over the last 500 days (~16 months). A week is a cycle, so a ring reads more
+// naturally than bars, and because the slices are shares of the whole, the
+// weekend-heavy / midweek-dip pattern is obvious at a glance. The center
+// holds the 500-day total; the legend (right) gives the exact % per day; the
+// peak slice (the biggest weekday) glows and pulses. GitHub already renders a
+// native 365-day heatmap on github.com/<user>, so we don't duplicate it;
+// this surfaces the weekly rhythm that grid cannot.
+//
+// DATA SOURCE: server-rendered HTML fragment, NOT the API:
+//   https://github.com/users/{login}/contributions
+// This is a *different host* (github.com, not api.github.com) that returns a
+// server-rendered HTML fragment of the user's last ~365 contribution days.
+// It is NOT subject to the api.github.com rate limit, which matters because
+// GitHub Actions runners share IP ranges with massive unauthenticated
+// traffic and so the 60/hr unauthenticated API limit is permanently
+// exhausted there (the GraphQL user(login:) query 403s on every CI run).
+// The default GITHUB_TOKEN can't rescue us either; it's repo-scoped and
+// can't satisfy the user-scoped contributionsCollection query.
+//
+// The fragment encodes each day as:
+//   <td class="ContributionCalendar-day" data-date="YYYY-MM-DD" data-level="0..4">
+// with a sibling <tool-tip> holding the human-readable count, e.g.
+//   "31 contributions on June 13th."  /  "No contributions on June 14th."
+// We parse date + count out of the tool-tip text (authoritative; data-level
+// is only a 0..4 bucket). The fragment is server-rendered HTML, so no JS,
+// no JSON blob to hunt for.
+//
+// TRADEOFF: the fragment has no per-type breakdown (commits vs PR vs issue),
+// so each slice is the per-weekday TOTAL contribution count, expressed as a
+// % of the 500-day total. That's the honest representation of this source.
 
-import { mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync } from "node:fs";
 import { writeThemedPair } from "./theme-split.mjs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import {
-  CV,
-  MONO,
-  SANS,
-  escapeXML,
-  folioCSS,
-  folioFrameMarkup,
-  folioGradientDefs,
-  minaKhaniPattern,
-  regDiamond,
-} from "./tokens.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_PATH = resolve(__dirname, "..", "assets", "weekdays.svg");
 const USERNAME = process.env.GH_USERNAME || "sepahead";
+// NO TOKEN by design. The public contributions fragment already INCLUDES this
+// user's private contributions (the profile has "Include private contributions
+// on my profile" enabled), so the unauthenticated totals are already complete.
+// We deliberately avoid a PAT: a fine-grained metadata-only token under-counts
+// private contributions, and a classic repo-scoped token would grant read
+// access to private repositories, an exposure we don't want for a public
+// profile chart. The tradeoff: no public-vs-private split (that figure needs a
+// repo-scoped token's restrictedContributionsCount), only the correct total.
+
+// ---------------------------------------------------------------------------
+// 0. Helpers
+// ---------------------------------------------------------------------------
+const XML_ENTITIES = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&apos;",
+};
+const escapeXML = (s) => String(s).replace(/[&<>"']/g, (c) => XML_ENTITIES[c]);
 
 const DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-// Haft-Rang mineral weekday palette synchronized 1:1 with private_CV
-// portfolio_page.tex (wdA..wdG in light mode, luminous jewel counterparts in dark).
-const DAY_COLORS_DARK = [
-  "#5a8ab5", // Mon: lapis slate
-  "#68b0d4", // Tue: cerulean teal
-  "#4ec6c2", // Wed: Persian turquoise
-  "#6eb88d", // Thu: sage malachite
-  "#e6b647", // Fri: burnished saffron-gold
-  "#d48f6c", // Sat: warm terracotta-copper
-  "#b496d8", // Sun: royal amethyst
+// One distinct colour per weekday (Mon→Sun). Vivid but harmonious; the peak day
+// still glows. Used for both the donut slices and the legend swatches, and kept
+// readable on light and dark backgrounds.
+const DAY_COLORS = [
+  "#22d3ee", // Mon: cyan
+  "#34d399", // Tue: emerald
+  "#a78bfa", // Wed: violet
+  "#60a5fa", // Thu: blue
+  "#fbbf24", // Fri: amber
+  "#fb7185", // Sat: rose
+  "#f472b6", // Sun: pink
 ];
-const DAY_COLORS_LIGHT = [
-  "#1f3143", // Mon: wdA deep Prussian
-  "#2f506a", // Tue: wdB lapis blue
-  "#256867", // Wed: wdC Persian turquoise
-  "#4f6f5b", // Thu: wdD cypress sage
-  "#976f25", // Fri: wdE burnished saffron
-  "#7c523e", // Sat: wdF terracotta umber
-  "#604c76", // Sun: wdG royal plum
-];
-
-const WINDOW_DAYS = 500;
+const WINDOW_DAYS = 500; // ~16 months, long enough to smooth out one-off weeks.
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+// Reference timezone for "today". GitHub Actions runs in UTC with no notion of
+// the viewer's local timezone, so rather than UTC we anchor "today" to the
+// user's zone (Europe/Berlin, DST-aware via Intl). Override with CHART_TZ.
 const TZ = process.env.CHART_TZ || "Europe/Berlin";
 const tzDateParts = () =>
   Object.fromEntries(
@@ -66,13 +97,30 @@ const tzDateParts = () =>
       .map((p) => [p.type, Number(p.value)])
   );
 
+// GitHub's calendar week starts on Sunday. We want Monday-first bars, so a
+// JS Date.getUTCDay() of 0 (Sun) maps to index 6, 1 (Mon)→0, … 6 (Sat)→5.
 const toMonFirst = (jsDow) => (Number(jsDow) + 6) % 7;
 
+// ---------------------------------------------------------------------------
+// 1. Fetch the server-rendered contribution fragment(s) and parse per-day counts.
+//    Returns [{date, count, weekday}], in DOCUMENT order (NOT chronological;
+//    see note below). count is 0 for empty days; weekday is Mon-first 0..6.
+//
+//    The default fragment only covers the last ~365 days, but WINDOW_DAYS may
+//    exceed that (e.g. 500). So we fetch per-calendar-year fragments via the
+//    ?from=YYYY-01-01 param (same mechanism scripts/cumulative.mjs uses) for
+//    every year the window touches, and concatenate. aggregate() then filters
+//    by exact date, so any overlap/excess is trimmed cleanly.
+// ---------------------------------------------------------------------------
 const FRAGMENT_URL = (login, year) =>
   year === undefined
     ? `https://github.com/users/${encodeURIComponent(login)}/contributions`
-    : `https://github.com/users/${encodeURIComponent(login)}/contributions?from=${year}-01-01`;
+    : `https://github.com/users/${encodeURIComponent(
+        login
+      )}/contributions?from=${year}-01-01`;
 
+// Parse "<N> contributions on <Month> <day>." or "No contributions on …"
+// out of a <tool-tip> body. Unknown wording is a schema failure, not zero.
 const parseTipCount = (tipText) => {
   if (/^\s*No contributions\b/i.test(tipText)) return 0;
   const m = tipText.match(/([\d,]+)\s+contributions?\b/i);
@@ -80,15 +128,34 @@ const parseTipCount = (tipText) => {
   return Number(m[1].replace(/,/g, ""));
 };
 
+// IMPORTANT: the fragment lists days in ROW-MAJOR order: all Sundays first
+// (one per week, across columns), then all Mondays, etc., NOT chronologically.
+// We must therefore NOT rely on entry order for recency; instead each cell
+// carries its own data-date and we filter by date in aggregate(). Pairing
+// dates[i] ↔ tips[i] IS valid because the two appear interleaved 1:1 in
+// document order (verified: every data-date is immediately followed by its
+// own tool-tip). Both regexes preserve that order.
 async function parseFragment(html) {
-  const dates = [...html.matchAll(/data-date="(\d{4}-\d{2}-\d{2})"/g)].map((m) => m[1]);
-  const tipBlocks = [...html.matchAll(/<tool-tip[^>]*>([\s\S]*?)<\/tool-tip>/g)].map((m) => m[1].trim());
-  if (dates.length === 0) throw new Error("no data-date cells found in contributions fragment");
+  const dates = [...html.matchAll(/data-date="(\d{4}-\d{2}-\d{2})"/g)].map(
+    (m) => m[1]
+  );
+  const tipBlocks = [...html.matchAll(/<tool-tip[^>]*>([\s\S]*?)<\/tool-tip>/g)].map(
+    (m) => m[1].trim()
+  );
+
+  if (dates.length === 0) {
+    throw new Error("no data-date cells found in contributions fragment");
+  }
+
+  // A data-level is only a relative 0..4 intensity bucket. Treating it as an
+  // exact count would publish invented totals, so fail closed on any mismatch.
   if (tipBlocks.length !== dates.length) {
     throw new Error(
-      `tool-tip count (${tipBlocks.length}) != date count (${dates.length}); contributions markup cannot be paired safely`
+      `tool-tip count (${tipBlocks.length}) != date count (${dates.length}); ` +
+        "contributions markup cannot be paired safely"
     );
   }
+
   return dates.map((date, i) => {
     const d = new Date(date + "T00:00:00Z");
     return {
@@ -103,7 +170,11 @@ async function parseFragment(html) {
 async function fetchFragmentHtml(login, year, fetchImpl = globalThis.fetch) {
   const res = await fetchImpl(FRAGMENT_URL(login, year), {
     headers: {
-      "User-Agent": "Mozilla/5.0 (compatible; sepahead-profile-weekdays-chart/1.0)",
+      // A real browser UA: github.com sometimes varies markup for bots, and a
+      // UA also avoids any bot-throttle heuristics. No auth needed; this is a
+      // public, server-rendered page.
+      "User-Agent":
+        "Mozilla/5.0 (compatible; sepahead-profile-weekdays-chart/1.0)",
       Accept: "text/html,application/xhtml+xml",
     },
   });
@@ -114,31 +185,72 @@ async function fetchFragmentHtml(login, year, fetchImpl = globalThis.fetch) {
   return res.text();
 }
 
+// Fetch enough year-fragments to cover the last WINDOW_DAYS from today. The
+// default (no-param) fragment ends at "today", so the current year always uses
+// it; if the window reaches into a prior calendar year we also fetch that
+// year's ?from=YYYY-01-01 fragment to extend coverage backwards. Each fragment
+// covers a distinct date span, so concatenation never double-counts; aggregate()
+// trims anything outside the window by exact date.
 async function fetchDailyCounts(login, fetchImpl = globalThis.fetch) {
+  // "Today" in the reference timezone (Europe/Berlin), not UTC.
   const today = tzDateParts();
   const currentYear = today.year;
-  const earliest = new Date(Date.UTC(today.year, today.month - 1, today.day) - (WINDOW_DAYS - 1) * DAY_MS);
+  // Earliest date the window could touch (anchored to the Berlin calendar day).
+  const earliest = new Date(
+    Date.UTC(today.year, today.month - 1, today.day) -
+      (WINDOW_DAYS - 1) * DAY_MS
+  );
   const years = new Set([currentYear]);
-  for (let y = earliest.getUTCFullYear(); y < currentYear; y += 1) years.add(y);
+  for (let y = earliest.getUTCFullYear(); y < currentYear; y += 1) {
+    years.add(y);
+  }
   const ordered = [...years].sort((a, b) => a - b);
-  console.log(`[weekdays] fetching ${ordered.length} fragment(s) for year(s): ${ordered.join(", ")}`);
+  console.log(
+    `[weekdays] fetching ${ordered.length} fragment(s) for year(s): ${ordered.join(", ")}`
+  );
   const parts = [];
   for (const y of ordered) {
-    const html = await fetchFragmentHtml(login, y === currentYear ? undefined : y, fetchImpl);
+    // Current year → default fragment (rolling window ending today); prior
+    // years → ?from=YYYY-01-01 (full calendar year).
+    const html = await fetchFragmentHtml(
+      login,
+      y === currentYear ? undefined : y,
+      fetchImpl
+    );
     parts.push(...(await parseFragment(html)));
   }
   return parts;
 }
 
+// ---------------------------------------------------------------------------
+// 2. Aggregate → per-weekday totals over the last WINDOW_DAYS.
+//    Filters by DATE (not array position): the fragment is row-major, so the
+//    "last N entries" are NOT the most recent N days. Each cell carries its own
+//    precomputed weekday, so we avoid re-parsing dates here too.
+// ---------------------------------------------------------------------------
 function aggregate(daily) {
+  // DEDUPE BY DATE FIRST. The current-year (rolling 365-day) fragment overlaps
+  // the prior-year ?from=YYYY-01-01 fragment for any shared dates, so the same
+  // day can appear in `daily` more than once. Each appearance carries the SAME
+  // count (same source), so we OVERWRITE (not sum) into a date→cell map; that
+  // is what fixes the prior double-count (e.g. 701 cells summed for a 500-day
+  // window). All downstream math reads this deduped map.
   const cellByDate = new Map();
   for (const cell of daily) {
     if (cell.date) cellByDate.set(cell.date, cell);
   }
   const deduped = [...cellByDate.values()];
-  const allDates = deduped.map((d) => d.date).filter(Boolean).sort();
+
+  // "Today" = newest date present (robust to the fragment lagging a day or two
+  // behind real-time, and to CI timezone quirks).
+  const allDates = deduped
+    .map((d) => d.date)
+    .filter(Boolean)
+    .sort();
   const newest = allDates[allDates.length - 1];
   const newestMs = newest ? Date.parse(newest + "T00:00:00Z") : Date.now();
+  // The newest day is included, so subtract N - 1 days for an exact N-day
+  // inclusive window. Subtracting N included 501 cells while labelling it 500.
   const cutoffMs = newestMs - (WINDOW_DAYS - 1) * DAY_MS;
 
   const weekdayTotal = new Array(7).fill(0);
@@ -151,10 +263,17 @@ function aggregate(daily) {
       used += 1;
     }
   }
-  const perDay = DAY_LABELS.map((label, i) => ({ label, total: weekdayTotal[i] }));
+  const perDay = DAY_LABELS.map((label, i) => ({
+    label,
+    total: weekdayTotal[i],
+  }));
   const peakTotal = perDay.reduce((m, d) => Math.max(m, d.total), 0);
   const grandTotal = perDay.reduce((s, d) => s + d.total, 0);
 
+  // Current streak: consecutive days with ≥1 contribution, counting back from
+  // the newest day. Grace for "today not done yet": if the newest day is 0,
+  // start counting from the day before so an in-progress day doesn't snap a
+  // real streak to 0 (matches GitHub's own streak semantics).
   const byDate = new Map();
   for (const cell of deduped) {
     const t = cell.date ? Date.parse(cell.date + "T00:00:00Z") : NaN;
@@ -163,6 +282,7 @@ function aggregate(daily) {
   }
   let streak = 0;
   let cursor = newestMs;
+  // If the newest day is empty, begin from the previous day.
   if (newest && (byDate.get(newest) ?? 0) === 0) cursor -= DAY_MS;
   while (true) {
     const ds = new Date(cursor);
@@ -173,29 +293,49 @@ function aggregate(daily) {
     } else break;
   }
 
-  return { perDay, peakTotal, grandTotal, streak, windowDays: WINDOW_DAYS, cellsUsed: used };
+  return {
+    perDay,
+    peakTotal,
+    grandTotal,
+    streak,
+    windowDays: WINDOW_DAYS,
+    cellsUsed: used,
+  };
 }
 
 // ---------------------------------------------------------------------------
-// Render SVG: Horological Stitched-Leather Donut Chart (760 × 340).
+// 3. Render SVG: a percentage DONUT chart.
+//    Layout: title/subtitle top; donut centered-left; legend right; caption.
+//    Each weekday is an annular slice ∝ its % share of the 500-day total.
 // ---------------------------------------------------------------------------
 const W = 760;
 const H = 340;
-const CX = 200;
-const CY = 190;
-const R_OUT = 120;
-const R_IN = 78;
-const GAP_FRAC = 0.0045;
-const LEGEND_X = 398;
-const LEGEND_W = 314;
-const LEGEND_TOP = 100;
-const LEGEND_ROW_H = 29;
+// Donut geometry. Centered-left so the legend has room on the right. CY sits
+// ~24px below the title baseline to give the ring clear breathing room from
+// the header (the prior value left only ~8px and read as cramped). H grew to
+// 340 to keep the bottom edge comfortably inside the viewBox.
+const CX = 188;
+const CY = 192;
+const R_OUT = 132; // outer radius
+const R_IN = 86; // inner radius (donut hole)
+// Gap between slices, expressed as a fraction of the full circle. ~1.4°.
+const GAP_FRAC = 0.004;
+const LEGEND_X = 388;
+// Vertically center the 7-row legend block on the donut center.
+// 7 rows × 24px = 168px tall; centered on CY means top = CY - 84 + 12.
+const LEGEND_TOP = 120;
+const LEGEND_ROW_H = 24;
 
+// Convert a % position around the ring (0..1, 0 = 12 o'clock, clockwise) to
+// a point on the circle of radius `rad` centered at (CX, CY).
 const ringPoint = (frac, rad) => {
-  const ang = -Math.PI / 2 + frac * 2 * Math.PI;
+  const ang = -Math.PI / 2 + frac * 2 * Math.PI; // start at top, clockwise
   return { x: CX + rad * Math.cos(ang), y: CY + rad * Math.sin(ang) };
 };
 
+// Build an annular-segment <path d> for a slice spanning [pct0, pct1] (both
+// 0..1 fractions of the circle). Two arcs (outer CW, inner CCW) joined into
+// a ring segment. largeArc flag set when the slice exceeds half the circle.
 const describeSlice = (pct0, pct1) => {
   const sweep = pct1 - pct0;
   const large = sweep > 0.5 ? 1 : 0;
@@ -214,24 +354,29 @@ const describeSlice = (pct0, pct1) => {
 
 function renderSVG(model) {
   const { perDay, peakTotal, grandTotal, streak, warning, windowDays } = model;
-  const fCss = folioCSS("wd");
 
+  // Per-slice percentages. If grandTotal is 0 (no data) the placeholder ring
+  // is drawn instead; handled below.
   const slices = perDay.map((day, i) => {
     const pct = grandTotal > 0 ? day.total / grandTotal : 0;
     return {
       ...day,
       pct,
+      // Always 1 decimal: every weekday is a single/double-digit %, and 1dp
+      // reads cleanly while matching the data exactly (e.g. 8.7%, 9.2%).
       pctLabel: (pct * 100).toFixed(1),
       isPeak: day.total > 0 && day.total === peakTotal,
       index: i,
     };
   });
 
+  // Cumulative sweep boundaries with a symmetric gap shrunken from each slice.
   let acc = 0;
   const arcs = slices.map((s) => {
     const start = acc;
     acc += s.pct;
     const end = acc;
+    // Inset both edges by half the gap (clamped so a 0%-slice vanishes).
     const g = s.pct > 0 ? GAP_FRAC / 2 : 0;
     return { ...s, start: start + g, end: Math.max(start + g, end - g) };
   });
@@ -239,26 +384,39 @@ function renderSVG(model) {
   const slicePaths = arcs
     .map((s, i) => {
       const d = describeSlice(s.start, s.end);
-      const begin = `${(0.15 + i * 0.09).toFixed(2)}s`;
+      // Base <path d> holds the FINAL arc so a non-SMIL renderer (image
+      // proxy, RSS reader) still shows the complete donut. SMIL animates a
+      // staggered fade+scale reveal (grow-in from the hole outward), which
+      // reads as the ring assembling clockwise without risking malformed
+      // morphing of the path's `d`.
+      const begin = `${(0.15 + i * 0.1).toFixed(2)}s`;
       const title = `${s.label}: ${s.total} contributions · ${(s.pct * 100).toFixed(1)}% of the last ${windowDays} days`;
       const titleEsc = escapeXML(title);
-      const cls = `slice day-${i}${s.isPeak ? " slice-peak" : ""}`;
+      const cls = `slice${s.isPeak ? " slice-peak" : ""}`;
+      const color = DAY_COLORS[i % DAY_COLORS.length];
       const transformOrigin = `${CX} ${CY}`;
-      return `<path d="${d}" class="${cls}" style="transform-origin:${transformOrigin};opacity:1" transform="scale(1)"><title>${titleEsc}</title>${
+      return `<path d="${d}" class="${cls}" style="transform-origin:${transformOrigin};opacity:1;fill:${color}" transform="scale(1)"><title>${titleEsc}</title>${
         s.isPeak
-          ? `<animate attributeName="opacity" values="1;0.74;1" dur="2.8s" begin="1.3s" repeatCount="indefinite"/>`
+          ? `<animate attributeName="opacity" values="1;0.68;1" dur="2.6s" begin="1.3s" repeatCount="indefinite"/>`
           : ""
-      }<animateTransform attributeName="transform" type="scale" values="0.84;1" begin="${begin}" dur="0.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/>${
+      }<animateTransform attributeName="transform" type="scale" values="0.82;1" begin="${begin}" dur="0.6s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/>${
         !s.isPeak
-          ? `<animate attributeName="opacity" values="0;1" begin="${begin}" dur="0.55s" fill="freeze"/>`
+          ? `<animate attributeName="opacity" values="0;1" begin="${begin}" dur="0.6s" fill="freeze"/>`
           : ""
       }</path>`;
     })
     .join("\n    ");
 
+  // Per-slice 3-letter day labels, placed at each slice's angular midpoint on
+  // the ring's mid-radius. Skipped for slices too small to host a label (the
+  // legend on the right still carries every day + its %).
   const MID_R = (R_OUT + R_IN) / 2;
   const sliceLabels = arcs
-    .map((s) => {
+    .map((s, i) => {
+      // Only skip slices too small to host a label. Even the smallest weekday
+      // here (~8.7% ≈ 31°) fits a 3-letter code at 12px, so the bar is low;
+      // this guard mainly protects against a near-zero slice. The legend on
+      // the right still carries every day + its % regardless.
       if (s.end - s.start < 0.05) return "";
       const mid = (s.start + s.end) / 2;
       const p = ringPoint(mid, MID_R);
@@ -266,65 +424,54 @@ function renderSVG(model) {
     })
     .join("\n    ");
 
-  // Horological astrolabe outer ring + 12 calibrated degree ticks + 4 cardinal diamonds
-  const dialTicks = Array.from({ length: 12 }, (_, i) => {
-    const a = (i * 30 * Math.PI) / 180;
-    const r0 = i % 3 === 0 ? R_OUT + 4 : R_OUT + 6;
-    const r1 = R_OUT + 10.5;
-    return `<line x1="${(CX + r0 * Math.cos(a)).toFixed(1)}" y1="${(CY + r0 * Math.sin(a)).toFixed(1)}" x2="${(CX + r1 * Math.cos(a)).toFixed(1)}" y2="${(CY + r1 * Math.sin(a)).toFixed(1)}" class="dial-tick"/>`;
-  }).join("\n    ");
-
-  const dialCardinals = [0, 90, 180, 270]
-    .map((deg) => {
-      const a = (deg * Math.PI) / 180;
-      const r = R_OUT + 13;
-      return regDiamond(CX + r * Math.cos(a), CY + r * Math.sin(a), 2.8, "dial-diamond");
-    })
-    .join("\n    ");
-
-  const fmtN = (n) => Number(n).toLocaleString("en-US");
-  const centerNum = grandTotal > 0 ? escapeXML(fmtN(grandTotal)) : "0";
-  const centerSub = grandTotal > 0 ? `${windowDays} DAYS` : "NO DATA";
+  // Center headline: total contributions over the window + the live streak.
+  const centerNum = grandTotal > 0 ? escapeXML(String(grandTotal)) : "0";
+  const centerSub = grandTotal > 0 ? `${windowDays} days` : "no data";
+  // Streak line: the consecutive-day run ending today. Highlighted in cyan as
+  // a focal "live" stat; hidden when there's no streak (no data).
   const streakLine =
     streak > 0
-      ? `<text x="${CX}" y="${CY + 37}" text-anchor="middle" class="center-streak">${streak}-day streak</text>`
+      ? `<text x="${CX}" y="${CY + 40}" text-anchor="middle" class="center-streak">${streak}-day streak</text>`
       : "";
-  const centerLabel = `<circle cx="${CX}" cy="${CY}" r="${R_IN - 4}" class="dial-inner-ring"/>
-    <text x="${CX}" y="${CY - 12}" text-anchor="middle" class="center-num">${centerNum}</text>
-    <line x1="${CX - 22}" y1="${CY - 1}" x2="${CX + 22}" y2="${CY - 1}" class="center-rule"/>
-    <text x="${CX}" y="${CY + 14}" text-anchor="middle" class="center-sub">${escapeXML(centerSub)}</text>
+  const centerLabel = `<text x="${CX}" y="${CY - 14}" text-anchor="middle" class="center-num">${centerNum}</text>
+    <text x="${CX}" y="${CY + 8}" text-anchor="middle" class="center-sub">${escapeXML(centerSub)}</text>
     ${streakLine}`;
 
-  // Alternating weekday legend pills matching portfolio_page.tex (\wdkey)
+  // Legend: 7 rows, swatch + "Day XX.X%".
   const legendRows = slices
     .map((s, i) => {
       const y = LEGEND_TOP + i * LEGEND_ROW_H;
-      const rowCls = i % 2 === 0 ? "legend-pill-a" : "legend-pill-b";
       const cls = `legend-label${s.isPeak ? " legend-peak" : ""}`;
-      const valCls = `legend-val${s.isPeak ? " legend-peak" : ""}`;
-      const barW = Math.max(4, Math.round(s.pct * 165));
-      return `<g class="legend-row">
-      <rect x="${LEGEND_X}" y="${y - 14}" width="${LEGEND_W}" height="23" rx="5.5" class="${rowCls}${s.isPeak ? " legend-pill-peak" : ""}"/>
-      <rect x="${LEGEND_X + 10}" y="${y - 7.5}" width="14" height="10" rx="2.5" class="legend-swatch day-${i}${s.isPeak ? " swatch-peak" : ""}"/>
-      <text x="${LEGEND_X + 34}" y="${y + 1.5}" class="${cls}">${escapeXML(s.label)}</text>
-      <rect x="${LEGEND_X + 82}" y="${y - 4.5}" width="${barW}" height="4" rx="2" class="legend-bar day-${i}"/>
-      <text x="${LEGEND_X + LEGEND_W - 14}" y="${y + 1.5}" text-anchor="end" class="${valCls}">${s.pctLabel}%</text>
-    </g>`;
+      const color = DAY_COLORS[i % DAY_COLORS.length];
+      return `<rect x="${LEGEND_X}" y="${y - 9}" width="12" height="12" rx="2" style="fill:${color}" class="legend-swatch${s.isPeak ? " swatch-peak" : ""}"/>
+      <text x="${LEGEND_X + 22}" y="${y}" class="${cls}">${escapeXML(s.label)}</text>
+      <text x="${LEGEND_X + 196}" y="${y}" text-anchor="end" class="${cls}">${s.pctLabel}%</text>`;
     })
     .join("\n    ");
 
+  // When there's no real data, draw a faint full ring outline so the donut
+  // shape still reads, and the warning banner (below) explains why.
   const placeholderRing =
     grandTotal === 0
-      ? `<circle cx="${CX}" cy="${CY}" r="${(R_OUT + R_IN) / 2}" fill="none" stroke="${CV.hairlineDark}" stroke-width="${R_OUT - R_IN}" stroke-opacity="0.5"/>`
+      ? `<circle cx="${CX}" cy="${CY}" r="${(R_OUT + R_IN) / 2}" fill="none" stroke="#30363d" stroke-width="${R_OUT - R_IN}" stroke-opacity="0.5"/>`
       : "";
 
+  const title = `<text x="40" y="36" class="title">Where the week goes</text>`;
+  // The donut already conveys "share of total", so the grey subtitle just states
+  // the window total (which already includes private contributions; see the
+  // header note). No public/private split: that figure needs a repo-scoped token.
+  const fmtN = (n) => Number(n).toLocaleString("en-US");
   const subtitleText =
     grandTotal > 0
       ? `${fmtN(grandTotal)} contributions · last ${windowDays} days`
       : `last ${windowDays} days`;
-
+  const subtitle = `<text x="${W - 40}" y="36" text-anchor="end" class="subtitle">${escapeXML(
+    subtitleText
+  )}</text>`;
   const warningBanner = warning
-    ? `<text x="${W / 2}" y="${H - 14}" text-anchor="middle" class="warning">${escapeXML(warning)}</text>`
+    ? `<text x="${W / 2}" y="${H - 16}" text-anchor="middle" class="warning">${escapeXML(
+        warning
+      )}</text>`
     : "";
 
   const peakLabel = peakTotal > 0 ? slices.find((s) => s.isPeak)?.label : null;
@@ -333,90 +480,53 @@ function renderSVG(model) {
       ? `Weekday contribution share over the last ${windowDays} days: ${grandTotal} total, peak ${peakLabel} at ${(slices.find((s) => s.isPeak)?.pct * 100).toFixed(1)}%`
       : `Weekday contribution share over the last ${windowDays} days: no data`;
 
-  const dayCssDark = DAY_COLORS_DARK.map((c, i) => `.day-${i} { fill: ${c}; }`).join(" ");
-  const dayCssLight = DAY_COLORS_LIGHT.map((c, i) => `.day-${i} { fill: ${c}; }`).join(" ");
-
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${escapeXML(aria)}">
   <defs>
-    ${folioGradientDefs("wd")}
-    ${minaKhaniPattern("wdMina", "silk-stroke", "silk-dot")}
-    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="4" result="b"/>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
   <style>
     :root { color-scheme: light dark; }
-    ${fCss.dark}
-    .reg-diamond { fill: ${CV.bannerChampagne}; }
-    .title { font: 700 13.5px ${SANS}; fill: ${CV.bannerChampagne}; letter-spacing: 2.2px; }
-    .subtitle { font: 500 11.5px ${SANS}; fill: #9baab9; letter-spacing: 0.3px; }
-    .head-seam { stroke: ${CV.bannerGold}; stroke-opacity: 0.34; stroke-width: 0.75; stroke-dasharray: 2.8 2.8; stroke-linecap: round; }
-    .dial-outer { fill: none; stroke: ${CV.bannerGold}; stroke-opacity: 0.36; stroke-width: 1; }
-    .dial-track { fill: none; stroke: ${CV.bannerGold}; stroke-opacity: 0.28; stroke-width: 2.4; stroke-dasharray: 1 5.2; }
-    .dial-inner-ring { fill: #0a1420; fill-opacity: 0.78; stroke: ${CV.bannerGold}; stroke-opacity: 0.35; stroke-width: 0.85; }
-    .dial-tick { stroke: ${CV.bannerGold}; stroke-opacity: 0.48; stroke-width: 0.9; stroke-linecap: round; }
-    .dial-diamond { fill: ${CV.bannerChampagne}; opacity: 0.78; }
-    .center-num { font: 700 28px ${SANS}; fill: ${CV.turquoise[0]}; letter-spacing: -0.5px; }
-    .center-rule { stroke: ${CV.bannerGold}; stroke-opacity: 0.65; stroke-width: 1.2; stroke-linecap: round; }
-    .center-sub { font: 700 9.5px ${SANS}; fill: #9baab9; letter-spacing: 1.8px; }
-    .center-streak { font: 700 11.5px ${SANS}; fill: ${CV.bannerChampagne}; letter-spacing: 0.3px; }
-    .legend-pill-a { fill: #122236; fill-opacity: 0.86; stroke: ${CV.bannerGold}; stroke-opacity: 0.20; stroke-width: 0.75; }
-    .legend-pill-b { fill: #0e1b2c; fill-opacity: 0.78; stroke: ${CV.bannerGold}; stroke-opacity: 0.14; stroke-width: 0.75; }
-    .legend-pill-peak { stroke: ${CV.bannerChampagne}; stroke-opacity: 0.56; stroke-width: 1; }
-    .legend-label { font: 700 12px ${SANS}; fill: ${CV.bannerIvory}; letter-spacing: 0.2px; }
-    .legend-val { font: 600 12px ${SANS}; fill: #b8c6d4; font-variant-numeric: tabular-nums; }
-    .legend-peak { font-weight: 700; fill: ${CV.bannerChampagne}; }
-    .legend-swatch { fill-opacity: 0.88; }
-    .legend-bar { fill-opacity: 0.72; }
+    .panel { fill: #ffffff; fill-opacity: 0.022; stroke: #ffffff; stroke-opacity: 0.07; }
+    .title { font: 600 15px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #67e8f9; }
+    .subtitle { font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; }
+    .center-num { font: 700 32px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #22d3ee; letter-spacing: -1px; }
+    .center-sub { font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; }
+    .center-streak { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #fbbf24; }
+    .legend-label { font: 500 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c9d1d9; }
+    .legend-peak { font-weight: 700; fill: #22d3ee; }
+    .legend-swatch { fill: #22d3ee; fill-opacity: 0.55; }
     .swatch-peak { fill-opacity: 1; }
-    .slice-label { font: 700 11.5px ${SANS}; fill: #0a1420; stroke: none; }
-    .warning { font: 500 10.5px ${SANS}; fill: ${CV.headerGold}; }
-    .slice { fill-opacity: 0.90; stroke: #0d1826; stroke-width: 1; }
-    .slice-peak { fill-opacity: 1; filter: url(#glow); }
-    ${dayCssDark}
-    text { paint-order: stroke; stroke: #0d1826; stroke-width: 2; stroke-linejoin: round; }
+    .slice-label { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0b1f24; stroke: none; }
+    .warning { font: 500 10px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #fbbf24; }
+    .slice { fill: #22d3ee; fill-opacity: 0.82; }
+    .slice-peak { fill: #22d3ee; fill-opacity: 1; filter: url(#glow); }
+    text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
     @media (prefers-color-scheme: light) {
-      text { stroke: #fbf9f3; }
-      ${fCss.light}
-      .reg-diamond { fill: ${CV.bronze[1]}; }
-      .title { fill: ${CV.prussianInk}; }
-      .subtitle { fill: ${CV.mutedLight}; }
-      .head-seam { stroke: #9c7e47; stroke-opacity: 0.45; }
-      .dial-outer { stroke: #8d764c; stroke-opacity: 0.45; }
-      .dial-track { stroke: #9c7e47; stroke-opacity: 0.42; }
-      .dial-inner-ring { fill: #f7f3e9; fill-opacity: 0.92; stroke: #9c7e47; stroke-opacity: 0.46; }
-      .dial-tick { stroke: #1f3f60; stroke-opacity: 0.46; }
-      .dial-diamond { fill: ${CV.bronze[1]}; opacity: 0.85; }
-      .center-num { fill: ${CV.turquoise[1]}; }
-      .center-rule { stroke: ${CV.headerGold}; stroke-opacity: 0.8; }
-      .center-sub { fill: ${CV.mutedLight}; }
-      .center-streak { fill: ${CV.bronze[1]}; }
-      .legend-pill-a { fill: #f6f8f8; fill-opacity: 0.96; stroke: #b8c1c7; stroke-opacity: 0.65; }
-      .legend-pill-b { fill: #ebf0f1; fill-opacity: 0.96; stroke: #b8c1c7; stroke-opacity: 0.65; }
-      .legend-pill-peak { stroke: ${CV.bronze[1]}; stroke-opacity: 0.72; }
-      .legend-label { fill: ${CV.prussianInk}; }
-      .legend-val { fill: ${CV.mutedLight}; }
-      .legend-peak { fill: ${CV.turquoise[1]}; }
-      .slice { fill-opacity: 0.94; stroke: #fbf9f3; stroke-width: 1.2; }
-      .slice-label { fill: #faf8f2; stroke: none; }
-      .warning { fill: ${CV.bronze[1]}; }
-      ${dayCssLight}
+      text { stroke: #ffffff; }
+      .panel { fill: #0b1f2a; fill-opacity: 0.025; stroke: #0b1f2a; stroke-opacity: 0.08; }
+      .title { fill: #0891b2; }
+      .subtitle { fill: #57606a; }
+      .center-num { fill: #0891b2; }
+      .center-sub { fill: #57606a; }
+      .center-streak { fill: #b45309; }
+      .legend-label { fill: #1f2328; }
+      .legend-peak { fill: #0891b2; }
+      .warning { fill: #b45309; }
+      /* Slice/swatch fills come from per-day inline colours (same in both
+         themes), so no fill override here. Keep slice labels dark for contrast
+         on the colourful slices. */
     }
     @media (prefers-reduced-motion: reduce) {
       animate, animateTransform { display: none; }
     }
   </style>
-  ${folioFrameMarkup({ x: 0.5, y: 0.5, w: W - 1, h: H - 1, rx: 16, welt: 5.5, idPrefix: "wd", patternId: "wdMina", crownInset: 28, crownHalfH: 1.1 })}
-  ${regDiamond(34, 32, 3.6)}
-  <text x="46" y="36.5" class="title">WEEKDAY CADENCE</text>
-  <text x="${W - 34}" y="36" text-anchor="end" class="subtitle">${escapeXML(subtitleText)}</text>
-  <line x1="28" y1="50" x2="${W - 28}" y2="50" class="head-seam"/>
+  <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" class="panel"/>
+  ${title}
+  ${subtitle}
   <g class="donut">
-    <circle cx="${CX}" cy="${CY}" r="${R_OUT + 13}" class="dial-outer"/>
-    <circle cx="${CX}" cy="${CY}" r="${R_OUT + 7}" class="dial-track"/>
-    ${dialTicks}
-    ${dialCardinals}
     ${placeholderRing}
     ${slicePaths}
     ${sliceLabels}
@@ -429,15 +539,26 @@ function renderSVG(model) {
 </svg>`;
 }
 
+// ---------------------------------------------------------------------------
+// 4. Pipeline.
+// ---------------------------------------------------------------------------
 async function loadModel(login = USERNAME, fetchImpl = globalThis.fetch) {
   const daily = await fetchDailyCounts(login, fetchImpl);
-  console.log(`[weekdays] parsed ${daily.length} day cells. precise=${daily.every((d) => d.precise)}`);
+  console.log(
+    `[weekdays] parsed ${daily.length} day cells. precise=${daily.every((d) => d.precise)}`
+  );
   const model = aggregate(daily);
   if (model.cellsUsed !== WINDOW_DAYS) {
-    throw new Error(`expected ${WINDOW_DAYS} distinct daily cells, parsed ${model.cellsUsed}; refusing to publish a partial chart`);
+    throw new Error(
+      `expected ${WINDOW_DAYS} distinct daily cells, parsed ${model.cellsUsed}; ` +
+        "refusing to publish a partial chart"
+    );
   }
   if (!(model.grandTotal > 0)) {
-    throw new Error("parsed 0 total contributions, likely a contributions-page markup change; refusing to publish a blank chart");
+    throw new Error(
+      "parsed 0 total contributions, likely a contributions-page markup change; " +
+        "refusing to publish a blank chart"
+    );
   }
   console.log(
     `[weekdays] built ${model.perDay.length}-bar model over last ${model.windowDays} days ` +
@@ -448,7 +569,11 @@ async function loadModel(login = USERNAME, fetchImpl = globalThis.fetch) {
 
 async function main() {
   console.log(`[weekdays] fetching contributions fragment for ${USERNAME}…`);
+  // Fetch and parse completely before touching the committed assets. A
+  // transient HTTP failure or markup change must leave the last known-good
+  // charts in place and fail the workflow instead of publishing a placeholder.
   const model = await loadModel();
+
   const svg = renderSVG(model);
   mkdirSync(dirname(OUT_PATH), { recursive: true });
   writeThemedPair(OUT_PATH, svg);

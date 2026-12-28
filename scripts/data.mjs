@@ -20,8 +20,8 @@ export const PROJECTS = [
     name: "engram", slug: "engram", featured: true,
     alternateName: "Engram Neural Modeling Labs",
     headline: "Evidence-linked neural modeling from papers",
-    accent: "#48b2c4", light: "#1e5f74", grad: "#0f2734",
-    hint: "#96dde8", hintLight: "#1e5f74",
+    accent: "#48b2c4", light: "#1e5f74", grad: "#112832",
+    hint: "#86d5e3", hintLight: "#1e5f74",
     phase: "research", repo: "sepahead/engram",
     desc: "Agentic system for neuroscientists: maps papers to NEST/NESTML, flags and deduces unknowns, self-heals.",
     stack: ["Agentic AI", "Agentic Workflows", "Knowledge Graphs"],
@@ -34,7 +34,7 @@ export const PROJECTS = [
   {
     name: "pid-rs", slug: "pid-rs", featured: true,
     headline: "Verifiable Partial Information Decomposition in Rust",
-    accent: "#34d399", light: "#14664b", grad: "#08251d",
+    accent: "#34d399", light: "#047857", grad: "#06281d",
     stars: 15, repo: "sepahead/pid-rs",
     desc: "Safe-Rust and Python Partial Information Decomposition toolkit: exact signs, finite-sample bounds, assumption guards, Lean and SMT.",
     stack: ["Information Theory", "Formal Verification", "Rust & Python"],
@@ -62,7 +62,7 @@ export const PROJECTS = [
     name: "NCP", slug: "ncp", featured: true,
     alternateName: "Neuro-Cybernetic Protocol",
     headline: "Modular microsecond-latency lockstep simulation protocol",
-    accent: "#e8b84b", light: "#8f5610", grad: "#2a1e0c",
+    accent: "#fbbf24", light: "#b45309", grad: "#2b1e0d",
     stars: 16, repo: "sepahead/NCP",
     desc: "Neuro-Cybernetic Protocol for embodied agents: at-most-once steps, honest verdicts, authenticated frames, and verifiable transcripts.",
     stack: ["Distributed Systems", "Formal Verification", "Fault Tolerance"],
@@ -75,7 +75,7 @@ export const PROJECTS = [
   {
     name: "cobot-atlas", slug: "cobot-atlas", featured: true,
     headline: "Synthetic 3D data pipeline & robot-manipulation dataset",
-    accent: "#c99be8", light: "#683666", grad: "#23172d",
+    accent: "#c084fc", light: "#6b21a8", grad: "#241733",
     dataset: true, stars: 8, repo: "sepahead/cobot-atlas",
     // Published Hugging Face dataset id; work-cards.mjs refreshes `downloads`
     // (ALL-TIME, not 30-day) from the public HF API on each run, `downloads`
@@ -99,7 +99,7 @@ export const PROJECTS = [
   {
     name: "relief-atlas", slug: "relief-atlas", featured: true,
     headline: "Local/cloud synthetic 3D pipeline & disaster-relief asset manifest",
-    accent: "#c99be8", light: "#683666", grad: "#23172d",
+    accent: "#c084fc", light: "#6b21a8", grad: "#241733",
     dataset: true, stars: 1, repo: "sepahead/relief-atlas",
     desc: "Local/cloud synthetic 3D pipeline (10,079-item manifest): policy-screened, QA-gated disaster-relief meshes & Gaussian splats.",
     stack: ["Synthetic Data", "Data Pipelines", "3D Meshes & Splats", "Embodied Agents / VLA", "Robotics"],
@@ -113,7 +113,7 @@ export const PROJECTS = [
   {
     name: "prisoma", slug: "prisoma", featured: false,
     headline: "World-model experiment harness",
-    accent: "#b09ee8", light: "#58488a", grad: "#1f193b",
+    accent: "#a78bfa", light: "#58488a", grad: "#241a44",
     phase: "research", repo: "sepahead/prisoma",
     desc: "Pre-registered exact-fork harness for world-model action forecasts and replay.",
     stack: ["Rust", "Python"],
@@ -126,7 +126,7 @@ export const PROJECTS = [
   {
     name: "manwe", slug: "manwe", featured: false,
     headline: "Airspace-perception benchmark workbench",
-    accent: "#64b5e6", light: "#24628c", grad: "#0c2538",
+    accent: "#38bdf8", light: "#0369a1", grad: "#08283a",
     stars: 6, repo: "sepahead/manwe",
     desc: "Benchmarks camera and audio airspace trackers on a clear numerical core.",
     stack: ["Python", "Rust"],
@@ -139,7 +139,7 @@ export const PROJECTS = [
   {
     name: "melkor", slug: "melkor", featured: false,
     headline: "Deterministic 3D Gaussian-splat pipelines, validation and conversion",
-    accent: "#e09662", light: "#7e5236", grad: "#28180e",
+    accent: "#fb923c", light: "#7e5236", grad: "#2a1608",
     stars: 13, repo: "sepahead/melkor",
     desc: "3D Gaussian-splat pipelines: validates and converts scenes with loss logs.",
     stack: ["PLY/SPZ", "Inspection", "Provenance"],
@@ -153,7 +153,7 @@ export const PROJECTS = [
     name: "galadriel", slug: "galadriel", featured: false,
     alternateName: "Galadriel's Mirror",
     headline: "Advisory sensor-tampering monitor",
-    accent: "#e5ba48", light: "#8a5e10", grad: "#2a200c",
+    accent: "#eab308", light: "#946616", grad: "#2c2208",
     stars: 8, repo: "sepahead/galadriel",
     desc: "Flags cross-sensor disagreement or tampering while holding zero control.",
     stack: ["Rust"],
@@ -166,7 +166,7 @@ export const PROJECTS = [
   {
     name: "cortexel", slug: "cortexel", featured: false,
     headline: "Checked scientific-figure generator",
-    accent: "#ca9be2", light: "#744c84", grad: "#261830",
+    accent: "#c084fc", light: "#744c84", grad: "#2a1833",
     stars: 5, repo: "sepahead/cortexel",
     desc: "Agent-native scientific visualization library for computational neuroscientists.",
     stack: ["TS", "SVG", "JSON"],
@@ -180,7 +180,7 @@ export const PROJECTS = [
     name: "haldir", slug: "haldir", featured: false,
     alternateName: "Haldir Gate",
     headline: "Experimental command safety checkpoint",
-    accent: "#4ec6c2", light: "#1e6b62", grad: "#092b28",
+    accent: "#2dd4bf", light: "#0f766e", grad: "#042f2a",
     stars: 6, repo: "sepahead/haldir",
     desc: "Stops unauthorized or replayed actions until signed intent and rules pass.",
     stack: ["Rust"],

@@ -1,150 +1,102 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 282" width="860" height="282" role="img" aria-label="Agentic workflow and toolchain: the agents and environment I build with. Ghostty (terminal, GPU-native); herdr (multiplexer, agent herd); OMP (lead harness, turbocharged Pi · batteries-included); Devin (harness, long-horizon); Zed (editor, collaborative · IDE). Human-directed agency and continuous verification.">
-  <title>Agentic engineering toolchain</title>
-  <defs>
-    <linearGradient id="agWeltD" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#192c42"/>
-      <stop offset="50%" stop-color="#112032"/>
-      <stop offset="100%" stop-color="#0b1523"/>
-    </linearGradient>
-    <linearGradient id="agWellD" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0d1826"/>
-      <stop offset="100%" stop-color="#132336"/>
-    </linearGradient>
-    <linearGradient id="agCrownD" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#947642" stop-opacity="0"/>
-      <stop offset="10%" stop-color="#947642" stop-opacity="0.92"/>
-      <stop offset="33%" stop-color="#947642" stop-opacity="0.95"/>
-      <stop offset="39%" stop-color="#4ec6c2" stop-opacity="0.92"/>
-      <stop offset="61%" stop-color="#4ec6c2" stop-opacity="0.92"/>
-      <stop offset="67%" stop-color="#eadbb9" stop-opacity="0.95"/>
-      <stop offset="90%" stop-color="#eadbb9" stop-opacity="0.90"/>
-      <stop offset="100%" stop-color="#eadbb9" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="agCrownL" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8a5e00" stop-opacity="0"/>
-      <stop offset="10%" stop-color="#8a5e00" stop-opacity="0.88"/>
-      <stop offset="33%" stop-color="#8a5e00" stop-opacity="0.92"/>
-      <stop offset="39%" stop-color="#1f6968" stop-opacity="0.90"/>
-      <stop offset="61%" stop-color="#1f6968" stop-opacity="0.90"/>
-      <stop offset="67%" stop-color="#dca520" stop-opacity="0.92"/>
-      <stop offset="90%" stop-color="#dca520" stop-opacity="0.86"/>
-      <stop offset="100%" stop-color="#dca520" stop-opacity="0"/>
-    </linearGradient>
-    <pattern id="agMina" width="24" height="16.8" patternUnits="userSpaceOnUse">
-      <path d="M0 0 C5.3 0.1 6.1 7.5 12 8.4 C17.9 9.3 18.7 16.7 24 16.8 M0 16.8 C5.3 16.7 6.1 9.3 12 8.4 C17.9 7.5 18.7 0.1 24 0" fill="none" class="silk-stroke" stroke-width="0.55" stroke-linecap="round"/>
-      <path d="M12 5.16 C12.36 6.32 13.44 6.76 14.44 6.1 C13.96 7.22 14.44 8.08 15.44 8.4 C14.44 8.72 13.96 9.58 14.44 10.7 C13.44 10.04 12.36 10.48 12 11.64 C11.64 10.48 10.56 10.04 9.56 10.7 C10.04 9.58 9.56 8.72 8.56 8.4 C9.56 8.08 10.04 7.22 9.56 6.1 C10.56 6.76 11.64 6.32 12 5.16 Z" fill="none" class="silk-stroke" stroke-width="0.55" stroke-linejoin="round"/>
-      <circle cx="0" cy="0" r="1.05" class="silk-dot"/>
-      <circle cx="24" cy="0" r="1.05" class="silk-dot"/>
-      <circle cx="0" cy="16.8" r="1.05" class="silk-dot"/>
-      <circle cx="24" cy="16.8" r="1.05" class="silk-dot"/>
-    </pattern>
-    <clipPath id="agWellClip"><rect x="6" y="6" width="848" height="270" rx="10.5"/></clipPath>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 282" width="860" height="282" role="img" aria-label="Agentic stack manifest: the agents and environment I build with. Ghostty (terminal, GPU-native); herdr (multiplexer, agent herd); OMP (lead harness, turbocharged Pi · batteries-included); Devin (harness, long-horizon); Zed (editor, collaborative · IDE). The loop never sleeps.">
+  <title>Agents manifest</title>
+  <defs><linearGradient id="sweepFwd" gradientUnits="userSpaceOnUse" x1="-120" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#34d399" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#34d399" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+      <animate attributeName="x1" from="-120" to="820" dur="3.4s" repeatCount="indefinite"/>
+      <animate attributeName="x2" from="0" to="940" dur="3.4s" repeatCount="indefinite"/>
+    </linearGradient></defs>
   <style>
-    .folio-welt { fill: url(#agWeltD); stroke: #c2a874; stroke-opacity: 0.34; stroke-width: 1; }
-    .folio-well { fill: url(#agWellD); stroke: #243a52; stroke-opacity: 0.78; stroke-width: 0.85; }
-    .folio-groove { fill: none; stroke: #050b13; stroke-opacity: 0.55; stroke-width: 2.2; }
-    .folio-stitch-sh { fill: none; stroke: #040910; stroke-opacity: 0.52; stroke-width: 0.95; stroke-linecap: round; stroke-dasharray: 3.4 3.2; }
-    .folio-stitch { fill: none; stroke: #c2a874; stroke-opacity: 0.50; stroke-width: 0.78; stroke-linecap: round; stroke-dasharray: 3.4 3.2; }
-    .folio-highlight { fill: none; stroke: #eadbb9; stroke-opacity: 0.14; stroke-width: 0.75; }
-    .silk-stroke { stroke: #c2a874; stroke-opacity: 0.085; }
-    .silk-dot { fill: #eadbb9; fill-opacity: 0.095; }
-    .crown-light { display: none; }
-    .crown-dark { display: inline; }
-    .hdr-bg { fill: #4ec6c2; fill-opacity: 0.055; }
-    .hdr-diamond { fill: #eadbb9; }
-    .hdr-title { font: 700 10.2px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #eadbb9; letter-spacing: 2.2px; }
-    .hdr-meta  { font: 600 9.5px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #9baab9; letter-spacing: 1.4px; }
-    .row-alt   { fill: #1b2e43; fill-opacity: 0.36; }
-    .inner-seam-line   { stroke: #c2a874; stroke-opacity: 0.18; stroke-width: 0.65; }
-    .inner-seam-stitch { stroke: #c2a874; stroke-opacity: 0.36; stroke-width: 0.65; stroke-dasharray: 2.4 2.8; stroke-linecap: round; }
-    .seal { fill: #4ec6c2; }
-    .seal-lead { fill: #eadbb9; }
-    .seal-ring-lead { stroke: #c2a874; stroke-opacity: 0.72; stroke-width: 1; stroke-dasharray: 2.4 2.2; }
-    .name { font: 700 14px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #faf8f2; letter-spacing: 0.15px; }
-    .name-lead { fill: #eadbb9; }
-    .chip { fill: #4ec6c2; fill-opacity: 0.09; stroke: #4ec6c2; stroke-opacity: 0.44; stroke-width: 0.85; }
-    .chip-lead { fill: #dca520; fill-opacity: 0.14; stroke: #c2a874; stroke-opacity: 0.58; }
-    .chip-label { font: 700 9.0px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #4ec6c2; letter-spacing: 1.1px; }
-    .chip-label-lead { fill: #eadbb9; }
-    .col-sep { stroke: #c2a874; stroke-opacity: 0.30; stroke-width: 0.85; }
-    .note { font: 400 12.6px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #cad5e0; }
-    .foot-bg { fill: #c2a874; fill-opacity: 0.05; }
-    .foot-text { font: italic 500 11.2px 'Latin Modern Roman', 'Palatino Linotype', 'Book Antiqua', Georgia, serif; fill: #c8b99b; letter-spacing: 0.45px; }
-    .foot-diamond { fill: #c2a874; opacity: 0.75; }
-    text { paint-order: stroke; stroke: #0d1826; stroke-width: 1.8; stroke-linejoin: round; }
-
+    :root { --em: #34d399; }
+    .panel { fill: #ffffff; fill-opacity: 0.022; stroke: #ffffff; stroke-opacity: 0.07; }
+    .spine { stroke: #34d399; stroke-width: 4; stroke-linecap: round; }
+    .cap   { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; letter-spacing: 2px; }
+    .prompt{ font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #34d399; }
+    .cmd   { font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c9d1d9; }
+    .flag  { font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; }
+    .live  { font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #34d399; }
+    .name  { font: 600 15px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c9d1d9; }
+    .chip  { fill: #ffffff; fill-opacity: 0.04; stroke: #34d399; stroke-width: 1.3; }
+    .chip-label { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #34d399; }
+    .note  { font: 400 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; }
+    .pip   { fill: #34d399; }
+    .rail  { stroke: #30363d; stroke-width: 1; }
+    .flow  { fill: none; stroke: #e2faff; stroke-width: 2.4; stroke-dasharray: 1.5 9; stroke-linecap: round; opacity: 0.9; }
+    .tag   { font: 400 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; }
+    .cursor{ fill: #34d399; animation: curblink 1s steps(1) infinite; }
+    @keyframes curblink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+    text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
+    @media (prefers-reduced-motion: reduce) {
+      animate { display: none; }
+      .cursor { animation: none; visibility: hidden; }
+      .flow { display: none; }
+      .pip { opacity: 1; }
+    }
   </style>
 
-  <rect x="0.5" y="0.5" width="859" height="281" rx="15" class="folio-welt"/>
-    <line x1="15.5" y1="1.5" x2="844.5" y2="1.5" class="folio-highlight"/>
-    <rect x="3.25" y="3.25" width="853.5" height="275.5" rx="12.25" class="folio-groove"/>
-    <rect x="3.55" y="3.75" width="853.5" height="275.5" rx="12.25" class="folio-stitch-sh"/>
-    <rect x="3.25" y="3.25" width="853.5" height="275.5" rx="12.25" class="folio-stitch"/>
-    <rect x="6" y="6" width="848" height="270" rx="9.5" class="folio-well"/>
-    <rect x="6" y="6" width="848" height="270" rx="9.5" fill="url(#agMina)"/>
-    <path d="M28.5 0.5 L189.48 -0.6 L670.52 -0.6 L831.5 0.5 L670.52 1.6 L189.48 1.6 Z" class="crown-dark" fill="url(#agCrownD)"/>
-    <path d="M28.5 0.5 L189.48 -0.6 L670.52 -0.6 L831.5 0.5 L670.52 1.6 L189.48 1.6 Z" class="crown-light" fill="url(#agCrownL)"/>
-    <path d="M28.5 281.5 L189.48 280.56 L670.52 280.56 L831.5 281.5 L670.52 282.44 L189.48 282.44 Z" class="crown-dark" fill="url(#agCrownD)"/>
-    <path d="M28.5 281.5 L189.48 280.56 L670.52 280.56 L831.5 281.5 L670.52 282.44 L189.48 282.44 Z" class="crown-light" fill="url(#agCrownL)"/>
+  <rect x="0.5" y="0.5" width="859" height="281" rx="16" class="panel"/>
+  <rect x="40" y="0.5" width="780" height="3" rx="1.5" fill="url(#sweepFwd)"/>
+  <path d="M6 20 V262" class="spine"/>
 
-  <g clip-path="url(#agWellClip)">
-    <rect x="6" y="6" width="848" height="40" class="hdr-bg"/>
-    <polygon points="34,23.3 37.2,26.5 34,29.7 30.8,26.5" class="hdr-diamond"/>
-    <text x="48" y="30" class="hdr-title">AGENTIC WORKFLOW &amp; TOOLCHAIN</text>
-    <text x="828" y="30" text-anchor="end" class="hdr-meta">DAILY ENGINEERING ENVIRONMENT</text>
-    <line x1="7" y1="46" x2="853" y2="46" class="inner-seam-line"/>
-    <line x1="18" y1="46" x2="842" y2="46" class="inner-seam-stitch"/>
+  <text x="40" y="34" class="cap">// AGENTIC STACK // MANIFEST</text>
+  <text x="40" y="60"><tspan class="prompt">&#10095; </tspan><tspan class="cmd">stack </tspan><tspan class="flag">--status </tspan><tspan class="live">live</tspan></text>
+  <rect x="222" y="47" width="9" height="15" rx="1" class="cursor"/>
+
   <g>
 
-
-    <circle cx="34" cy="66.2" r="3.4" class="seal"/>
-    <text x="52" y="71.0" class="name">Ghostty</text>
-    <rect x="166" y="56.2" width="84" height="20" rx="4.5" class="chip"/><text x="208.0" y="69.7" text-anchor="middle" class="chip-label">TERMINAL</text>
-    <line x1="314" y1="56.5" x2="314" y2="75.9" class="col-sep"/>
-    <text x="330" y="70.4" class="note">GPU-native</text>
-  </g>
-  <g>
-    <rect x="7" y="86.4" width="846" height="40.4" class="row-alt"/>
-    <line x1="20" y1="86.4" x2="840" y2="86.4" class="inner-seam-line"/><line x1="24" y1="86.4" x2="836" y2="86.4" class="inner-seam-stitch"/>
-    <circle cx="34" cy="106.6" r="3.4" class="seal"/>
-    <text x="52" y="111.4" class="name">herdr</text>
-    <rect x="166" y="96.6" width="97" height="20" rx="4.5" class="chip"/><text x="214.5" y="110.1" text-anchor="middle" class="chip-label">MULTIPLEXER</text>
-    <line x1="314" y1="96.9" x2="314" y2="116.3" class="col-sep"/>
-    <text x="330" y="110.8" class="note">agent herd</text>
+    <circle cx="46" cy="88" r="4" class="pip">
+      <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" begin="0.00s" repeatCount="indefinite"/>
+    </circle>
+    <text x="62" y="97" class="name">Ghostty</text>
+    <rect x="139" y="83" width="82" height="22" rx="6" class="chip"/>
+    <text x="180" y="97" text-anchor="middle" class="chip-label">terminal</text>
+    <text x="233" y="96" class="note">// GPU-native</text>
   </g>
   <g>
 
-    <line x1="20" y1="126.8" x2="840" y2="126.8" class="inner-seam-line"/><line x1="24" y1="126.8" x2="836" y2="126.8" class="inner-seam-stitch"/>
-    <circle cx="34" cy="147.0" r="7.2" fill="none" class="seal-ring-lead"/><circle cx="34" cy="147.0" r="3.4" class="seal-lead"/>
-    <text x="52" y="151.8" class="name name-lead">OMP</text>
-    <rect x="166" y="137.0" width="104" height="20" rx="4.5" class="chip chip-lead"/><text x="218.0" y="150.5" text-anchor="middle" class="chip-label chip-label-lead">LEAD HARNESS</text>
-    <line x1="314" y1="137.3" x2="314" y2="156.7" class="col-sep"/>
-    <text x="330" y="151.2" class="note">turbocharged Pi · batteries-included</text>
+    <circle cx="46" cy="118" r="4" class="pip">
+      <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" begin="0.25s" repeatCount="indefinite"/>
+    </circle>
+    <text x="62" y="127" class="name">herdr</text>
+    <rect x="121" y="113" width="106" height="22" rx="6" class="chip"/>
+    <text x="174" y="127" text-anchor="middle" class="chip-label">multiplexer</text>
+    <text x="239" y="126" class="note">// agent herd</text>
   </g>
   <g>
-    <rect x="7" y="167.2" width="846" height="40.4" class="row-alt"/>
-    <line x1="20" y1="167.2" x2="840" y2="167.2" class="inner-seam-line"/><line x1="24" y1="167.2" x2="836" y2="167.2" class="inner-seam-stitch"/>
-    <circle cx="34" cy="187.4" r="3.4" class="seal"/>
-    <text x="52" y="192.2" class="name">Devin</text>
-    <rect x="166" y="177.4" width="84" height="20" rx="4.5" class="chip"/><text x="208.0" y="190.9" text-anchor="middle" class="chip-label">HARNESS</text>
-    <line x1="314" y1="177.7" x2="314" y2="197.1" class="col-sep"/>
-    <text x="330" y="191.6" class="note">long-horizon</text>
+    <circle cx="46" cy="148" r="7" fill="none" stroke="var(--em)" stroke-opacity="0.5"/>
+    <circle cx="46" cy="148" r="4" class="pip">
+      <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" begin="0.50s" repeatCount="indefinite"/>
+    </circle>
+    <text x="62" y="157" class="name">OMP</text>
+    <rect x="103" y="143" width="114" height="22" rx="6" class="chip"/>
+    <text x="160" y="157" text-anchor="middle" class="chip-label">lead harness</text>
+    <text x="229" y="156" class="note">// turbocharged Pi · batteries-included</text>
   </g>
   <g>
 
-    <line x1="20" y1="207.6" x2="840" y2="207.6" class="inner-seam-line"/><line x1="24" y1="207.6" x2="836" y2="207.6" class="inner-seam-stitch"/>
-    <circle cx="34" cy="227.8" r="3.4" class="seal"/>
-    <text x="52" y="232.6" class="name">Zed</text>
-    <rect x="166" y="217.8" width="84" height="20" rx="4.5" class="chip"/><text x="208.0" y="231.3" text-anchor="middle" class="chip-label">EDITOR</text>
-    <line x1="314" y1="218.1" x2="314" y2="237.5" class="col-sep"/>
-    <text x="330" y="232.0" class="note">collaborative · IDE</text>
+    <circle cx="46" cy="178" r="4" class="pip">
+      <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" begin="0.75s" repeatCount="indefinite"/>
+    </circle>
+    <text x="62" y="187" class="name">Devin</text>
+    <rect x="121" y="173" width="74" height="22" rx="6" class="chip"/>
+    <text x="158" y="187" text-anchor="middle" class="chip-label">harness</text>
+    <text x="207" y="186" class="note">// long-horizon</text>
   </g>
-    <rect x="6" y="248" width="848" height="28" class="foot-bg"/>
-    <line x1="7" y1="248" x2="853" y2="248" class="inner-seam-line"/>
-    <line x1="18" y1="248" x2="842" y2="248" class="inner-seam-stitch"/>
-    <polygon points="266,260.1 268.4,262.5 266,264.9 263.6,262.5" class="foot-diamond"/>
-    <text x="430" y="266.2" text-anchor="middle" class="foot-text">Human-directed agency  &#183;  Continuous verification</text>
-    <polygon points="594,260.1 596.4,262.5 594,264.9 591.6,262.5" class="foot-diamond"/>
+  <g>
+
+    <circle cx="46" cy="208" r="4" class="pip">
+      <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" begin="1.00s" repeatCount="indefinite"/>
+    </circle>
+    <text x="62" y="217" class="name">Zed</text>
+    <rect x="103" y="203" width="66" height="22" rx="6" class="chip"/>
+    <text x="136" y="217" text-anchor="middle" class="chip-label">editor</text>
+    <text x="181" y="216" class="note">// collaborative · IDE</text>
   </g>
+
+  <text x="40" y="252" class="tag">// the loop never sleeps</text>
+  <line x1="40" y1="260" x2="820" y2="260" class="rail"/>
+  <path d="M40 260 H820" class="flow">
+    <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.5s" repeatCount="indefinite"/>
+  </path>
 </svg>

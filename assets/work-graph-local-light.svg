@@ -1,146 +1,62 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 690" width="1000" height="690" role="img" aria-labelledby="local-title local-desc">
   <title id="local-title">Local four-program composition</title>
   <desc id="local-desc">Engram coordinates one local experiment and owns the neural state. CREBAIN owns the body and fusion state. Prisoma records the step pairs. Galadriel records the detector output. Each owner exchanges bounded requests and results through its own private process channel. NCP defines the shared contract. Galadriel compares at least two sensor modalities. It reports when the evidence is not sufficient. The composition runs in local simulation. Haldir publishes the commands it authorizes through its own NCP interface, outside this composition. Capture and monitor results never send commands. The Engram source is in the private Paper2Brain repository. The public Engram repository is a placeholder. Bounded local experiments can combine Engram, CREBAIN, Prisoma, and Galadriel through the local NCP profile; complete application qualification remains open. Each program owns its state.</desc>
-  <defs>
-    <linearGradient id="locWeltD" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#192c42"/>
-      <stop offset="50%" stop-color="#112032"/>
-      <stop offset="100%" stop-color="#0b1523"/>
-    </linearGradient>
-    <linearGradient id="locWellD" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0d1826"/>
-      <stop offset="100%" stop-color="#132336"/>
-    </linearGradient>
-    <linearGradient id="locWeltL" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f6f1e4"/>
-      <stop offset="55%" stop-color="#efe6d3"/>
-      <stop offset="100%" stop-color="#e5d9c0"/>
-    </linearGradient>
-    <linearGradient id="locWellL" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#fdfcf8"/>
-      <stop offset="100%" stop-color="#f6f1e5"/>
-    </linearGradient>
-    <linearGradient id="locCrownD" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#947642" stop-opacity="0"/>
-      <stop offset="10%" stop-color="#947642" stop-opacity="0.92"/>
-      <stop offset="33%" stop-color="#947642" stop-opacity="0.95"/>
-      <stop offset="39%" stop-color="#4ec6c2" stop-opacity="0.92"/>
-      <stop offset="61%" stop-color="#4ec6c2" stop-opacity="0.92"/>
-      <stop offset="67%" stop-color="#eadbb9" stop-opacity="0.95"/>
-      <stop offset="90%" stop-color="#eadbb9" stop-opacity="0.90"/>
-      <stop offset="100%" stop-color="#eadbb9" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="locCrownL" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8a5e00" stop-opacity="0"/>
-      <stop offset="10%" stop-color="#8a5e00" stop-opacity="0.88"/>
-      <stop offset="33%" stop-color="#8a5e00" stop-opacity="0.92"/>
-      <stop offset="39%" stop-color="#1f6968" stop-opacity="0.90"/>
-      <stop offset="61%" stop-color="#1f6968" stop-opacity="0.90"/>
-      <stop offset="67%" stop-color="#dca520" stop-opacity="0.92"/>
-      <stop offset="90%" stop-color="#dca520" stop-opacity="0.86"/>
-      <stop offset="100%" stop-color="#dca520" stop-opacity="0"/>
-    </linearGradient>
-    <pattern id="locMina" width="24" height="16.8" patternUnits="userSpaceOnUse">
-      <path d="M0 0 C5.3 0.1 6.1 7.5 12 8.4 C17.9 9.3 18.7 16.7 24 16.8 M0 16.8 C5.3 16.7 6.1 9.3 12 8.4 C17.9 7.5 18.7 0.1 24 0" fill="none" class="silk-stroke" stroke-width="0.55" stroke-linecap="round"/>
-      <path d="M12 5.16 C12.36 6.32 13.44 6.76 14.44 6.1 C13.96 7.22 14.44 8.08 15.44 8.4 C14.44 8.72 13.96 9.58 14.44 10.7 C13.44 10.04 12.36 10.48 12 11.64 C11.64 10.48 10.56 10.04 9.56 10.7 C10.04 9.58 9.56 8.72 8.56 8.4 C9.56 8.08 10.04 7.22 9.56 6.1 C10.56 6.76 11.64 6.32 12 5.16 Z" fill="none" class="silk-stroke" stroke-width="0.55" stroke-linejoin="round"/>
-      <circle cx="0" cy="0" r="1.05" class="silk-dot"/>
-      <circle cx="24" cy="0" r="1.05" class="silk-dot"/>
-      <circle cx="0" cy="16.8" r="1.05" class="silk-dot"/>
-      <circle cx="24" cy="16.8" r="1.05" class="silk-dot"/>
-    </pattern>
-  </defs>
   <style>
-    .folio-welt { fill: url(#locWeltD); stroke: #c2a874; stroke-opacity: 0.34; stroke-width: 1; }
-    .folio-well { fill: url(#locWellD); stroke: #243a52; stroke-opacity: 0.78; stroke-width: 0.85; }
-    .folio-groove { fill: none; stroke: #050b13; stroke-opacity: 0.55; stroke-width: 2.2; }
-    .folio-stitch-sh { fill: none; stroke: #040910; stroke-opacity: 0.52; stroke-width: 0.95; stroke-linecap: round; stroke-dasharray: 3.4 3.2; }
-    .folio-stitch { fill: none; stroke: #c2a874; stroke-opacity: 0.50; stroke-width: 0.78; stroke-linecap: round; stroke-dasharray: 3.4 3.2; }
-    .folio-highlight { fill: none; stroke: #eadbb9; stroke-opacity: 0.14; stroke-width: 0.75; }
-    .silk-stroke { stroke: #c2a874; stroke-opacity: 0.085; }
-    .silk-dot { fill: #eadbb9; fill-opacity: 0.095; }
-    .crown-light { display: none; }
-    .crown-dark { display: inline; }
-    .reg-diamond { fill: #eadbb9; }
-    .coordinator { fill: #132438; stroke: #c2a874; stroke-opacity: 0.56; stroke-width: 1.1; }
-    .owner { fill: #102033; stroke: #c2a874; stroke-opacity: 0.42; stroke-width: 1; }
-    .contract { fill: #281e0c; stroke: #dca520; stroke-opacity: 0.82; stroke-width: 1.25; }
-    .boundary { fill: #0e2226; stroke: #4ec6c2; stroke-opacity: 0.52; stroke-width: 1.1; }
-    .box-stitch { fill: none; stroke: #c2a874; stroke-opacity: 0.24; stroke-width: 0.7; stroke-dasharray: 3 3; stroke-linecap: round; }
-    text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .caption { font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; font-weight: 700; fill: #c8b99b; font-size: 12.5px; letter-spacing: 2px; }
-    .heading { font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #faf8f2; font-size: 24px; font-weight: 700; }
-    .name { font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #faf8f2; font-size: 22px; font-weight: 700; }
-    .body { fill: #c2ceda; font-size: 13.5px; }
-    .role { fill: #4ec6c2; font-size: 16px; font-weight: 600; }
-    .contract-title { font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #eadbb9; font-size: 21px; font-weight: 700; }
-    .contract-body { fill: #e3cc99; font-size: 14.5px; }
+    .panel { fill: #0d1117; stroke: #30363d; }
+    .coordinator { fill: #172333; stroke: #536071; }
+    .owner { fill: #131c27; stroke: #536071; }
+    .contract { fill: #302409; stroke: #b68a2c; }
+    .boundary { fill: #172023; stroke: #467370; }
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .caption { fill: #9da7b3; font-size: 14px; letter-spacing: 1.4px; }
+    .heading { fill: #e6edf3; font-size: 25px; font-weight: 600; }
+    .name { fill: #e6edf3; font-size: 23px; font-weight: 600; }
+    .body { fill: #b9c3cf; font-size: 14px; }
+    .role { fill: #5eead4; font-size: 17px; font-weight: 600; }
+    .contract-title { fill: #fbbf24; font-size: 22px; font-weight: 600; }
+    .contract-body { fill: #f4d48d; font-size: 15px; }
     .request, .result { fill: none; stroke-width: 2.5px; }
-    .request { stroke: #e8b84b; } .request-head { fill: #e8b84b; }
-    .result { stroke: #4ec6c2; } .result-head { fill: #4ec6c2; }
-    .folio-welt { fill: url(#locWeltL); stroke: #8d764c; stroke-opacity: 0.44; }
-      .folio-well { fill: url(#locWellL); stroke: #cbbda0; stroke-opacity: 0.75; }
-      .folio-groove { stroke: #9d865d; stroke-opacity: 0.16; }
-      .folio-stitch-sh { stroke: #6a5533; stroke-opacity: 0.24; }
-      .folio-stitch { stroke: #a58449; stroke-opacity: 0.52; }
-      .folio-highlight { stroke: #ffffff; stroke-opacity: 0.80; }
-      .silk-stroke { stroke: #1f3f60; stroke-opacity: 0.065; }
-      .silk-dot { fill: #1f3f60; fill-opacity: 0.075; }
-      .crown-dark { display: none; }
-      .crown-light { display: inline; }
-      .reg-diamond { fill: #8a5e00; }
-      .coordinator { fill: #f1ece0; stroke: #8d764c; stroke-opacity: 0.7; }
-      .owner { fill: #fbf9f3; stroke: #a89674; stroke-opacity: 0.78; }
-      .contract { fill: #f6eedb; stroke: #965c18; stroke-opacity: 0.85; }
-      .boundary { fill: #edf5f4; stroke: #1f6968; stroke-opacity: 0.65; }
-      .box-stitch { stroke: #9c7e47; stroke-opacity: 0.34; }
-      .caption { fill: #8a5e00; }
-      .heading, .name { fill: #233446; }
-      .body { fill: #3b4c5e; }
-      .role { fill: #195554; }
-      .contract-title { fill: #8a500b; }
-      .contract-body { fill: #6e4512; }
-      .request { stroke: #965c18; } .request-head { fill: #965c18; }
-      .result { stroke: #195554; } .result-head { fill: #195554; }
+    .request { stroke: #fbbf24; } .request-head { fill: #fbbf24; }
+    .result { stroke: #5eead4; } .result-head { fill: #5eead4; }
+    .panel { fill: #ffffff; stroke: #d0d7de; }
+      .coordinator { fill: #f0f4f8; stroke: #8a9bab; }
+      .owner { fill: #f5f8fa; stroke: #a8b8c7; }
+      .contract { fill: #fff7e5; stroke: #b68a2c; }
+      .boundary { fill: #eff8f6; stroke: #8aafaa; }
+      .caption { fill: #57606a; }
+      .heading, .name { fill: #17324d; }
+      .body { fill: #435365; }
+      .role { fill: #0f766e; }
+      .contract-title { fill: #8a4b08; }
+      .contract-body { fill: #795015; }
+      .request { stroke: #9a5a00; } .request-head { fill: #9a5a00; }
+      .result { stroke: #0f766e; } .result-head { fill: #0f766e; }
     @media (prefers-reduced-motion: reduce) { animate { display: none; } }
   </style>
-  <rect x="0.5" y="0.5" width="999" height="689" rx="18" class="folio-welt"/>
-    <line x1="18.5" y1="1.5" x2="981.5" y2="1.5" class="folio-highlight"/>
-    <rect x="3.5" y="3.5" width="993" height="683" rx="15" class="folio-groove"/>
-    <rect x="3.8" y="4" width="993" height="683" rx="15" class="folio-stitch-sh"/>
-    <rect x="3.5" y="3.5" width="993" height="683" rx="15" class="folio-stitch"/>
-    <rect x="6.5" y="6.5" width="987" height="677" rx="12" class="folio-well"/>
-    <rect x="6.5" y="6.5" width="987" height="677" rx="12" fill="url(#locMina)"/>
-    <path d="M36.5 0.5 L220.28 -0.7 L779.72 -0.7 L963.5 0.5 L779.72 1.7 L220.28 1.7 Z" class="crown-dark" fill="url(#locCrownD)"/>
-    <path d="M36.5 0.5 L220.28 -0.7 L779.72 -0.7 L963.5 0.5 L779.72 1.7 L220.28 1.7 Z" class="crown-light" fill="url(#locCrownL)"/>
-    <path d="M36.5 689.5 L220.28 688.48 L779.72 688.48 L963.5 689.5 L779.72 690.52 L220.28 690.52 Z" class="crown-dark" fill="url(#locCrownD)"/>
-    <path d="M36.5 689.5 L220.28 688.48 L779.72 688.48 L963.5 689.5 L779.72 690.52 L220.28 690.52 Z" class="crown-light" fill="url(#locCrownL)"/>
-  <polygon points="34,30 38,34 34,38 30,34" class="reg-diamond"/>
-  <text x="46" y="39" class="caption" text-anchor="start">LOCAL V1 REFERENCE // FOUR OWNERS</text>
-  <text x="968" y="39" class="caption" text-anchor="end">PRIVATE PIPES // EXACT OUTCOMES</text>
-  <rect x="26" y="64" width="948" height="98" rx="12" class="coordinator"/>
-  <rect x="30" y="68" width="940" height="90" rx="9" class="box-stitch"/>
-  <text x="48" y="102" class="heading" text-anchor="start">Engram experiment coordinator</text>
-  <text x="48" y="136" class="body" text-anchor="start">Freeze the plan. Order one step. Retain outcomes. Close evidence.</text>
+  <rect x=".5" y=".5" width="999" height="689" rx="18" class="panel"/>
+  <text x="28" y="37" class="caption" text-anchor="start">LOCAL V1 REFERENCE // FOUR OWNERS</text>
+  <text x="972" y="37" class="caption" text-anchor="end">PRIVATE PIPES // EXACT OUTCOMES</text>
+  <rect x="24" y="64" width="952" height="98" rx="12" class="coordinator"/>
+  <text x="46" y="101" class="heading" text-anchor="start">Engram experiment coordinator</text>
+  <text x="46" y="135" class="body" text-anchor="start">Freeze the plan. Order one step. Retain outcomes. Close evidence.</text>
   <g data-owner="engram">
-      <path d="M 125 164 V 332" class="request"/>
-      <path d="M 143 339 V 173" class="result"/>
+      <path d="M 125 161 V 332" class="request"/>
+      <path d="M 143 339 V 170" class="result"/>
       <polygon points="119,328 131,328 125,339" class="request-head"/>
-      <polygon points="137,177 149,177 143,166" class="result-head"/>
-      <rect x="26" y="344" width="218" height="150" rx="12" class="owner"/>
-      <rect x="30" y="348" width="210" height="142" rx="9" class="box-stitch"/>
-      <text x="42" y="377" class="name" text-anchor="start">Engram</text>
-      <text x="42" y="403" class="role" text-anchor="start">Neural owner</text>
-      <text x="42" y="433" class="body" text-anchor="start">Persistent network</text>
-<text x="42" y="456" class="body" text-anchor="start">Private neural state</text>
-<text x="42" y="479" class="body" text-anchor="start">Exact readout interval</text>
+      <polygon points="137,174 149,174 143,163" class="result-head"/>
+      <rect x="24" y="344" width="220" height="150" rx="12" class="owner"/>
+      <text x="40" y="377" class="name" text-anchor="start">Engram</text>
+      <text x="40" y="403" class="role" text-anchor="start">Neural owner</text>
+      <text x="40" y="433" class="body" text-anchor="start">Persistent network</text>
+<text x="40" y="456" class="body" text-anchor="start">Private neural state</text>
+<text x="40" y="479" class="body" text-anchor="start">Exact readout interval</text>
     </g>
 <g data-owner="crebain">
-      <path d="M 367 164 V 332" class="request"/>
-      <path d="M 385 339 V 173" class="result"/>
-      <polygon points="361,328 373,328 367,339" class="request-head"/>
-      <polygon points="379,177 391,177 385,166" class="result-head"/>
-      <rect x="268" y="344" width="218" height="150" rx="12" class="owner"/>
-      <rect x="272" y="348" width="210" height="142" rx="9" class="box-stitch"/>
+      <path d="M 369 161 V 332" class="request"/>
+      <path d="M 387 339 V 170" class="result"/>
+      <polygon points="363,328 375,328 369,339" class="request-head"/>
+      <polygon points="381,174 393,174 387,163" class="result-head"/>
+      <rect x="268" y="344" width="220" height="150" rx="12" class="owner"/>
       <text x="284" y="377" class="name" text-anchor="start">CREBAIN</text>
       <text x="284" y="403" class="role" text-anchor="start">Body owner</text>
       <text x="284" y="433" class="body" text-anchor="start">Simulation + fusion</text>
@@ -148,40 +64,36 @@
 <text x="284" y="479" class="body" text-anchor="start">Applied acceleration</text>
     </g>
 <g data-owner="prisoma">
-      <path d="M 609 164 V 332" class="request"/>
-      <path d="M 627 339 V 173" class="result"/>
-      <polygon points="603,328 615,328 609,339" class="request-head"/>
-      <polygon points="621,177 633,177 627,166" class="result-head"/>
-      <rect x="510" y="344" width="218" height="150" rx="12" class="owner"/>
-      <rect x="514" y="348" width="210" height="142" rx="9" class="box-stitch"/>
-      <text x="526" y="377" class="name" text-anchor="start">Prisoma</text>
-      <text x="526" y="403" class="role" text-anchor="start">Capture owner</text>
-      <text x="526" y="433" class="body" text-anchor="start">Reserve before steps</text>
-<text x="526" y="456" class="body" text-anchor="start">Join exact step pairs</text>
-<text x="526" y="479" class="body" text-anchor="start">Check terminal record</text>
+      <path d="M 613 161 V 332" class="request"/>
+      <path d="M 631 339 V 170" class="result"/>
+      <polygon points="607,328 619,328 613,339" class="request-head"/>
+      <polygon points="625,174 637,174 631,163" class="result-head"/>
+      <rect x="512" y="344" width="220" height="150" rx="12" class="owner"/>
+      <text x="528" y="377" class="name" text-anchor="start">Prisoma</text>
+      <text x="528" y="403" class="role" text-anchor="start">Capture owner</text>
+      <text x="528" y="433" class="body" text-anchor="start">Reserve before steps</text>
+<text x="528" y="456" class="body" text-anchor="start">Join exact step pairs</text>
+<text x="528" y="479" class="body" text-anchor="start">Check terminal record</text>
     </g>
 <g data-owner="galadriel">
-      <path d="M 851 164 V 332" class="request"/>
-      <path d="M 869 339 V 173" class="result"/>
-      <polygon points="845,328 857,328 851,339" class="request-head"/>
-      <polygon points="863,177 875,177 869,166" class="result-head"/>
-      <rect x="752" y="344" width="218" height="150" rx="12" class="owner"/>
-      <rect x="756" y="348" width="210" height="142" rx="9" class="box-stitch"/>
-      <text x="768" y="377" class="name" text-anchor="start">Galadriel</text>
-      <text x="768" y="403" class="role" text-anchor="start">Optional monitor</text>
-      <text x="768" y="433" class="body" text-anchor="start">Sensor consistency</text>
-<text x="768" y="456" class="body" text-anchor="start">Advisory output</text>
-<text x="768" y="479" class="body" text-anchor="start">Explicit insufficiency</text>
+      <path d="M 857 161 V 332" class="request"/>
+      <path d="M 875 339 V 170" class="result"/>
+      <polygon points="851,328 863,328 857,339" class="request-head"/>
+      <polygon points="869,174 881,174 875,163" class="result-head"/>
+      <rect x="756" y="344" width="220" height="150" rx="12" class="owner"/>
+      <text x="772" y="377" class="name" text-anchor="start">Galadriel</text>
+      <text x="772" y="403" class="role" text-anchor="start">Optional monitor</text>
+      <text x="772" y="433" class="body" text-anchor="start">Sensor consistency</text>
+<text x="772" y="456" class="body" text-anchor="start">Advisory output</text>
+<text x="772" y="479" class="body" text-anchor="start">Explicit insufficiency</text>
     </g>
-  <rect x="26" y="219" width="948" height="73" rx="10" class="contract"/>
-  <rect x="30" y="223" width="940" height="65" rx="7.5" class="box-stitch"/>
-  <text x="500" y="250" class="contract-title" text-anchor="middle">NCP is the contract on each separate channel.</text>
-  <text x="500" y="279" class="contract-body" text-anchor="middle">Request / exact result / digest-bound acknowledgement</text>
+  <rect x="24" y="219" width="952" height="73" rx="10" class="contract"/>
+  <text x="500" y="249" class="contract-title" text-anchor="middle">NCP is the contract on each separate channel.</text>
+  <text x="500" y="278" class="contract-body" text-anchor="middle">Request / exact result / digest-bound acknowledgement</text>
   <text x="500" y="518" class="body" text-anchor="middle">Results return records. Capture and monitoring never send commands.</text>
-  <rect x="26" y="540" width="948" height="122" rx="12" class="boundary"/>
-  <rect x="30" y="544" width="940" height="114" rx="9" class="box-stitch"/>
-  <text x="48" y="569" class="body" text-anchor="start">Galadriel compares sensor modalities and reports insufficient evidence.</text>
-  <text x="48" y="596" class="body" text-anchor="start">Haldir publishes the commands it authorizes through its own NCP interface.</text>
-  <text x="48" y="623" class="body" text-anchor="start">This composition runs in local simulation.</text>
-  <text x="48" y="649" class="body" text-anchor="start">Each program keeps its own process and state.</text>
-</svg>
+  <rect x="24" y="540" width="952" height="124" rx="12" class="boundary"/>
+  <text x="46" y="569" class="body" text-anchor="start">Galadriel compares sensor modalities and reports insufficient evidence.</text>
+  <text x="46" y="596" class="body" text-anchor="start">Haldir publishes the commands it authorizes through its own NCP interface.</text>
+  <text x="46" y="623" class="body" text-anchor="start">This composition runs in local simulation.</text>
+  <text x="46" y="649" class="body" text-anchor="start">Each program keeps its own process and state.</text>
+  </svg>

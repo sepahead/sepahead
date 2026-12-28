@@ -2,43 +2,6 @@
   <title>NCP interfaces and project relationships</title>
   <desc>Local four-program composition Engram coordinates one local experiment and owns the neural state. CREBAIN owns the body and fusion state. Prisoma records the step pairs. Galadriel records the detector output. Each owner exchanges bounded requests and results through its own private process channel. NCP defines the shared contract. The composition runs in local simulation. Haldir publishes the commands it authorizes through its own NCP interface, outside this composition. Capture and monitor results never send commands. Galadriel compares at least two sensor modalities. It reports when the evidence is not sufficient. The Engram source is in the private Paper2Brain repository. The public Engram repository is a placeholder. The map shows protocol interfaces, libraries, tools, and assets. Applications select the components they need. Bounded local experiments can combine Engram, CREBAIN, Prisoma, and Galadriel through the local NCP profile; complete application qualification remains open. Each program owns its state.</desc>
   <defs>
-    <linearGradient id="wgWeltD" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#192c42"/>
-      <stop offset="50%" stop-color="#112032"/>
-      <stop offset="100%" stop-color="#0b1523"/>
-    </linearGradient>
-    <linearGradient id="wgWellD" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0d1826"/>
-      <stop offset="100%" stop-color="#132336"/>
-    </linearGradient>
-    <linearGradient id="wgCrownD" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#947642" stop-opacity="0"/>
-      <stop offset="10%" stop-color="#947642" stop-opacity="0.92"/>
-      <stop offset="33%" stop-color="#947642" stop-opacity="0.95"/>
-      <stop offset="39%" stop-color="#4ec6c2" stop-opacity="0.92"/>
-      <stop offset="61%" stop-color="#4ec6c2" stop-opacity="0.92"/>
-      <stop offset="67%" stop-color="#eadbb9" stop-opacity="0.95"/>
-      <stop offset="90%" stop-color="#eadbb9" stop-opacity="0.90"/>
-      <stop offset="100%" stop-color="#eadbb9" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="wgCrownL" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8a5e00" stop-opacity="0"/>
-      <stop offset="10%" stop-color="#8a5e00" stop-opacity="0.88"/>
-      <stop offset="33%" stop-color="#8a5e00" stop-opacity="0.92"/>
-      <stop offset="39%" stop-color="#1f6968" stop-opacity="0.90"/>
-      <stop offset="61%" stop-color="#1f6968" stop-opacity="0.90"/>
-      <stop offset="67%" stop-color="#dca520" stop-opacity="0.92"/>
-      <stop offset="90%" stop-color="#dca520" stop-opacity="0.86"/>
-      <stop offset="100%" stop-color="#dca520" stop-opacity="0"/>
-    </linearGradient>
-    <pattern id="wgMina" width="24" height="16.8" patternUnits="userSpaceOnUse">
-      <path d="M0 0 C5.3 0.1 6.1 7.5 12 8.4 C17.9 9.3 18.7 16.7 24 16.8 M0 16.8 C5.3 16.7 6.1 9.3 12 8.4 C17.9 7.5 18.7 0.1 24 0" fill="none" class="silk-stroke" stroke-width="0.55" stroke-linecap="round"/>
-      <path d="M12 5.16 C12.36 6.32 13.44 6.76 14.44 6.1 C13.96 7.22 14.44 8.08 15.44 8.4 C14.44 8.72 13.96 9.58 14.44 10.7 C13.44 10.04 12.36 10.48 12 11.64 C11.64 10.48 10.56 10.04 9.56 10.7 C10.04 9.58 9.56 8.72 8.56 8.4 C9.56 8.08 10.04 7.22 9.56 6.1 C10.56 6.76 11.64 6.32 12 5.16 Z" fill="none" class="silk-stroke" stroke-width="0.55" stroke-linejoin="round"/>
-      <circle cx="0" cy="0" r="1.05" class="silk-dot"/>
-      <circle cx="24" cy="0" r="1.05" class="silk-dot"/>
-      <circle cx="0" cy="16.8" r="1.05" class="silk-dot"/>
-      <circle cx="24" cy="16.8" r="1.05" class="silk-dot"/>
-    </pattern>
     <radialGradient id="hubGrad" cx="50%" cy="42%" r="65%">
       <stop offset="0%" stop-color="#06281d"/>
       <stop offset="100%" stop-color="#0a1117"/>
@@ -68,46 +31,35 @@
     </filter>
   </defs>
   <style>
-    .folio-welt { fill: url(#wgWeltD); stroke: #c2a874; stroke-opacity: 0.34; stroke-width: 1; }
-    .folio-well { fill: url(#wgWellD); stroke: #243a52; stroke-opacity: 0.78; stroke-width: 0.85; }
-    .folio-groove { fill: none; stroke: #050b13; stroke-opacity: 0.55; stroke-width: 2.2; }
-    .folio-stitch-sh { fill: none; stroke: #040910; stroke-opacity: 0.52; stroke-width: 0.95; stroke-linecap: round; stroke-dasharray: 3.4 3.2; }
-    .folio-stitch { fill: none; stroke: #c2a874; stroke-opacity: 0.50; stroke-width: 0.78; stroke-linecap: round; stroke-dasharray: 3.4 3.2; }
-    .folio-highlight { fill: none; stroke: #eadbb9; stroke-opacity: 0.14; stroke-width: 0.75; }
-    .silk-stroke { stroke: #c2a874; stroke-opacity: 0.085; }
-    .silk-dot { fill: #eadbb9; fill-opacity: 0.095; }
-    .crown-light { display: none; }
-    .crown-dark { display: inline; }
-    .reg-diamond { fill: #eadbb9; }
-    .cap        { font: 700 11px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #c8b99b; }
-    .boundary-note { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9baab9; }
+    .cap        { font: 400 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; }
+    .boundary-note { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9da7b3; }
     .edge-runtime, .edge-library, .edge-library-head, .edge-environment, .edge-dataset, .edge-contract, .edge-tool { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .edge-clearance { fill: none; stroke: #0d1826; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+    .edge-clearance { fill: none; stroke: #0d1117; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
     .edge-clearance-protocol { stroke-width: 12; }
-    .edge-runtime { stroke: #e8b84b; stroke-width: 2.1; }
-    .edge-runtime-head { fill: #e8b84b; }
-    .edge-library { stroke: #4ec6c2; stroke-width: 2.1; stroke-dasharray: 8 5; }
-    .edge-library-head { stroke: #4ec6c2; stroke-width: 2.1; }
-    .edge-environment { stroke: #d4c3a3; stroke-width: 2.3; stroke-dasharray: 16 7; }
-    .edge-environment-head { fill: #d4c3a3; }
-    .edge-status { font-size: 9.5px; fill: #9baab9; }
-    .edge-dataset { stroke: #899cb0; stroke-width: 1.9; stroke-dasharray: 1 6; }
-    .edge-tool { stroke: #899cb0; stroke-width: 1.9; stroke-dasharray: 6 5; }
-    .edge-supply-head { fill: #899cb0; }
-    .edge-contract { stroke: #e8b84b; stroke-width: 2.1; }
-    .edge-contract-head { fill: #e8b84b; }
-    .edge-label, .legend-label, .legend-key { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #faf8f2; letter-spacing: 0 !important; text-transform: none !important; }
-    .legend-key { font-size: 10.5px; fill: #9baab9; }
+    .edge-runtime { stroke: #fbbf24; stroke-width: 2.1; }
+    .edge-runtime-head { fill: #fbbf24; }
+    .edge-library { stroke: #6ee7b7; stroke-width: 2.1; stroke-dasharray: 8 5; }
+    .edge-library-head { stroke: #6ee7b7; stroke-width: 2.1; }
+    .edge-environment { stroke: #d1c0a2; stroke-width: 2.3; stroke-dasharray: 16 7; }
+    .edge-environment-head { fill: #d1c0a2; }
+    .edge-status { font-size: 9.5px; fill: #9da7b3; }
+    .edge-dataset { stroke: #8291a6; stroke-width: 1.9; stroke-dasharray: 1 6; }
+    .edge-tool { stroke: #8291a6; stroke-width: 1.9; stroke-dasharray: 6 5; }
+    .edge-supply-head { fill: #8291a6; }
+    .edge-contract { stroke: #fbbf24; stroke-width: 2.1; }
+    .edge-contract-head { fill: #fbbf24; }
+    .edge-label, .legend-label, .legend-key { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c9d1d9; letter-spacing: 0 !important; text-transform: none !important; }
+    .legend-key { font-size: 10.5px; fill: #9da7b3; }
     .edge-label { stroke-width: 5px !important; }
     .edge-label-environment { font-size: 10.5px; }
-    .edge-label-protocol { fill: #eadbb9; }
-    .edge-label-library { fill: #9ae5e2; }
-    .edge-label-dataset, .edge-label-tool { fill: #9baab9; font-size: 10.5px; }
-    .edge-label-contract { fill: #eadbb9; }
+    .edge-label-protocol { fill: #fcd34d; }
+    .edge-label-library { fill: #a7f3d0; }
+    .edge-label-dataset, .edge-label-tool { fill: #9da7b3; font-size: 10.5px; }
+    .edge-label-contract { fill: #fcd34d; }
     .legend-label { font-size: 13px; }
-    .scope-box { fill: none; stroke: #899cb0; stroke-width: 1; stroke-dasharray: 5 5; }
-    .chip       { fill: #0d1826; stroke-width: 1.5; }
-    .chip-label { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #faf8f2; }
+    .scope-box { fill: none; stroke: #8291a6; stroke-width: 1; stroke-dasharray: 5 5; }
+    .chip       { fill: #0d1117; stroke-width: 1.5; }
+    .chip-label { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c9d1d9; }
     .hub-fill   { fill: url(#hubGrad); }
     .hub-ring   { fill: none; stroke: url(#hubBezel); stroke-width: 2.2; }
     .hub-glow   { fill: none; stroke: #34d399; stroke-width: 6; stroke-opacity: 0.18; filter: url(#soft); }
@@ -204,7 +156,7 @@
     .mw-ring      { fill: none; stroke: url(#mwBezel); stroke-width: 2.2; }
     .mw-groove    { fill: none; stroke: #05070b; stroke-opacity: 0.5; stroke-width: 1; }
     .mw-hairline  { fill: none; stroke: #2b333d; stroke-opacity: 0.55; stroke-width: 1; }
-    .gal-label  { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #e5ba48; }
+    .gal-label  { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #ef4444; }
     .haldir-label    { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #2dd4bf; }
     .cba-label       { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #93c5fd; }
     .cba-glow        { fill: none; stroke: #7dd3fc; stroke-width: 3.5; stroke-opacity: 0.22; filter: url(#soft); stroke-linejoin: round; }
@@ -253,28 +205,17 @@
     .rfa-record      { fill: #17070c; fill-opacity: 0.94; stroke: #fda4af; stroke-width: 0.8; stroke-opacity: 0.62; }
     .rfa-sample      { fill: none; stroke: #ffe4e6; stroke-width: 0.75; stroke-opacity: 0.88; stroke-linecap: round; stroke-linejoin: round; }
     .rfa-focus       { fill: none; stroke: #fff1f2; stroke-width: 1.05; stroke-linecap: round; filter: url(#edgeGlow); }
-    .wg-rule    { stroke: #c2a874; stroke-width: 0.9; stroke-opacity: 0.36; stroke-dasharray: 3.2 3.2; stroke-linecap: round; }
-    .wg-bracket { fill: none; stroke: #c2a874; stroke-width: 1.55; stroke-linecap: round; stroke-opacity: 0.82; }
-    text { paint-order: stroke; stroke: #0d1826; stroke-width: 2.6; stroke-linejoin: round; text-transform: uppercase; letter-spacing: 2.5px; }
-
+    .wg-rule    { stroke: #30363d; stroke-width: 1; stroke-opacity: 0.55; }
+    .wg-bracket { fill: none; stroke: #fbbf24; stroke-width: 1.5; stroke-linecap: round; stroke-opacity: 0.85; }
+    .panel      { fill: #ffffff; fill-opacity: 0.022; stroke: #ffffff; stroke-opacity: 0.07; }
+    text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; text-transform: uppercase; letter-spacing: 2.5px; }
     @media (prefers-reduced-motion: reduce) {
       animate, animateMotion, animateTransform { display: none; }
     }
   </style>
 
-  <rect x="0.5" y="0.5" width="859" height="1024" rx="16" class="folio-welt"/>
-    <line x1="16.5" y1="1.5" x2="843.5" y2="1.5" class="folio-highlight"/>
-    <rect x="3.5" y="3.5" width="853" height="1018" rx="13" class="folio-groove"/>
-    <rect x="3.8" y="4" width="853" height="1018" rx="13" class="folio-stitch-sh"/>
-    <rect x="3.5" y="3.5" width="853" height="1018" rx="13" class="folio-stitch"/>
-    <rect x="6.5" y="6.5" width="847" height="1012" rx="10" class="folio-well"/>
-    <rect x="6.5" y="6.5" width="847" height="1012" rx="10" fill="url(#wgMina)"/>
-    <path d="M34.5 0.5 L189.48 -0.7 L670.52 -0.7 L825.5 0.5 L670.52 1.7 L189.48 1.7 Z" class="crown-dark" fill="url(#wgCrownD)"/>
-    <path d="M34.5 0.5 L189.48 -0.7 L670.52 -0.7 L825.5 0.5 L670.52 1.7 L189.48 1.7 Z" class="crown-light" fill="url(#wgCrownL)"/>
-    <path d="M34.5 1024.5 L189.48 1023.48 L670.52 1023.48 L825.5 1024.5 L670.52 1025.52 L189.48 1025.52 Z" class="crown-dark" fill="url(#wgCrownD)"/>
-    <path d="M34.5 1024.5 L189.48 1023.48 L670.52 1023.48 L825.5 1024.5 L670.52 1025.52 L189.48 1025.52 Z" class="crown-light" fill="url(#wgCrownL)"/>
-  <polygon points="32,32.4 35.6,36 32,39.6 28.4,36" class="reg-diamond"/>
-  <text x="44" y="40" class="cap">THE&#160;SYSTEM&#160;//&#160;HOW&#160;THE&#160;WORK&#160;CONNECTS</text>
+  <rect x="0.5" y="0.5" width="859" height="1024" rx="16" class="panel"/>
+  <text x="40" y="40" class="cap">THE&#160;SYSTEM&#160;//&#160;HOW&#160;THE&#160;WORK&#160;CONNECTS</text>
   <text x="820" y="40" text-anchor="end" class="cap">INTERFACES&#160;//&#160;DEPENDENCIES</text>
   <line x1="40" y1="760" x2="820" y2="760" class="wg-rule"/>
   <text x="40" y="787" class="cap">CONNECTION TYPES</text>
@@ -1620,9 +1561,10 @@
 <text x="327" y="596" transform="rotate(-33 327 596)" text-anchor="middle" class="edge-label edge-label-tool">Perception models</text></g>
   </g>
   <g class="frame">
-    <path d="M 39 14 H 28 A 14 14 0 0 0 14 28 V 39" class="wg-bracket"/>
-    <path d="M 821 14 H 832 A 14 14 0 0 1 846 28 V 39" class="wg-bracket"/>
-    <path d="M 846 986 V 997 A 14 14 0 0 1 832 1011 H 821" class="wg-bracket"/>
-    <path d="M 39 1011 H 28 A 14 14 0 0 1 14 997 V 986" class="wg-bracket"/>
+    <line x1="27" y1="11" x2="833" y2="11" class="wg-rule"/>
+    <path d="M 37 11 H 27 A 16 16 0 0 0 11 27 V 37" class="wg-bracket"/>
+    <path d="M 823 11 H 833 A 16 16 0 0 1 849 27 V 37" class="wg-bracket"/>
+    <path d="M 849 988 V 998 A 16 16 0 0 1 833 1014 H 823" class="wg-bracket"/>
+    <path d="M 37 1014 H 27 A 16 16 0 0 1 11 998 V 988" class="wg-bracket"/>
   </g>
 </svg>

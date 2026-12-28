@@ -1,36 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 48" width="860" height="48" role="img" aria-label="The toolbox">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 52" width="860" height="52" role="img" aria-label="The toolbox">
   <title>The toolbox</title>
   <style>
-    .reg-diamond { fill: #eadbb9; }
-    .idx    { font: 700 10.5px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #c2a874; letter-spacing: 1.6px; }
-    .label  { font: 700 15.5px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #faf8f2; letter-spacing: 3.4px; }
-    .cap    { font: 600 9.2px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #9baab9; letter-spacing: 1.3px; }
-    .blade-bronze { fill: #947642; opacity: 0.90; }
-    .blade-teal   { fill: #4ec6c2; opacity: 0.78; }
-    .blade-gold   { fill: #eadbb9; opacity: 0.86; }
-    .blade-stitch { stroke: #0d1826; stroke-opacity: 0.42; stroke-width: 0.65; stroke-dasharray: 2.2 2.4; stroke-linecap: round; }
-    text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.2; stroke-linejoin: round; }
-
+    .idx    { font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #fbbf24; letter-spacing: 1px; }
+    .prompt { font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; }
+    .caret  { fill: #fbbf24; }
+    .label  { font: 700 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c9d1d9; letter-spacing: 4px; }
+    .cap    { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; letter-spacing: 2px; }
+    .spine  { stroke: #fbbf24; stroke-width: 4; stroke-linecap: round; }
+    .rule   { stroke: #30363d; stroke-width: 1; }
+    .cursor { fill: #fbbf24; animation: curblink 1s steps(1) 0.6s infinite; }
+    @keyframes curblink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+    text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
+    @media (prefers-reduced-motion: reduce) {
+      animate { display: none; }
+      .cursor { animation: none; visibility: hidden; }
+    }
   </style>
-  <text x="6" y="28" class="idx">03</text>
-  <g class="triple-blade">
-    <path d="M36.9 20 H329 L328.1 21.8 H36 Z" class="blade-bronze"/>
-    <line x1="39" y1="20.9" x2="326" y2="20.9" class="blade-stitch"/>
-    <path d="M41.78 23.22 H329 L328.22 24.78 H41 Z" class="blade-teal"/>
-    <line x1="44" y1="24" x2="326" y2="24" class="blade-stitch"/>
-    <path d="M46.82 26.28 H329 L328.18 27.92 H46 Z" class="blade-gold"/>
-    <line x1="49" y1="27.1" x2="326" y2="27.1" class="blade-stitch"/>
-  </g>
-  <polygon points="343,20.4 346.6,24 343,27.6 339.4,24" class="reg-diamond"/>
-  <text x="430" y="29.5" text-anchor="middle" class="label">THE TOOLBOX</text>
-  <polygon points="517,20.4 520.6,24 517,27.6 513.4,24" class="reg-diamond"/>
-  <g class="triple-blade">
-    <path d="M531.9 20 H790 L789.1 21.8 H531 Z" class="blade-bronze"/>
-    <line x1="534" y1="20.9" x2="787" y2="20.9" class="blade-stitch"/>
-    <path d="M531.78 23.22 H785 L784.22 24.78 H531 Z" class="blade-teal"/>
-    <line x1="534" y1="24" x2="782" y2="24" class="blade-stitch"/>
-    <path d="M531.82 26.28 H780 L779.18 27.92 H531 Z" class="blade-gold"/>
-    <line x1="534" y1="27.1" x2="777" y2="27.1" class="blade-stitch"/>
-  </g>
-  <text x="856" y="28" text-anchor="end" class="cap">4 STACKS</text>
+  <path d="M4 13 V39" class="spine"/>
+  <text x="22" y="33" class="idx">03</text>
+  <text x="50" y="33" class="prompt">~/sep <tspan class="caret">&#10095;</tspan></text>
+  <text x="132" y="33" class="label" textLength="132" lengthAdjust="spacingAndGlyphs">THE TOOLBOX</text>
+  <text x="856" y="33" text-anchor="end" class="cap"># 4 stacks</text>
+  <line x1="132" y1="42.5" x2="856" y2="42.5" class="rule"/>
+  <rect x="274" y="22" width="9" height="14" rx="1" class="cursor"/>
 </svg>

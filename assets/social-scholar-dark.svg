@@ -1,25 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 58 48" width="58" height="48" role="img" aria-label="Google Scholar — Sepehr Mahmoudian">
   <title>Google Scholar — Sepehr Mahmoudian</title>
   <defs>
-    <linearGradient id="pillBgD" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#17283d"/>
-      <stop offset="100%" stop-color="#0d1826"/>
-    </linearGradient>
+    <radialGradient id="wash" cx="0%" cy="50%" r="120%">
+      <stop offset="0" stop-color="#6c9bf0" stop-opacity="0.18"/>
+      <stop offset="62%" stop-color="#6c9bf0" stop-opacity="0"/>
+    </radialGradient>
   </defs>
   <style>
-    .pill   { fill: url(#pillBgD); stroke: #c2a874; stroke-opacity: 0.42; stroke-width: 1; }
-    .stitch { fill: none; stroke: #c2a874; stroke-opacity: 0.34; stroke-width: 0.7; stroke-linecap: round; stroke-dasharray: 2.8 2.8; }
-    .seat   { fill: #0d1826; stroke: #c2a874; stroke-opacity: 0.56; stroke-width: 1; }
-    .seat-in{ fill: #6c9bf0; fill-opacity: 0.14; stroke: #6c9bf0; stroke-opacity: 0.55; stroke-width: 0.7; }
-    .glyph  { fill: #6c9bf0; }
-    .name   { font: 600 13.5px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #faf8f2; letter-spacing: 0.35px; }
-    text { paint-order: stroke; stroke: #0d1826; stroke-width: 2.0; stroke-linejoin: round; }
+    .pill  { fill: #ffffff; fill-opacity: 0.022; stroke: #ffffff; stroke-opacity: 0.07; stroke-width: 1; }
+    .seat  { fill: #6c9bf0; fill-opacity: 0.14; stroke: #6c9bf0; stroke-opacity: 0.85; stroke-width: 1.4; }
+    .glyph { fill: #6c9bf0; }
+    .name  { font: 700 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c9d1d9; letter-spacing: 0.5px; }
+    text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
   </style>
   <g class="badge-group">
-    <rect x="1.5" y="0.5" width="55" height="47" rx="13" class="pill"/>
-    <rect x="4.5" y="3.5" width="49.0" height="41.0" rx="10" class="stitch"/>
-    <rect x="13" y="8" width="32" height="32" rx="9" class="seat"/>
-    <rect x="14.6" y="9.6" width="28.8" height="28.8" rx="7.5" class="seat-in"/>
-    <g transform="translate(19.5 14.5) scale(0.7917)" class="glyph"><path fill-rule="evenodd" d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></g>
+    <rect x="1.5" y="0.5" width="55" height="47" rx="14" class="pill"/>
+    <rect x="1.5" y="0.5" width="55" height="47" rx="14" fill="url(#wash)" class="wash"/>
+    <rect x="12" y="7" width="34" height="34" rx="10" class="seat"/>
+    <g transform="translate(19 14) scale(0.8333)" class="glyph"><path fill-rule="evenodd" d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></g>
   </g>
 </svg>

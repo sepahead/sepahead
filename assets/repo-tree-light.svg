@@ -1,171 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 258" width="860" height="258" role="img" aria-label="More repositories: an architectural ledger of 5 public repositories under sepahead. brojapid-activationfunctions (4 stars): Standalone target-correct BROJA-PID analysis of binary contextual neural activation functions (v2.0.0, sole author Sepehr Mahmoudian, Zenodo doi:10.5281/zenodo.25132267). mahmoudian-2020-rescience (forked by 2): ReScience C info-theoretic transfer-function analysis. nest-simulator: NEST simulator fork with original contributions. relief-atlas: Manifest-driven local/cloud synthetic 3D data generation pipeline (10,079 planned items) for disaster-relief meshes and Gaussian splats. silmaril-vision-studio: computer-vision studio and testbed.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 258" width="860" height="258" role="img" aria-label="More repositories: a directory tree of 5 public repos under sepahead. brojapid-activationfunctions (4 stars): Standalone target-correct BROJA-PID analysis of binary contextual neural activation functions (v2.0.0, sole author Sepehr Mahmoudian, Zenodo doi:10.5281/zenodo.25132267). mahmoudian-2020-rescience (forked by 2): ReScience C info-theoretic transfer-function analysis. nest-simulator: NEST simulator fork with original contributions. relief-atlas: Manifest-driven local/cloud synthetic 3D data generation pipeline (10,079 planned items) for disaster-relief meshes and Gaussian splats. silmaril-vision-studio: computer-vision studio and testbed.">
   <title>More repositories</title>
-  <defs>
-    <linearGradient id="rtWeltD" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#192c42"/>
-      <stop offset="50%" stop-color="#112032"/>
-      <stop offset="100%" stop-color="#0b1523"/>
-    </linearGradient>
-    <linearGradient id="rtWellD" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0d1826"/>
-      <stop offset="100%" stop-color="#132336"/>
-    </linearGradient>
-    <linearGradient id="rtWeltL" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f6f1e4"/>
-      <stop offset="55%" stop-color="#efe6d3"/>
-      <stop offset="100%" stop-color="#e5d9c0"/>
-    </linearGradient>
-    <linearGradient id="rtWellL" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#fdfcf8"/>
-      <stop offset="100%" stop-color="#f6f1e5"/>
-    </linearGradient>
-    <linearGradient id="rtCrownD" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#947642" stop-opacity="0"/>
-      <stop offset="10%" stop-color="#947642" stop-opacity="0.92"/>
-      <stop offset="33%" stop-color="#947642" stop-opacity="0.95"/>
-      <stop offset="39%" stop-color="#4ec6c2" stop-opacity="0.92"/>
-      <stop offset="61%" stop-color="#4ec6c2" stop-opacity="0.92"/>
-      <stop offset="67%" stop-color="#eadbb9" stop-opacity="0.95"/>
-      <stop offset="90%" stop-color="#eadbb9" stop-opacity="0.90"/>
-      <stop offset="100%" stop-color="#eadbb9" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="rtCrownL" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8a5e00" stop-opacity="0"/>
-      <stop offset="10%" stop-color="#8a5e00" stop-opacity="0.88"/>
-      <stop offset="33%" stop-color="#8a5e00" stop-opacity="0.92"/>
-      <stop offset="39%" stop-color="#1f6968" stop-opacity="0.90"/>
-      <stop offset="61%" stop-color="#1f6968" stop-opacity="0.90"/>
-      <stop offset="67%" stop-color="#dca520" stop-opacity="0.92"/>
-      <stop offset="90%" stop-color="#dca520" stop-opacity="0.86"/>
-      <stop offset="100%" stop-color="#dca520" stop-opacity="0"/>
-    </linearGradient>
-    <pattern id="rtMina" width="24" height="16.8" patternUnits="userSpaceOnUse">
-      <path d="M0 0 C5.3 0.1 6.1 7.5 12 8.4 C17.9 9.3 18.7 16.7 24 16.8 M0 16.8 C5.3 16.7 6.1 9.3 12 8.4 C17.9 7.5 18.7 0.1 24 0" fill="none" class="silk-stroke" stroke-width="0.55" stroke-linecap="round"/>
-      <path d="M12 5.16 C12.36 6.32 13.44 6.76 14.44 6.1 C13.96 7.22 14.44 8.08 15.44 8.4 C14.44 8.72 13.96 9.58 14.44 10.7 C13.44 10.04 12.36 10.48 12 11.64 C11.64 10.48 10.56 10.04 9.56 10.7 C10.04 9.58 9.56 8.72 8.56 8.4 C9.56 8.08 10.04 7.22 9.56 6.1 C10.56 6.76 11.64 6.32 12 5.16 Z" fill="none" class="silk-stroke" stroke-width="0.55" stroke-linejoin="round"/>
-      <circle cx="0" cy="0" r="1.05" class="silk-dot"/>
-      <circle cx="24" cy="0" r="1.05" class="silk-dot"/>
-      <circle cx="0" cy="16.8" r="1.05" class="silk-dot"/>
-      <circle cx="24" cy="16.8" r="1.05" class="silk-dot"/>
-    </pattern>
-    <clipPath id="rtWellClip"><rect x="6" y="6" width="848" height="246" rx="10.5"/></clipPath>
-  </defs>
+  <defs><linearGradient id="sweepFwd" gradientUnits="userSpaceOnUse" x1="-120" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#a78bfa" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+      <animate attributeName="x1" from="-120" to="820" dur="3.4s" repeatCount="indefinite"/>
+      <animate attributeName="x2" from="0" to="940" dur="3.4s" repeatCount="indefinite"/>
+    </linearGradient></defs>
   <style>
-    .folio-welt { fill: url(#rtWeltD); stroke: #c2a874; stroke-opacity: 0.34; stroke-width: 1; }
-    .folio-well { fill: url(#rtWellD); stroke: #243a52; stroke-opacity: 0.78; stroke-width: 0.85; }
-    .folio-groove { fill: none; stroke: #050b13; stroke-opacity: 0.55; stroke-width: 2.2; }
-    .folio-stitch-sh { fill: none; stroke: #040910; stroke-opacity: 0.52; stroke-width: 0.95; stroke-linecap: round; stroke-dasharray: 3.4 3.2; }
-    .folio-stitch { fill: none; stroke: #c2a874; stroke-opacity: 0.50; stroke-width: 0.78; stroke-linecap: round; stroke-dasharray: 3.4 3.2; }
-    .folio-highlight { fill: none; stroke: #eadbb9; stroke-opacity: 0.14; stroke-width: 0.75; }
-    .silk-stroke { stroke: #c2a874; stroke-opacity: 0.085; }
-    .silk-dot { fill: #eadbb9; fill-opacity: 0.095; }
-    .crown-light { display: none; }
-    .crown-dark { display: inline; }
-    .hdr-bg { fill: #c2a874; fill-opacity: 0.055; }
-    .hdr-diamond { fill: #eadbb9; }
-    .hdr-title { font: 700 10.2px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #eadbb9; letter-spacing: 2.2px; }
-    .hdr-meta  { font: 600 9.5px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #9baab9; letter-spacing: 1.4px; }
-    .row-alt   { fill: #1b2e43; fill-opacity: 0.36; }
-    .inner-seam-line   { stroke: #c2a874; stroke-opacity: 0.18; stroke-width: 0.65; }
-    .inner-seam-stitch { stroke: #c2a874; stroke-opacity: 0.36; stroke-width: 0.65; stroke-dasharray: 2.4 2.8; stroke-linecap: round; }
-    .row-diamond-gold { fill: #eadbb9; }
-    .row-diamond-teal { fill: #4ec6c2; }
-    .name  { font: 700 13.8px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #faf8f2; letter-spacing: 0.15px; }
-    .col-sep { stroke: #c2a874; stroke-opacity: 0.30; stroke-width: 0.85; }
-    .note  { font: 400 12.6px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #cad5e0; }
-    .badge-pill { fill: #dca520; fill-opacity: 0.13; stroke: #c2a874; stroke-opacity: 0.48; stroke-width: 0.85; }
-    .badge { font: 700 10.5px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #eadbb9; }
-    text { paint-order: stroke; stroke: #0d1826; stroke-width: 1.8; stroke-linejoin: round; }
-    text { stroke: #fcfaf5; }
-
-      .folio-welt { fill: url(#rtWeltL); stroke: #8d764c; stroke-opacity: 0.44; }
-      .folio-well { fill: url(#rtWellL); stroke: #cbbda0; stroke-opacity: 0.75; }
-      .folio-groove { stroke: #9d865d; stroke-opacity: 0.16; }
-      .folio-stitch-sh { stroke: #6a5533; stroke-opacity: 0.24; }
-      .folio-stitch { stroke: #a58449; stroke-opacity: 0.52; }
-      .folio-highlight { stroke: #ffffff; stroke-opacity: 0.80; }
-      .silk-stroke { stroke: #1f3f60; stroke-opacity: 0.065; }
-      .silk-dot { fill: #1f3f60; fill-opacity: 0.075; }
-      .crown-dark { display: none; }
-      .crown-light { display: inline; }
-      .hdr-bg { fill: #916400; fill-opacity: 0.055; }
-      .hdr-diamond { fill: #8a5e00; }
-      .hdr-title { fill: #8a5e00; }
-      .hdr-meta { fill: #51606e; }
-      .row-alt { fill: #f7f3e9; fill-opacity: 0.72; }
-      .inner-seam-line { stroke: #b49a6c; stroke-opacity: 0.28; }
-      .inner-seam-stitch { stroke: #9c7e47; stroke-opacity: 0.44; }
-      .row-diamond-gold { fill: #8a5e00; }
-      .row-diamond-teal { fill: #1f6968; }
-      .name { fill: #175251; }
-      .col-sep { stroke: #1f6968; stroke-opacity: 0.34; }
-      .note { fill: #2c3e50; }
-      .badge-pill { fill: #916400; fill-opacity: 0.075; stroke: #916400; stroke-opacity: 0.40; }
-      .badge { fill: #8a5e00; }
+    .panel { fill: #ffffff; fill-opacity: 0.022; stroke: #ffffff; stroke-opacity: 0.07; }
+    .spine { stroke: #a78bfa; stroke-width: 4; stroke-linecap: round; }
+    .prompt{ font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #a78bfa; }
+    .cmd   { font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c9d1d9; }
+    .arg, .flag { font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; }
+    .val, .root { font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #a78bfa; }
+    .branch{ stroke: #a78bfa; stroke-opacity: 0.55; stroke-width: 1.4; fill: none; stroke-linecap: round; }
+    .name  { font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c9d1d9; }
+    .badge { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #a78bfa; }
+    .note  { font: 400 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; }
+    .rail  { stroke: #30363d; stroke-width: 1; }
+    .flow  { fill: none; stroke: #e2faff; stroke-width: 2.4; stroke-dasharray: 1.5 9; stroke-linecap: round; opacity: 0.9; }
+    .cursor{ fill: #a78bfa; animation: curblink 1s steps(1) infinite; }
+    @keyframes curblink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+    text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
+    text { stroke: #ffffff; }
+      .panel { fill: #0b1f2a; fill-opacity: 0.025; stroke: #0b1f2a; stroke-opacity: 0.08; }
+      .spine, .branch { stroke: #7c3aed; }
+      .prompt, .val, .root, .badge { fill: #7c3aed; }
+      .cursor { fill: #7c3aed; }
+      .cmd, .name { fill: #1f2328; }
+      .arg, .flag, .note { fill: #57606a; }
+      .rail { stroke: #d0d7de; }
+      .flow { stroke: #22d3ee; }
+    @media (prefers-reduced-motion: reduce) {
+      animate { display: none; }
+      .cursor { animation: none; visibility: hidden; }
+      .flow { display: none; }
+    }
   </style>
 
-  <rect x="0.5" y="0.5" width="859" height="257" rx="15" class="folio-welt"/>
-    <line x1="15.5" y1="1.5" x2="844.5" y2="1.5" class="folio-highlight"/>
-    <rect x="3.25" y="3.25" width="853.5" height="251.5" rx="12.25" class="folio-groove"/>
-    <rect x="3.55" y="3.75" width="853.5" height="251.5" rx="12.25" class="folio-stitch-sh"/>
-    <rect x="3.25" y="3.25" width="853.5" height="251.5" rx="12.25" class="folio-stitch"/>
-    <rect x="6" y="6" width="848" height="246" rx="9.5" class="folio-well"/>
-    <rect x="6" y="6" width="848" height="246" rx="9.5" fill="url(#rtMina)"/>
-    <path d="M28.5 0.5 L189.48 -0.6 L670.52 -0.6 L831.5 0.5 L670.52 1.6 L189.48 1.6 Z" class="crown-dark" fill="url(#rtCrownD)"/>
-    <path d="M28.5 0.5 L189.48 -0.6 L670.52 -0.6 L831.5 0.5 L670.52 1.6 L189.48 1.6 Z" class="crown-light" fill="url(#rtCrownL)"/>
-    <path d="M28.5 257.5 L189.48 256.56 L670.52 256.56 L831.5 257.5 L670.52 258.44 L189.48 258.44 Z" class="crown-dark" fill="url(#rtCrownD)"/>
-    <path d="M28.5 257.5 L189.48 256.56 L670.52 256.56 L831.5 257.5 L670.52 258.44 L189.48 258.44 Z" class="crown-light" fill="url(#rtCrownL)"/>
+  <rect x="0.5" y="0.5" width="859" height="257" rx="16" class="panel"/>
+  <rect x="40" y="0.5" width="780" height="3" rx="1.5" fill="url(#sweepFwd)"/>
+  <path d="M6 16 V240" class="spine"/>
 
-  <g clip-path="url(#rtWellClip)">
-    <rect x="6" y="6" width="848" height="40" class="hdr-bg"/>
-    <polygon points="34,23.3 37.2,26.5 34,29.7 30.8,26.5" class="hdr-diamond"/>
-    <text x="48" y="30" class="hdr-title">ADDITIONAL PUBLIC REPOSITORIES</text>
-    <text x="828" y="30" text-anchor="end" class="hdr-meta">SEPAHEAD  ·  STANDALONE &amp; ARCHIVE</text>
-    <line x1="7" y1="46" x2="853" y2="46" class="inner-seam-line"/>
-    <line x1="18" y1="46" x2="842" y2="46" class="inner-seam-stitch"/>
-  <g data-repo="brojapid-activationfunctions">
+  <text x="40" y="40"><tspan class="prompt">&#10095; </tspan><tspan class="cmd">tree </tspan><tspan class="arg">~/sep </tspan><tspan class="flag">--pub --sort </tspan><tspan class="val">activity</tspan></text>
+  <rect x="332" y="27" width="9" height="15" rx="1" class="cursor"/>
 
+  <text x="40" y="72" class="root">sepahead/</text>
+  <path d="M48 80 V218" class="branch"/>
+  <path d="M48 98 H68" class="branch"/><text x="72" y="102" class="name">brojapid-activationfunctions</text><text x="319" y="102" class="badge">&#9733;4</text><text x="812" y="102" text-anchor="end" class="note">// v2.0.0 · BROJA-PID activation analysis (Zenodo)</text>
+  <path d="M48 128 H68" class="branch"/><text x="72" y="132" class="name">mahmoudian-2020-rescience</text><text x="294" y="132" class="badge">forks 2</text><text x="812" y="132" text-anchor="end" class="note">// ReScience C: info-theoretic transfer fn</text>
+  <path d="M48 158 H68" class="branch"/><text x="72" y="162" class="name">nest-simulator</text><text x="812" y="162" text-anchor="end" class="note">// NEST simulator fork: orig. contributions</text>
+  <path d="M48 188 H68" class="branch"/><text x="72" y="192" class="name">relief-atlas</text><text x="812" y="192" text-anchor="end" class="note">// 10,079-item 3D mesh &amp; splat pipeline</text>
+  <path d="M48 218 H68" class="branch"/><text x="72" y="222" class="name">silmaril-vision-studio</text><text x="812" y="222" text-anchor="end" class="note">// computer-vision studio &amp; testbed</text>
 
-    <polygon points="34,62.95 36.8,65.75 34,68.55 31.2,65.75" class="row-diamond-gold"/>
-    <text x="48" y="70.3" class="name">brojapid-activationfunctions</text>
-    <line x1="304" y1="56.0" x2="304" y2="75.5" class="col-sep"/>
-    <text x="320" y="70.0" class="note">v2.0.0 · BROJA-PID activation analysis (Zenodo)</text>
-    <rect x="782" y="55.8" width="46" height="20" rx="4.5" class="badge-pill"/><text x="805.0" y="69.5" text-anchor="middle" class="badge">&#9733; 4</text>
-  </g>
-  <g data-repo="mahmoudian-2020-rescience">
-    <rect x="7" y="85.5" width="846" height="39.5" class="row-alt"/>
-    <line x1="20" y1="85.5" x2="840" y2="85.5" class="inner-seam-line"/><line x1="24" y1="85.5" x2="836" y2="85.5" class="inner-seam-stitch"/>
-    <polygon points="34,102.45 36.8,105.25 34,108.05 31.2,105.25" class="row-diamond-teal"/>
-    <text x="48" y="109.8" class="name">mahmoudian-2020-rescience</text>
-    <line x1="304" y1="95.5" x2="304" y2="115.0" class="col-sep"/>
-    <text x="320" y="109.5" class="note">ReScience C: info-theoretic transfer fn</text>
-    <rect x="764" y="95.3" width="64" height="20" rx="4.5" class="badge-pill"/><text x="796.0" y="109.0" text-anchor="middle" class="badge">forks 2</text>
-  </g>
-  <g data-repo="nest-simulator">
-
-    <line x1="20" y1="125" x2="840" y2="125" class="inner-seam-line"/><line x1="24" y1="125" x2="836" y2="125" class="inner-seam-stitch"/>
-    <polygon points="34,141.95 36.8,144.75 34,147.55 31.2,144.75" class="row-diamond-gold"/>
-    <text x="48" y="149.3" class="name">nest-simulator</text>
-    <line x1="304" y1="135.0" x2="304" y2="154.5" class="col-sep"/>
-    <text x="320" y="148.9" class="note">NEST simulator fork: orig. contributions</text>
-
-  </g>
-  <g data-repo="relief-atlas">
-    <rect x="7" y="164.5" width="846" height="39.5" class="row-alt"/>
-    <line x1="20" y1="164.5" x2="840" y2="164.5" class="inner-seam-line"/><line x1="24" y1="164.5" x2="836" y2="164.5" class="inner-seam-stitch"/>
-    <polygon points="34,181.45 36.8,184.25 34,187.05 31.2,184.25" class="row-diamond-teal"/>
-    <text x="48" y="188.8" class="name">relief-atlas</text>
-    <line x1="304" y1="174.5" x2="304" y2="194.0" class="col-sep"/>
-    <text x="320" y="188.4" class="note">10,079-item 3D mesh &amp; splat pipeline</text>
-
-  </g>
-  <g data-repo="silmaril-vision-studio">
-
-    <line x1="20" y1="204" x2="840" y2="204" class="inner-seam-line"/><line x1="24" y1="204" x2="836" y2="204" class="inner-seam-stitch"/>
-    <polygon points="34,220.95 36.8,223.75 34,226.55 31.2,223.75" class="row-diamond-gold"/>
-    <text x="48" y="228.3" class="name">silmaril-vision-studio</text>
-    <line x1="304" y1="214.0" x2="304" y2="233.5" class="col-sep"/>
-    <text x="320" y="227.9" class="note">computer-vision studio &amp; testbed</text>
-
-  </g>
-  </g>
+  <line x1="40" y1="238" x2="820" y2="238" class="rail"/>
+  <path d="M40 238 H820" class="flow">
+    <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.5s" repeatCount="indefinite"/>
+  </path>
 </svg>
