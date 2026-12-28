@@ -211,7 +211,7 @@ function renderVisibleWork() {
     const summaryParagraphs = datasets
       .map((project) => `<span id="work-${project.slug}">${html(project.summary)}</span>`)
       .join(" ");
-    flagshipCards.push(`    <article class="work-card work-card-wide proj" id="work-atlas-datasets" style="--card-accent-d:#c084fc;--card-accent-l:#6b21a8">
+    flagshipCards.push(`    <article class="work-card work-card-wide proj" id="work-atlas-datasets" style="--card-accent-d:#c99be8;--card-accent-l:#683666">
       <div class="work-card-head">
         <div class="work-title-group">
           <a class="work-title" href="https://github.com/sepahead/cobot-atlas" target="_blank" rel="noopener noreferrer"><b>cobot-atlas</b></a>

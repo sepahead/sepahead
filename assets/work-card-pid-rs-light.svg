@@ -1,41 +1,132 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 395 150" width="395" height="150" role="img" aria-label="pid-rs (15 stars): Safe-Rust and Python Partial Information Decomposition toolkit: exact signs, finite-sample bounds, assumption guards, Lean and SMT.">
   <defs>
-    <radialGradient id="wash0" cx="8%" cy="0%" r="120%"><stop offset="0%" stop-color="#06281d" stop-opacity="0.9"/><stop offset="60%" stop-color="#06281d" stop-opacity="0"/></radialGradient>
+    <linearGradient id="wcWeltD" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#192c42"/>
+      <stop offset="50%" stop-color="#112032"/>
+      <stop offset="100%" stop-color="#0b1523"/>
+    </linearGradient>
+    <linearGradient id="wcWellD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1826"/>
+      <stop offset="100%" stop-color="#132336"/>
+    </linearGradient>
+    <linearGradient id="wcWeltL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6f1e4"/>
+      <stop offset="55%" stop-color="#efe6d3"/>
+      <stop offset="100%" stop-color="#e5d9c0"/>
+    </linearGradient>
+    <linearGradient id="wcWellL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdfcf8"/>
+      <stop offset="100%" stop-color="#f6f1e5"/>
+    </linearGradient>
+    <linearGradient id="wcCrownD" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#947642" stop-opacity="0"/>
+      <stop offset="10%" stop-color="#947642" stop-opacity="0.92"/>
+      <stop offset="33%" stop-color="#947642" stop-opacity="0.95"/>
+      <stop offset="39%" stop-color="#4ec6c2" stop-opacity="0.92"/>
+      <stop offset="61%" stop-color="#4ec6c2" stop-opacity="0.92"/>
+      <stop offset="67%" stop-color="#eadbb9" stop-opacity="0.95"/>
+      <stop offset="90%" stop-color="#eadbb9" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#eadbb9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="wcCrownL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8a5e00" stop-opacity="0"/>
+      <stop offset="10%" stop-color="#8a5e00" stop-opacity="0.88"/>
+      <stop offset="33%" stop-color="#8a5e00" stop-opacity="0.92"/>
+      <stop offset="39%" stop-color="#1f6968" stop-opacity="0.90"/>
+      <stop offset="61%" stop-color="#1f6968" stop-opacity="0.90"/>
+      <stop offset="67%" stop-color="#dca520" stop-opacity="0.92"/>
+      <stop offset="90%" stop-color="#dca520" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#dca520" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="motif-pid-rs" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 8 L8 0 L16 8 L8 16 Z M5.2 8 L8 5.2 L10.8 8 L8 10.8 Z" fill="none" class="silk-stroke" stroke-width="0.55" stroke-linejoin="round"/>
+    </pattern>
+    <radialGradient id="wash0" cx="10%" cy="6%" r="105%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#08251d" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#08251d" stop-opacity="0"/>
+    </radialGradient>
+
   </defs>
   <style>
-    .card       { fill: #0d1117; fill-opacity: 1; stroke: #ffffff; stroke-opacity: 0.09; stroke-width: 1; }
-    .title      { font: 700 17px ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .row-title  { font: 700 14px ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .row-divider{ stroke: #ffffff; stroke-opacity: 0.10; stroke-width: 1; }
-    .desc       { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9da7b3; }
-    .badge      { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .chip       { fill: #0d1117; fill-opacity: 0.6; stroke-width: 1.3; }
-    .chip-label { font: 600 9.6px ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .c0.title, .c0.row-title { fill: #34d399; } .c0.rule { fill: #34d399; } .c0.featured-card { stroke: #34d399; stroke-opacity: 0.24; stroke-width: 1.15; } .c0.spine { stroke: #34d399; } .c0.badge { fill: #34d399; } .c0.chip { stroke: #34d399; } .c0.chip-label { fill: #34d399; } .c0.glyph-fill { fill: #34d399; } .c0.glyph-stroke { stroke: #34d399; }
-    text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
-    text { stroke: #ffffff; }
-      .card { fill: #ffffff; fill-opacity: 1; stroke: #0b1f2a; stroke-opacity: 0.1; }
-      .row-divider { stroke: #0b1f2a; stroke-opacity: 0.12; }
-      /* The accent wash is a dark-mode bloom; on white it only muddies the
-         card, so hide it entirely in light mode (the accent spine + title
-         carry the colour there). */
+    .folio-welt { fill: url(#wcWeltD); stroke: #c2a874; stroke-opacity: 0.34; stroke-width: 1; }
+    .folio-well { fill: url(#wcWellD); stroke: #243a52; stroke-opacity: 0.78; stroke-width: 0.85; }
+    .folio-groove { fill: none; stroke: #050b13; stroke-opacity: 0.55; stroke-width: 2.2; }
+    .folio-stitch-sh { fill: none; stroke: #040910; stroke-opacity: 0.52; stroke-width: 0.95; stroke-linecap: round; stroke-dasharray: 3.4 3.2; }
+    .folio-stitch { fill: none; stroke: #c2a874; stroke-opacity: 0.50; stroke-width: 0.78; stroke-linecap: round; stroke-dasharray: 3.4 3.2; }
+    .folio-highlight { fill: none; stroke: #eadbb9; stroke-opacity: 0.14; stroke-width: 0.75; }
+    .silk-stroke { stroke: #c2a874; stroke-opacity: 0.085; }
+    .silk-dot { fill: #eadbb9; fill-opacity: 0.095; }
+    .crown-light { display: none; }
+    .crown-dark { display: inline; }
+    .title      { font: 700 17.5px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; letter-spacing: 0.25px; }
+    .row-title  { font: 700 14px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; letter-spacing: 0.2px; }
+    .row-divider{ stroke: #c2a874; stroke-opacity: 0.34; stroke-width: 1; }
+    .rule-diamond { fill: #eadbb9; opacity: 0.85; }
+    .inner-seam-line { stroke: #c2a874; stroke-opacity: 0.22; stroke-width: 0.7; }
+    .inner-seam-stitch { stroke: #c2a874; stroke-opacity: 0.40; stroke-width: 0.7; stroke-dasharray: 2.6 2.8; stroke-linecap: round; }
+    .desc       { font: 400 11.7px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c2ceda; }
+    .badge      { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .badge-pill-gold { fill: #dca520; fill-opacity: 0.12; stroke: #c2a874; stroke-opacity: 0.48; stroke-width: 0.9; }
+    .star-text  { fill: #eadbb9; }
+    .star-glyph { fill: #eadbb9; }
+    .badge-pill-teal { fill: #4ec6c2; fill-opacity: 0.12; stroke: #4ec6c2; stroke-opacity: 0.48; stroke-width: 0.9; }
+    .dl-text    { fill: #4ec6c2; }
+    .dl-glyph   { stroke: #4ec6c2; }
+    .chip       { stroke-width: 1; }
+    .chip-label { font: 600 9.4px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .c0.title, .c0.row-title { fill: #34d399; } .c0.rule { fill: #34d399; } .c0.spine-fill { fill: #34d399; } .c0.badge { fill: #34d399; } .c0.badge-pill { fill: #34d399; fill-opacity: 0.11; stroke: #34d399; stroke-opacity: 0.44; stroke-width: 0.9; } .c0.plinth-bg { fill: #34d399; fill-opacity: 0.055; } .c0.chip { fill: #34d399; fill-opacity: 0.08; stroke: #34d399; stroke-opacity: 0.45; } .c0.chip-label { fill: #34d399; } .c0.glyph-fill { fill: #34d399; } .c0.glyph-stroke { stroke: #34d399; } .silk-stroke { stroke: #34d399; stroke-opacity: 0.085; } .silk-dot { fill: #34d399; fill-opacity: 0.095; }
+    text { paint-order: stroke; stroke: #0d1826; stroke-width: 2.2; stroke-linejoin: round; }
+    text { stroke: #fbf9f3; }
+
+      .folio-welt { fill: url(#wcWeltL); stroke: #8d764c; stroke-opacity: 0.44; }
+      .folio-well { fill: url(#wcWellL); stroke: #cbbda0; stroke-opacity: 0.75; }
+      .folio-groove { stroke: #9d865d; stroke-opacity: 0.16; }
+      .folio-stitch-sh { stroke: #6a5533; stroke-opacity: 0.24; }
+      .folio-stitch { stroke: #a58449; stroke-opacity: 0.52; }
+      .folio-highlight { stroke: #ffffff; stroke-opacity: 0.80; }
+      .silk-stroke { stroke: #1f3f60; stroke-opacity: 0.065; }
+      .silk-dot { fill: #1f3f60; fill-opacity: 0.075; }
+      .crown-dark { display: none; }
+      .crown-light { display: inline; }
+      .row-divider { stroke: #9d865d; stroke-opacity: 0.42; }
+      .rule-diamond { fill: #8a5e00; opacity: 0.82; }
+      .inner-seam-line { stroke: #b49a6c; stroke-opacity: 0.32; }
+      .inner-seam-stitch { stroke: #9c7e47; stroke-opacity: 0.48; }
       .wash { display: none; }
-      .desc { fill: #57606a; }
-      .chip { fill: #ffffff; fill-opacity: 0.7; }
-      .c0.title, .c0.row-title { fill: #047857; } .c0.rule { fill: #047857; } .c0.featured-card { stroke: #047857; stroke-opacity: 0.24; stroke-width: 1.15; } .c0.spine { stroke: #047857; } .c0.badge { fill: #047857; } .c0.chip { stroke: #047857; } .c0.chip-label { fill: #047857; } .c0.glyph-fill { fill: #047857; } .c0.glyph-stroke { stroke: #047857; }
+      .desc { fill: #3b4b5c; }
+      .badge-pill-gold { fill: #916400; fill-opacity: 0.08; stroke: #916400; stroke-opacity: 0.40; }
+      .star-text { fill: #8a5e00; }
+      .star-glyph { fill: #8a5e00; }
+      .badge-pill-teal { fill: #195554; fill-opacity: 0.08; stroke: #195554; stroke-opacity: 0.40; }
+      .dl-text { fill: #195554; }
+      .dl-glyph { stroke: #195554; }
+      .c0.title, .c0.row-title { fill: #14664b; } .c0.rule { fill: #14664b; } .c0.spine-fill { fill: #14664b; } .c0.badge { fill: #14664b; } .c0.badge-pill { fill: #14664b; fill-opacity: 0.075; stroke: #14664b; stroke-opacity: 0.36; } .c0.plinth-bg { fill: #14664b; fill-opacity: 0.05; } .c0.chip { fill: #ffffff; fill-opacity: 0.85; stroke: #14664b; stroke-opacity: 0.42; } .c0.chip-label { fill: #14664b; } .c0.glyph-fill { fill: #14664b; } .c0.glyph-stroke { stroke: #14664b; } .silk-stroke { stroke: #14664b; stroke-opacity: 0.07; } .silk-dot { fill: #14664b; fill-opacity: 0.08; }
   </style>
   <g class="card-group">
-    <rect x="1" y="0" width="393" height="150" rx="14" class="card featured-card c0"/>
-    <rect x="1" y="0" width="393" height="150" rx="14" fill="url(#wash0)" class="wash"/>
-    <path d="M2.5 14 v122" class="spine c0" stroke-width="4" stroke-linecap="round"/>
-    <text x="23" y="38" class="title c0" textLength="78" lengthAdjust="spacingAndGlyphs">pid-rs</text>
-    <rect x="23" y="46" width="34" height="2.5" rx="1.25" class="rule c0"/>
-    <polygon points="370.0,16.0 371.5,20.0 375.7,20.1 372.4,22.8 373.5,26.9 370.0,24.5 366.5,26.9 367.6,22.8 364.3,20.1 368.5,20.0" class="glyph-fill c0"/><text x="360" y="27" text-anchor="end" class="badge c0">15</text>
-    <text x="23" y="63" class="desc">Safe-Rust and Python Partial Information</text>
-    <text x="23" y="80" class="desc">Decomposition toolkit: exact signs, finite-sample</text>
-    <text x="23" y="97" class="desc">bounds, assumption guards, Lean and SMT.</text>
-    <g><rect x="23" y="110" width="114" height="22" rx="6" class="chip c0"/><text x="80" y="124.5" text-anchor="middle" class="chip-label c0">Information Theory</text></g>
-    <g><rect x="142" y="110" width="120" height="22" rx="6" class="chip c0"/><text x="202" y="124.5" text-anchor="middle" class="chip-label c0">Formal Verification</text></g>
-    <g><rect x="267" y="110" width="85" height="22" rx="6" class="chip c0"/><text x="309.5" y="124.5" text-anchor="middle" class="chip-label c0">Rust &amp; Python</text></g>
+    <rect x="1.5" y="0.5" width="392" height="149" rx="14" class="folio-welt"/>
+    <line x1="15.5" y1="1.5" x2="379.5" y2="1.5" class="folio-highlight"/>
+    <rect x="4" y="3" width="387" height="144" rx="11.5" class="folio-groove"/>
+    <rect x="4.3" y="3.5" width="387" height="144" rx="11.5" class="folio-stitch-sh"/>
+    <rect x="4" y="3" width="387" height="144" rx="11.5" class="folio-stitch"/>
+    <rect x="6.5" y="5.5" width="382" height="139" rx="9" class="folio-well"/>
+    <rect x="6.5" y="5.5" width="382" height="139" rx="9" fill="url(#motif-pid-rs)"/>
+    <path d="M21.5 0.5 L87.74 -0.55 L307.26 -0.55 L373.5 0.5 L307.26 1.55 L87.74 1.55 Z" class="crown-dark" fill="url(#wcCrownD)"/>
+    <path d="M21.5 0.5 L87.74 -0.55 L307.26 -0.55 L373.5 0.5 L307.26 1.55 L87.74 1.55 Z" class="crown-light" fill="url(#wcCrownL)"/>
+    <path d="M21.5 149.5 L87.74 148.61 L307.26 148.61 L373.5 149.5 L307.26 150.39 L87.74 150.39 Z" class="crown-dark" fill="url(#wcCrownD)"/>
+    <path d="M21.5 149.5 L87.74 148.61 L307.26 148.61 L373.5 149.5 L307.26 150.39 L87.74 150.39 Z" class="crown-light" fill="url(#wcCrownL)"/>
+    <rect x="6.5" y="5.5" width="382" height="139" rx="9" fill="url(#wash0)" class="wash"/>
+    <path d="M6.5 115 H388.5 V138 Q388.5 144.5 382 144.5 H13 Q6.5 144.5 6.5 138 Z" class="plinth-bg c0"/>
+    <line x1="8" y1="115" x2="387" y2="115" class="inner-seam-line"/><line x1="12" y1="115" x2="383" y2="115" class="inner-seam-stitch"/>
+    <path d="M11.5 16 L13.3 20 V105 L11.5 109 L9.7 105 V20 Z" class="spine-fill c0"/>
+    <text x="23" y="36" class="title c0" textLength="78" lengthAdjust="spacingAndGlyphs">pid-rs</text>
+    <rect x="23" y="42.5" width="40" height="2" rx="1" class="rule c0"/><polygon points="70,41 72.5,43.5 70,46 67.5,43.5" class="rule-diamond"/>
+    <rect x="328" y="15" width="48" height="22" rx="6" class="badge-pill c0"/><polygon points="364.0,20.6 365.3,24.2 369.1,24.3 366.2,26.7 367.2,30.4 364.0,28.3 360.8,30.4 361.8,26.7 358.9,24.3 362.7,24.2" class="glyph-fill c0"/><text x="354" y="30" text-anchor="end" class="badge c0">15</text>
+    <text x="23" y="61" class="desc">Safe-Rust and Python Partial Information</text>
+    <text x="23" y="77.5" class="desc">Decomposition toolkit: exact signs, finite-sample</text>
+    <text x="23" y="94" class="desc">bounds, assumption guards, Lean and SMT.</text>
+    <g><rect x="23" y="120" width="115" height="21" rx="5" class="chip c0"/><text x="80.5" y="134" text-anchor="middle" class="chip-label c0">Information Theory</text></g>
+    <g><rect x="143" y="120" width="121" height="21" rx="5" class="chip c0"/><text x="203.5" y="134" text-anchor="middle" class="chip-label c0">Formal Verification</text></g>
+    <g><rect x="269" y="120" width="86" height="21" rx="5" class="chip c0"/><text x="312" y="134" text-anchor="middle" class="chip-label c0">Rust &amp; Python</text></g>
   </g>
 </svg>

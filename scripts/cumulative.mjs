@@ -31,6 +31,15 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { writeThemedPair } from "./theme-split.mjs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  CV,
+  MONO,
+  SANS,
+  folioCSS,
+  folioFrameMarkup,
+  folioGradientDefs,
+  minaKhaniPattern,
+} from "./tokens.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_PATH = resolve(__dirname, "..", "assets", "cumulative.svg");
@@ -483,15 +492,15 @@ const LANES = [-2, -1, 0, 1, 2].map(LANE);
 // long as the group, or the cycle silently repaints late years with an early
 // year's colour and the per-year breakdown stops being readable.
 const STACK_COLORS = [
-  "#a78bfa", // violet
-  "#60a5fa", // blue
-  "#22d3ee", // cyan
-  "#34d399", // emerald
-  "#fbbf24", // amber
-  "#fb7185", // rose
-  "#f472b6", // pink
-  "#2dd4bf", // teal
-  "#818cf8", // indigo
+  "#8b76c2", // 2014: royal violet (portviolet)
+  "#4a89b8", // 2015: cerulean lapis (portblue)
+  "#428191", // 2016: mineral steel (portsteel)
+  "#35a194", // 2017: jade teal (portteal)
+  "#5c9173", // 2018: cypress sage (portsage)
+  "#8d9b54", // 2019: tactical olive (portolive)
+  "#b87b58", // 2020: bronze copper (portcoral)
+  "#c98830", // 2021: burnished saffron (portamber)
+  "#38a8a3", // 2022: Persian turquoise (heritageturquoise)
 ];
 
 // Colour for one segment of the grouped history bar. FAILS LOUDLY instead of
@@ -1869,35 +1878,38 @@ function renderSVG(model) {
       }`
     : `Cumulative contributions ${rangeLabel}: no data`;
 
+  const fCss = folioCSS("cm");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${escapeXML(aria)}">
   <defs>
+    ${folioGradientDefs("cm")}
+    ${minaKhaniPattern("cmMina", "silk-stroke", "silk-dot")}
     <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#22d3ee"/>
-      <stop offset="100%" stop-color="#0891b2"/>
+      <stop offset="0%" stop-color="#4ec6c2"/>
+      <stop offset="100%" stop-color="#1f6968"/>
     </linearGradient>
     <linearGradient id="cumGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.16"/>
-      <stop offset="55%" stop-color="#22d3ee" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#4ec6c2" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#1f6968" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#1f6968" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="cumLineGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0891b2"/>
-      <stop offset="55%" stop-color="#22d3ee"/>
-      <stop offset="85%" stop-color="#a5f3fc"/>
-      <stop offset="100%" stop-color="#a3e635"/>
+      <stop offset="0%" stop-color="#1f6968"/>
+      <stop offset="55%" stop-color="#4ec6c2"/>
+      <stop offset="85%" stop-color="#eadbb9"/>
+      <stop offset="100%" stop-color="#dca520"/>
     </linearGradient>
-    <!-- Light-mode variants: darker, more saturated so the curve, fill and dot
-         keep good contrast on a white background. -->
+    <!-- Light-mode variants: mineral Persian turquoise to burnished antique bronze
+         for crisp contrast on warm alabaster parchment. -->
     <linearGradient id="cumLineGradLight" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0e7490"/>
-      <stop offset="55%" stop-color="#0891b2"/>
-      <stop offset="85%" stop-color="#06b6d4"/>
-      <stop offset="100%" stop-color="#65a30d"/>
+      <stop offset="0%" stop-color="#195554"/>
+      <stop offset="55%" stop-color="#1f6968"/>
+      <stop offset="85%" stop-color="#965c18"/>
+      <stop offset="100%" stop-color="#8a5e00"/>
     </linearGradient>
     <linearGradient id="cumGradLight" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0891b2" stop-opacity="0.13"/>
-      <stop offset="55%" stop-color="#0891b2" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#0891b2" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#1f6968" stop-opacity="0.13"/>
+      <stop offset="55%" stop-color="#1f6968" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#1f6968" stop-opacity="0"/>
     </linearGradient>
     <filter id="lineGlow" x="-15%" y="-30%" width="130%" height="160%">
       <feGaussianBlur stdDeviation="2.6" result="b"/>
@@ -1919,128 +1931,40 @@ function renderSVG(model) {
   </defs>
   <style>
     :root { color-scheme: light dark; }
-    .panel { fill: #ffffff; fill-opacity: 0.022; stroke: #ffffff; stroke-opacity: 0.07; }
-    .headline { font: 700 28px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #22d3ee; letter-spacing: -1px; }
-    .sub { font: 500 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; }
-    .value { font: 600 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c9d1d9; }
-    .value-peak { font: 700 16px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #ffffff; filter: url(#peakLabelGlow); }
-    .year { font: 500 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; }
-    .year-peak { font-weight: 700; fill: #22d3ee; }
-    /* Next-year runway: dimmed so it reads as "not yet", not as a zero result.
-       CONTRAST FLOOR, do not lower: .year is #8b949e, which is 6.15:1 on the dark
-       background. Opacity composites toward the BACKDROP, so this ONE value has
-       to clear the 4.5:1 normal-text minimum for a 13px label in BOTH themes.
-       Measured on the blended result: dark #8b949e over #0d1117 gives 5.19:1,
-       light #57606a over #ffffff gives 5.02:1. Earlier values failed on the LIGHT
-       side while dark passed and hid it -- 0.85 was 4.48:1 light versus 4.73:1
-       dark, and 0.45 was 2.17:1. Light is the binding constraint here, so any
-       future retune has to be checked against white, not just the dark canvas.
-       Opacity is used rather than an explicit fill because it is CASCADE-SAFE:
-       theme-split appends the unwrapped light rules AFTER the base ones, so a
-       light .year fill would outrank an equal-specificity .year-future fill and
-       erase the cue entirely, whereas opacity is a different property and
-       composes with whichever fill the active theme supplies. The dim stays
-       shallow on purpose: the dashed runway outline below is the primary "not
-       yet" cue, so the label only has to hint at it while remaining legible.
-       The COMPUTED per-theme ratio is asserted in the chart contrast tests, not
-       this literal, so raising it can never silently break either theme. */
+    ${fCss.dark}
+    .headline { font: 700 28px ${SANS}; fill: ${CV.turquoise[0]}; letter-spacing: -0.5px; }
+    .sub { font: 500 12.5px ${MONO}; fill: #9baab9; }
+    .value { font: 600 12.5px ${MONO}; fill: ${CV.bannerIvory}; }
+    .value-peak { font: 700 16px ${SANS}; fill: ${CV.bannerChampagne}; filter: url(#peakLabelGlow); }
+    .year { font: 500 13px ${MONO}; fill: #9baab9; }
+    .year-peak { font-weight: 700; fill: ${CV.bannerChampagne}; }
     .year-future { opacity: 0.9; }
-    /* Next-year runway outline. Dashed and unfilled so the slot reads as an
-       empty placeholder rather than a measured zero-height result. */
-    /* Butt caps (the default) are load-bearing on every dashed stroke here:
-       stroke-linecap: round extends each dash by stroke-width/2 at BOTH ends,
-       which at these small dash/gap sizes closes the gaps and renders as a
-       near-solid line, defeating the "not a measured value" cue entirely. */
-    /* Non-text graphical objects need 3:1 (WCAG 1.4.11), and #30363d on the dark
-       background was only 1.49:1 -- effectively invisible for an element that
-       CONVEYS INFORMATION rather than merely structuring the plot the way .grid
-       and .baseline do. #6e7681 is already in this palette and measures 4.1:1 on
-       the dark background and 4.6:1 on white, so it needs no light override. */
     .future-ghost { fill: none; stroke: #6e7681; stroke-width: ${GHOST_STROKE}; stroke-dasharray: ${GHOST_DASH} ${GHOST_DASH}; }
-    .axis { font: 400 10px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #6e7681; }
-    .warning { font: 500 10px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #fbbf24; }
-    /* Narrative context is a signature accent, not a second data layer. Keep
-       the measured bars, cumulative curve, and status cues visually dominant at
-       README scale. Dim only graphical context; labels remain independently
-       legible so the annotation still explains the motif in both themes. */
+    .axis { font: 400 10px ${MONO}; fill: #7c8d9e; }
+    .warning { font: 500 10px ${MONO}; fill: ${CV.headerGold}; }
     .narrative-context.narrative-field,
     .narrative-context.narrative-portal { opacity: 0.80; }
     .narrative-context.narrative-seam { opacity: 0.55; }
     .narrative-context.narrative-origin { opacity: 0.50; }
-    .narrative-label { opacity: 0.82; }
-    /* Keep the context layer a calm, deterministic backdrop. Its authored base
-       geometry is already the complete tableau, so hiding animation children
-       leaves the shapes visible in SVG renderers that do not run SMIL while
-       removing the perpetual motion that overwhelms the data at README scale.
-       Labels are intentionally outside narrative-context and keep their own
-       static opacity/contrast. */
+    .narrative-label { opacity: 0.86; }
     .narrative-context animate,
     .narrative-context animateTransform { display: none; }
-    /* Enlightenment is the final authored atmosphere: a quiet gold/ivory
-       threshold in the upper-right. Rays travel down-left and terminate inside
-       the plot; they never become a new data encoding. */
-    /* Every authored enlightenment part shares one phase opacity. The gradient
-       stop opacities below remain colour falloff, not per-part intensity. */
     .narrative-enlightenment { pointer-events: none; opacity: ${GOLDEN_AGE_OPACITY}; }
     .golden-age-ray { fill: url(#goldenAgeRayGrad); stroke: none; mix-blend-mode: screen; }
     .golden-age-fringe { pointer-events: none; stroke-linejoin: round; }
     .golden-age-interference { pointer-events: none; stroke-linecap: butt; }
-    .golden-age-text { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #fde68a; letter-spacing: 2px; }
+    .golden-age-text { font: 600 11px ${MONO}; fill: ${CV.bannerChampagne}; letter-spacing: 2px; }
     .prism-body { fill: url(#prismGlassGrad); pointer-events: none; }
     .prism-wave { fill: none; stroke: #fef3c7; stroke-width: 1.1; stroke-linecap: round; pointer-events: none; }
-    .grid { stroke: #21262d; stroke-width: 1; }
-    .baseline { stroke: #30363d; stroke-width: 1; }
+    .grid { stroke: #1e3247; stroke-width: 1; }
+    .baseline { stroke: #354c64; stroke-width: 1; }
     .bar { fill: url(#barGrad); }
-    .bar-glow { fill: #22d3ee; filter: url(#glow); opacity: 0.55; }
-    /* In-progress cue: a dashed cap on the current (partial) year's bar, so a
-       bar that is still growing never reads as a finished total. Drawn exactly
-       ON the bar's top edge, so it cannot reach into the reserved LABEL_BAND.
-       pointer-events: none keeps it from stealing hover from the bar's own
-       tooltip. The dasharray is derived from the same constants as the
-       marching dash-offset animation so the loop stays seamless. */
-    /* In-progress cap: an ADDITIVE light-cyan dashed edge, deliberately not a
-       subtractive notch stroked in the background/halo colour. A background-
-       matched stroke silently becomes a visible smear the moment the page or
-       halo colour changes; an additive tint from the existing palette cannot.
-       Butt caps for the same reason as .future-ghost above, and the arithmetic
-       is worth stating because it is the regression oracle: a round linecap
-       extends every dash by stroke-width/2 at BOTH ends, so at stroke-width 2 a
-       BAR_CAP_DASH/BAR_CAP_GAP of 5/3 would render as ~7px dashes separated by
-       ~1px gaps - visually solid, and the whole "still accumulating" cue is
-       lost. Keep the caps butt (the CSS default) whenever either value changes.
-       The stroke is ADDITIVE cyan (#a5f3fc dark, #0e7490 light - both already in
-       the palette) rather than a background-coloured subtractive notch, so it
-       cannot silently break if the halo or background colour ever changes.
-       EDITOR FOOTGUN: this comment lives inside the SVG template literal AND
-       inside style content, so two characters are forbidden here. A backtick
-       terminates the surrounding template literal (that already truncated this
-       file once). A raw less-than sign is a FATAL XML parse error: style
-       content is ordinary character data, not CDATA, so the whole image fails
-       to render. Spell both out in prose, as this comment does, and never
-       paste an element name in angle brackets. Guarded by
-       scripts/chart-svg.test.mjs, which strict-scans the generated SVG. */
-    /* DARK cyan, and the same value in both themes. The cap is inset fully onto
-       the bar (see capY), and .bar is url(#barGrad) with no light-mode override,
-       so the only background it is ever measured against is that theme-invariant
-       cyan -- one value therefore suffices and a light override would be dead
-       code. Luminance, not hue, is what buys contrast here: the previous light
-       cyan #a5f3fc measured 1.45:1 against the bar, and the amber #fbbf24 in this
-       palette is no better at 1.09:1 because both are bright.
-       So go the other way and stroke it in the PAGE BACKGROUND colour: the
-       dashes then read as notches eroding an unfinished top edge rather than as
-       decoration laid on top of it, and #0d1117 measures roughly 10:1 against
-       the bar. (#0e7490, tried before this, came to about 2.98:1 -- a shade
-       UNDER the 3:1 WCAG 1.4.11 minimum for a graphical object.)
-       Background-coloured strokes are already this file's convention; the text
-       legibility halos work the same way.
-       ONE value is correct here: .bar is a theme-invariant cyan gradient with
-       no light variant, so that cyan is the only backdrop this is ever measured
-       against, and a light override would be dead code. */
-    .bar-cap { stroke: #0d1117; stroke-width: ${BAR_CAP_WIDTH}; stroke-dasharray: ${BAR_CAP_DASH} ${BAR_CAP_GAP}; pointer-events: none; }
+    .bar-glow { fill: ${CV.turquoise[0]}; filter: url(#glow); opacity: 0.5; }
+    .bar-cap { stroke: #0d1826; stroke-width: ${BAR_CAP_WIDTH}; stroke-dasharray: ${BAR_CAP_DASH} ${BAR_CAP_GAP}; pointer-events: none; }
     .bar-label { opacity: 1; }
     .cum-area { fill: url(#cumGrad); }
-    .cum-line { fill: none; stroke: url(#cumLineGrad); stroke-width: 1.5; stroke-opacity: 0.2; stroke-linecap: round; stroke-linejoin: round; }
-    .cum-dot { fill: #a5f3fc; fill-opacity: 0.35; stroke: #22d3ee; stroke-width: 0.8; stroke-opacity: 0.4; }
+    .cum-line { fill: none; stroke: url(#cumLineGrad); stroke-width: 1.5; stroke-opacity: 0.24; stroke-linecap: round; stroke-linejoin: round; }
+    .cum-dot { fill: ${CV.bannerChampagne}; fill-opacity: 0.55; stroke: ${CV.turquoise[0]}; stroke-width: 0.9; stroke-opacity: 0.55; }
     .rm-glowEl { fill: url(#rmGlow); }
     .rm-g1 { fill: #4d7c0f; opacity: 0.68; }
     .rm-g2 { fill: #84cc16; opacity: 0.68; }
@@ -2060,7 +1984,7 @@ function renderSVG(model) {
     .pw-gold { stroke: #84cc16; }
     .pw-cyan { stroke: #a3e635; }
     .pw-violet { stroke: #65a30d; }
-    .portal-text { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #84cc16; letter-spacing: 2.5px; }
+    .portal-text { font: 600 11px ${MONO}; fill: #a8d96c; letter-spacing: 2.5px; }
     .seam-field { fill: url(#seamFieldGrad); }
     .seam-glass { fill: url(#seamGlassGrad); }
     .origin-line { stroke: url(#originGrad); stroke-width: 1.0; stroke-linecap: round; filter: url(#originGlowSoft); }
@@ -2069,7 +1993,7 @@ function renderSVG(model) {
     .origin-pore { fill: none; stroke: url(#originGrad); stroke-width: 0.95; stroke-opacity: 0.8; }
     .origin-nucleolus { fill: #fecdd3; }
     .origin-band { fill: url(#originBand); }
-    .origin-text { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #fb7185; letter-spacing: 2.5px; }
+    .origin-text { font: 600 11px ${MONO}; fill: #f29ca8; letter-spacing: 2.5px; }
     .gate-jamb { fill: none; stroke: url(#seamGrad); stroke-width: 1.25; filter: url(#seamGlowSoft); }
     .gate-fan { stroke: url(#seamGrad); stroke-width: 1.2; stroke-opacity: 0.60; }
     .gate-iris { fill: url(#seamGlassGrad); stroke: url(#seamGrad); stroke-width: 1.15; }
@@ -2078,37 +2002,30 @@ function renderSVG(model) {
     .gate-rail { stroke: url(#seamGrad); stroke-width: 1.4; stroke-opacity: 0.62; }
     .gate-slit { fill: #fde68a; }
     .gate-led { fill: #fde68a; fill-opacity: 0.9; }
-    .seam-text { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #fbbf24; letter-spacing: 2.5px; }
+    .seam-text { font: 600 11px ${MONO}; fill: ${CV.bannerChampagne}; letter-spacing: 2.5px; }
     .drift-mote { fill: #fda4af; }
-    .seam-mote { fill: #fbbf24; }
+    .seam-mote { fill: #e8b84b; }
     .seam-mote-lime { fill: #bef264; }
     .intake-tail { stroke: url(#intakeTailGrad); stroke-width: 1.6; stroke-linecap: round; }
     .intake-head { fill: #fde68a; }
     .intake-head-lime { fill: #bef264; }
     .portal-boom { fill: none; stroke: #a3e635; stroke-width: 1.3; }
-    /* Legibility halo. An image-embedded SVG resolves prefers-color-scheme from the
-       OS/browser, NOT from GitHub's theme, so the two can disagree, e.g. GitHub in
-       dark mode while the OS reports "light" (common on mobile). That would paint the
-       light-mode near-black labels as black-on-dark and make them unreadable. A
-       paint-order stroke in the page-background colour is invisible in the matching
-       case and only appears to outline the text when the scheme mismatches, so the
-       numbers stay legible on either background. */
-    .headline, .sub, .value, .value-peak, .year, .portal-text, .seam-text, .origin-text, .golden-age-text { paint-order: stroke; stroke: #0d1117; stroke-width: 2; stroke-linejoin: round; }
+    .headline, .sub, .value, .value-peak, .year, .portal-text, .seam-text, .origin-text, .golden-age-text { paint-order: stroke; stroke: #0d1826; stroke-width: 2; stroke-linejoin: round; }
     @media (prefers-color-scheme: light) {
-      .headline { fill: #0891b2; }
-      .value-peak { fill: #0c4a6e; font-weight: 800; filter: none; }
-      .sub { fill: #57606a; }
-      .value { fill: #1f2328; }
-      .year { fill: #57606a; }
-      .year-peak { fill: #0e7490; }
-      .axis { fill: #6e7681; }
-      .warning { fill: #92400e; }
-      .grid { stroke: #eaeef2; }
-      .baseline { stroke: #d0d7de; }
-      .panel { fill: #0b1f2a; fill-opacity: 0.025; stroke: #0b1f2a; stroke-opacity: 0.08; }
-      .cum-line { stroke: url(#cumLineGradLight); stroke-opacity: 0.16; }
+      ${fCss.light}
+      .headline { fill: ${CV.turquoise[1]}; }
+      .value-peak { fill: ${CV.lapis[1]}; font-weight: 800; filter: none; }
+      .sub { fill: ${CV.mutedLight}; }
+      .value { fill: ${CV.prussianInk}; }
+      .year { fill: ${CV.mutedLight}; }
+      .year-peak { fill: ${CV.turquoise[1]}; }
+      .axis { fill: #607080; }
+      .warning { fill: ${CV.bronze[1]}; }
+      .grid { stroke: #e3dfd2; }
+      .baseline { stroke: #bfb59e; }
+      .cum-line { stroke: url(#cumLineGradLight); stroke-opacity: 0.22; }
       .cum-area { fill: url(#cumGradLight); }
-      .cum-dot { fill: #0891b2; stroke: #0e7490; }
+      .cum-dot { fill: ${CV.turquoise[1]}; stroke: ${CV.bronze[1]}; }
       .rm-glowEl { fill: url(#rmGlowLight); }
       .rm-swirl { stroke: #4d7c0f; }
       .px-gold { stroke: url(#exitGoldL); }
@@ -2121,49 +2038,47 @@ function renderSVG(model) {
       .pw-cyan { stroke: #3f6212; }
       .pw-violet { stroke: #365314; }
       .portal-aura { fill: url(#portalAuraLight); }
-      .portal-text { fill: #365314; }
+      .portal-text { fill: #3f522a; }
       .seam-field { fill: url(#seamFieldGradLight); }
       .seam-glass { fill: url(#seamGlassGradLight); }
       .origin-line { stroke: url(#originGradLight); filter: url(#originGlowSoft); }
       .origin-glass { fill: url(#originGlassGradLight); }
       .origin-aura { fill: url(#originAuraGradLight); }
-      .origin-cell { fill: url(#originGlassGradLight); stroke: #be123c; stroke-width: 0.75; stroke-opacity: 0.75; }
-      .origin-pore { stroke: #be123c; stroke-width: 0.9; stroke-opacity: 0.75; }
-      .origin-nucleolus { fill: #be123c; }
+      .origin-cell { fill: url(#originGlassGradLight); stroke: #8f2d38; stroke-width: 0.75; stroke-opacity: 0.75; }
+      .origin-pore { stroke: #8f2d38; stroke-width: 0.9; stroke-opacity: 0.75; }
+      .origin-nucleolus { fill: #8f2d38; }
       .origin-band { fill: url(#originBandLight); }
-      .origin-text { fill: #9f1239; }
+      .origin-text { fill: ${CV.pomegranate[1]}; }
       .gate-jamb, .gate-fan, .gate-iris-inner, .gate-rail { stroke: url(#seamGradLight); }
       .gate-iris { fill: url(#seamGlassGradLight); stroke: url(#seamGradLight); }
       .gate-port { fill: url(#seamGlassGradLight); stroke: url(#seamGradLight); }
-      .gate-slit { fill: #b45309; }
-      .gate-led { fill: #b45309; }
+      .gate-slit { fill: #965c18; }
+      .gate-led { fill: #965c18; }
       .seam-aura { fill: url(#seamAuraGradLight); }
-      .seam-text { fill: #854d0e; }
-      .drift-mote { fill: #be123c; }
-      .seam-mote { fill: #a16207; }
-      .seam-mote-lime { fill: #65a30d; }
+      .seam-text { fill: ${CV.bronze[1]}; }
+      .drift-mote { fill: #8f2d38; }
+      .seam-mote { fill: #965c18; }
+      .seam-mote-lime { fill: #4f6f5b; }
       .intake-tail { stroke: url(#intakeTailGradLight); }
-      .intake-head { fill: #a16207; }
+      .intake-head { fill: #965c18; }
       .intake-head-lime { fill: #4d7c0f; }
       .portal-boom { stroke: #4d7c0f; stroke-width: 1.3; }
       .rm-swirl { opacity: 0.66; }
       .golden-age-ray { fill: url(#goldenAgeRayGradLight); stroke: none; }
       .golden-age-fringe { }
       .golden-age-interference { stroke: #fef3c7; }
-      .golden-age-text { fill: #92400e; }
+      .golden-age-text { fill: ${CV.bronze[1]}; }
       .prism-body { fill: url(#prismGlassGradLight); }
-      .prism-wave { stroke: #b45309; }
-      .headline, .sub, .value, .value-peak, .year, .portal-text, .seam-text, .origin-text, .golden-age-text { stroke: #ffffff; }
+      .prism-wave { stroke: #965c18; }
+      .headline, .sub, .value, .value-peak, .year, .portal-text, .seam-text, .origin-text, .golden-age-text { stroke: #fbf9f3; }
     }
     @media (prefers-reduced-motion: reduce) {
       animate, animateTransform { display: none; }
-      /* With the draw-in animation disabled, force the curve fully drawn and
-         the end dot visible instead of stuck at their hidden start states. */
       .cum-line { stroke-dasharray: none; }
       .cum-dot { opacity: 1; }
     }
   </style>
-  <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" class="panel"/>
+  ${folioFrameMarkup({ x: 0.5, y: 0.5, w: W - 1, h: H - 1, rx: 16, welt: 5.5, idPrefix: "cm", patternId: "cmMina", crownInset: 28, crownHalfH: 1.1 })}
   <text x="${PAD_LEFT}" y="${HEAD_TOP + 32}" class="headline">${headlineNum}</text>
   <text x="${PAD_LEFT}" y="${HEAD_TOP + 60}" class="sub">total contributions since ${startYear}</text>
   ${growthRate

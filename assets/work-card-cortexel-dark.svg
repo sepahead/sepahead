@@ -1,26 +1,94 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 52" width="820" height="52" role="img" aria-label="cortexel (5 stars): Agent-native scientific visualization library for computational neuroscientists.">
   <defs>
-    <linearGradient id="wash0" x1="0%" y1="50%" x2="32%" y2="50%"><stop offset="0%" stop-color="#2a1833" stop-opacity="0.72"/><stop offset="100%" stop-color="#2a1833" stop-opacity="0"/></linearGradient>
+    <linearGradient id="wcWeltD" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#192c42"/>
+      <stop offset="50%" stop-color="#112032"/>
+      <stop offset="100%" stop-color="#0b1523"/>
+    </linearGradient>
+    <linearGradient id="wcWellD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1826"/>
+      <stop offset="100%" stop-color="#132336"/>
+    </linearGradient>
+    <linearGradient id="wcCrownD" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#947642" stop-opacity="0"/>
+      <stop offset="10%" stop-color="#947642" stop-opacity="0.92"/>
+      <stop offset="33%" stop-color="#947642" stop-opacity="0.95"/>
+      <stop offset="39%" stop-color="#4ec6c2" stop-opacity="0.92"/>
+      <stop offset="61%" stop-color="#4ec6c2" stop-opacity="0.92"/>
+      <stop offset="67%" stop-color="#eadbb9" stop-opacity="0.95"/>
+      <stop offset="90%" stop-color="#eadbb9" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#eadbb9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="wcCrownL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8a5e00" stop-opacity="0"/>
+      <stop offset="10%" stop-color="#8a5e00" stop-opacity="0.88"/>
+      <stop offset="33%" stop-color="#8a5e00" stop-opacity="0.92"/>
+      <stop offset="39%" stop-color="#1f6968" stop-opacity="0.90"/>
+      <stop offset="61%" stop-color="#1f6968" stop-opacity="0.90"/>
+      <stop offset="67%" stop-color="#dca520" stop-opacity="0.92"/>
+      <stop offset="90%" stop-color="#dca520" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#dca520" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="motif-cortexel" width="24" height="16.8" patternUnits="userSpaceOnUse">
+      <path d="M0 0 C5.3 0.1 6.1 7.5 12 8.4 C17.9 9.3 18.7 16.7 24 16.8 M0 16.8 C5.3 16.7 6.1 9.3 12 8.4 C17.9 7.5 18.7 0.1 24 0" fill="none" class="silk-stroke" stroke-width="0.55" stroke-linecap="round"/>
+      <path d="M12 5.16 C12.36 6.32 13.44 6.76 14.44 6.1 C13.96 7.22 14.44 8.08 15.44 8.4 C14.44 8.72 13.96 9.58 14.44 10.7 C13.44 10.04 12.36 10.48 12 11.64 C11.64 10.48 10.56 10.04 9.56 10.7 C10.04 9.58 9.56 8.72 8.56 8.4 C9.56 8.08 10.04 7.22 9.56 6.1 C10.56 6.76 11.64 6.32 12 5.16 Z" fill="none" class="silk-stroke" stroke-width="0.55" stroke-linejoin="round"/>
+      <circle cx="0" cy="0" r="1.05" class="silk-dot"/>
+      <circle cx="24" cy="0" r="1.05" class="silk-dot"/>
+      <circle cx="0" cy="16.8" r="1.05" class="silk-dot"/>
+      <circle cx="24" cy="16.8" r="1.05" class="silk-dot"/>
+    </pattern>
+    <linearGradient id="wash0" x1="0%" y1="50%" x2="36%" y2="50%">
+      <stop offset="0%" stop-color="#ca9be2" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#261830" stop-opacity="0"/>
+    </linearGradient>
   </defs>
   <style>
-    .card       { fill: #0d1117; fill-opacity: 1; stroke: #ffffff; stroke-opacity: 0.09; stroke-width: 1; }
-    .title      { font: 700 17px ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .row-title  { font: 700 14px ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .row-divider{ stroke: #ffffff; stroke-opacity: 0.10; stroke-width: 1; }
-    .desc       { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9da7b3; }
-    .badge      { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .chip       { fill: #0d1117; fill-opacity: 0.6; stroke-width: 1.3; }
-    .chip-label { font: 600 9.6px ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .c0.title, .c0.row-title { fill: #c084fc; } .c0.rule { fill: #c084fc; } .c0.featured-card { stroke: #c084fc; stroke-opacity: 0.24; stroke-width: 1.15; } .c0.spine { stroke: #c084fc; } .c0.badge { fill: #c084fc; } .c0.chip { stroke: #c084fc; } .c0.chip-label { fill: #c084fc; } .c0.glyph-fill { fill: #c084fc; } .c0.glyph-stroke { stroke: #c084fc; }
-    text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
+    .folio-welt { fill: url(#wcWeltD); stroke: #c2a874; stroke-opacity: 0.34; stroke-width: 1; }
+    .folio-well { fill: url(#wcWellD); stroke: #243a52; stroke-opacity: 0.78; stroke-width: 0.85; }
+    .folio-groove { fill: none; stroke: #050b13; stroke-opacity: 0.55; stroke-width: 2.2; }
+    .folio-stitch-sh { fill: none; stroke: #040910; stroke-opacity: 0.52; stroke-width: 0.95; stroke-linecap: round; stroke-dasharray: 3.4 3.2; }
+    .folio-stitch { fill: none; stroke: #c2a874; stroke-opacity: 0.50; stroke-width: 0.78; stroke-linecap: round; stroke-dasharray: 3.4 3.2; }
+    .folio-highlight { fill: none; stroke: #eadbb9; stroke-opacity: 0.14; stroke-width: 0.75; }
+    .silk-stroke { stroke: #c2a874; stroke-opacity: 0.085; }
+    .silk-dot { fill: #eadbb9; fill-opacity: 0.095; }
+    .crown-light { display: none; }
+    .crown-dark { display: inline; }
+    .title      { font: 700 17.5px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; letter-spacing: 0.25px; }
+    .row-title  { font: 700 14px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; letter-spacing: 0.2px; }
+    .row-divider{ stroke: #c2a874; stroke-opacity: 0.34; stroke-width: 1; }
+    .rule-diamond { fill: #eadbb9; opacity: 0.85; }
+    .inner-seam-line { stroke: #c2a874; stroke-opacity: 0.22; stroke-width: 0.7; }
+    .inner-seam-stitch { stroke: #c2a874; stroke-opacity: 0.40; stroke-width: 0.7; stroke-dasharray: 2.6 2.8; stroke-linecap: round; }
+    .desc       { font: 400 11.7px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c2ceda; }
+    .badge      { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .badge-pill-gold { fill: #dca520; fill-opacity: 0.12; stroke: #c2a874; stroke-opacity: 0.48; stroke-width: 0.9; }
+    .star-text  { fill: #eadbb9; }
+    .star-glyph { fill: #eadbb9; }
+    .badge-pill-teal { fill: #4ec6c2; fill-opacity: 0.12; stroke: #4ec6c2; stroke-opacity: 0.48; stroke-width: 0.9; }
+    .dl-text    { fill: #4ec6c2; }
+    .dl-glyph   { stroke: #4ec6c2; }
+    .chip       { stroke-width: 1; }
+    .chip-label { font: 600 9.4px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .c0.title, .c0.row-title { fill: #ca9be2; } .c0.rule { fill: #ca9be2; } .c0.spine-fill { fill: #ca9be2; } .c0.badge { fill: #ca9be2; } .c0.badge-pill { fill: #ca9be2; fill-opacity: 0.11; stroke: #ca9be2; stroke-opacity: 0.44; stroke-width: 0.9; } .c0.plinth-bg { fill: #ca9be2; fill-opacity: 0.055; } .c0.chip { fill: #ca9be2; fill-opacity: 0.08; stroke: #ca9be2; stroke-opacity: 0.45; } .c0.chip-label { fill: #ca9be2; } .c0.glyph-fill { fill: #ca9be2; } .c0.glyph-stroke { stroke: #ca9be2; } .silk-stroke { stroke: #ca9be2; stroke-opacity: 0.085; } .silk-dot { fill: #ca9be2; fill-opacity: 0.095; }
+    text { paint-order: stroke; stroke: #0d1826; stroke-width: 2.2; stroke-linejoin: round; }
+
   </style>
   <g class="card-group">
-    <rect x="2" y="2" width="816" height="48" rx="10" class="card"/>
-    <rect x="2" y="2" width="816" height="48" rx="10" fill="url(#wash0)" class="wash"/>
-    <path d="M3.75 11 v30" class="spine c0" stroke-width="3.5" stroke-linecap="round"/>
-    <text x="22" y="30.5" class="row-title c0">cortexel</text>
-    <line x1="134" y1="15" x2="134" y2="37" class="row-divider"/>
-    <text x="150" y="30" class="desc">Agent-native scientific visualization library for computational neuroscientists.</text>
-    <polygon points="794.0,20.5 795.4,24.1 799.2,24.3 796.2,26.7 797.2,30.4 794.0,28.3 790.8,30.4 791.8,26.7 788.8,24.3 792.6,24.1" class="glyph-fill c0"/><text x="784" y="30" text-anchor="end" class="badge c0">5</text>
+    <rect x="2.5" y="2.5" width="815" height="47" rx="10" class="folio-welt"/>
+    <line x1="12.5" y1="3.5" x2="807.5" y2="3.5" class="folio-highlight"/>
+    <rect x="4.25" y="4.25" width="811.5" height="43.5" rx="8.25" class="folio-groove"/>
+    <rect x="4.55" y="4.75" width="811.5" height="43.5" rx="8.25" class="folio-stitch-sh"/>
+    <rect x="4.25" y="4.25" width="811.5" height="43.5" rx="8.25" class="folio-stitch"/>
+    <rect x="6" y="6" width="808" height="40" rx="6.5" class="folio-well"/>
+    <rect x="6" y="6" width="808" height="40" rx="6.5" fill="url(#motif-cortexel)"/>
+    <path d="M26.5 2.5 L181.8 1.65 L638.2 1.65 L793.5 2.5 L638.2 3.35 L181.8 3.35 Z" class="crown-dark" fill="url(#wcCrownD)"/>
+    <path d="M26.5 2.5 L181.8 1.65 L638.2 1.65 L793.5 2.5 L638.2 3.35 L181.8 3.35 Z" class="crown-light" fill="url(#wcCrownL)"/>
+    <rect x="6" y="6" width="808" height="40" rx="6.5" fill="url(#wash0)" class="wash"/>
+    <path d="M11 11 L12.8 14.5 V37.5 L11 41 L9.2 37.5 V14.5 Z" class="spine-fill c0"/>
+    <polygon points="23,22.8 26.2,26 23,29.2 19.8,26" class="glyph-fill c0"/>
+    <text x="33" y="30.5" class="row-title c0">cortexel</text>
+    <line x1="138" y1="14" x2="138" y2="38" class="row-divider"/>
+    <text x="152" y="30" class="desc">Agent-native scientific visualization library for computational neuroscientists.</text>
+    <rect x="756" y="15.5" width="46" height="21" rx="5.5" class="badge-pill c0"/><polygon points="790.0,20.8 791.3,24.2 794.9,24.4 792.1,26.7 793.1,30.2 790.0,28.2 786.9,30.2 787.9,26.7 785.1,24.4 788.7,24.2" class="glyph-fill c0"/><text x="781" y="30" text-anchor="end" class="badge c0">5</text>
   </g>
 </svg>

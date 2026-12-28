@@ -1,75 +1,196 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-label="Weekday contribution share over the last 500 days: 8225 total, peak Sat at 18.3%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-label="Weekday contribution share over the last 500 days: 8233 total, peak Sat at 18.3%">
   <defs>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="5" result="b"/>
+    <linearGradient id="wdWeltD" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#192c42"/>
+      <stop offset="50%" stop-color="#112032"/>
+      <stop offset="100%" stop-color="#0b1523"/>
+    </linearGradient>
+    <linearGradient id="wdWellD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1826"/>
+      <stop offset="100%" stop-color="#132336"/>
+    </linearGradient>
+    <linearGradient id="wdCrownD" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#947642" stop-opacity="0"/>
+      <stop offset="10%" stop-color="#947642" stop-opacity="0.92"/>
+      <stop offset="33%" stop-color="#947642" stop-opacity="0.95"/>
+      <stop offset="39%" stop-color="#4ec6c2" stop-opacity="0.92"/>
+      <stop offset="61%" stop-color="#4ec6c2" stop-opacity="0.92"/>
+      <stop offset="67%" stop-color="#eadbb9" stop-opacity="0.95"/>
+      <stop offset="90%" stop-color="#eadbb9" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#eadbb9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="wdCrownL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8a5e00" stop-opacity="0"/>
+      <stop offset="10%" stop-color="#8a5e00" stop-opacity="0.88"/>
+      <stop offset="33%" stop-color="#8a5e00" stop-opacity="0.92"/>
+      <stop offset="39%" stop-color="#1f6968" stop-opacity="0.90"/>
+      <stop offset="61%" stop-color="#1f6968" stop-opacity="0.90"/>
+      <stop offset="67%" stop-color="#dca520" stop-opacity="0.92"/>
+      <stop offset="90%" stop-color="#dca520" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#dca520" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="wdMina" width="24" height="16.8" patternUnits="userSpaceOnUse">
+      <path d="M0 0 C5.3 0.1 6.1 7.5 12 8.4 C17.9 9.3 18.7 16.7 24 16.8 M0 16.8 C5.3 16.7 6.1 9.3 12 8.4 C17.9 7.5 18.7 0.1 24 0" fill="none" class="silk-stroke" stroke-width="0.55" stroke-linecap="round"/>
+      <path d="M12 5.16 C12.36 6.32 13.44 6.76 14.44 6.1 C13.96 7.22 14.44 8.08 15.44 8.4 C14.44 8.72 13.96 9.58 14.44 10.7 C13.44 10.04 12.36 10.48 12 11.64 C11.64 10.48 10.56 10.04 9.56 10.7 C10.04 9.58 9.56 8.72 8.56 8.4 C9.56 8.08 10.04 7.22 9.56 6.1 C10.56 6.76 11.64 6.32 12 5.16 Z" fill="none" class="silk-stroke" stroke-width="0.55" stroke-linejoin="round"/>
+      <circle cx="0" cy="0" r="1.05" class="silk-dot"/>
+      <circle cx="24" cy="0" r="1.05" class="silk-dot"/>
+      <circle cx="0" cy="16.8" r="1.05" class="silk-dot"/>
+      <circle cx="24" cy="16.8" r="1.05" class="silk-dot"/>
+    </pattern>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
   <style>
-    .panel { fill: #ffffff; fill-opacity: 0.022; stroke: #ffffff; stroke-opacity: 0.07; }
-    .title { font: 600 15px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #67e8f9; }
-    .subtitle { font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; }
-    .center-num { font: 700 32px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #22d3ee; letter-spacing: -1px; }
-    .center-sub { font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; }
-    .center-streak { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #fbbf24; }
-    .legend-label { font: 500 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c9d1d9; }
-    .legend-peak { font-weight: 700; fill: #22d3ee; }
-    .legend-swatch { fill: #22d3ee; fill-opacity: 0.55; }
+    .folio-welt { fill: url(#wdWeltD); stroke: #c2a874; stroke-opacity: 0.34; stroke-width: 1; }
+    .folio-well { fill: url(#wdWellD); stroke: #243a52; stroke-opacity: 0.78; stroke-width: 0.85; }
+    .folio-groove { fill: none; stroke: #050b13; stroke-opacity: 0.55; stroke-width: 2.2; }
+    .folio-stitch-sh { fill: none; stroke: #040910; stroke-opacity: 0.52; stroke-width: 0.95; stroke-linecap: round; stroke-dasharray: 3.4 3.2; }
+    .folio-stitch { fill: none; stroke: #c2a874; stroke-opacity: 0.50; stroke-width: 0.78; stroke-linecap: round; stroke-dasharray: 3.4 3.2; }
+    .folio-highlight { fill: none; stroke: #eadbb9; stroke-opacity: 0.14; stroke-width: 0.75; }
+    .silk-stroke { stroke: #c2a874; stroke-opacity: 0.085; }
+    .silk-dot { fill: #eadbb9; fill-opacity: 0.095; }
+    .crown-light { display: none; }
+    .crown-dark { display: inline; }
+    .reg-diamond { fill: #eadbb9; }
+    .title { font: 700 13.5px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #eadbb9; letter-spacing: 2.2px; }
+    .subtitle { font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9baab9; }
+    .head-seam { stroke: #c2a874; stroke-opacity: 0.34; stroke-width: 0.75; stroke-dasharray: 2.8 2.8; stroke-linecap: round; }
+    .dial-outer { fill: none; stroke: #c2a874; stroke-opacity: 0.36; stroke-width: 1; }
+    .dial-track { fill: none; stroke: #c2a874; stroke-opacity: 0.28; stroke-width: 2.4; stroke-dasharray: 1 5.2; }
+    .dial-inner-ring { fill: #0a1420; fill-opacity: 0.78; stroke: #c2a874; stroke-opacity: 0.35; stroke-width: 0.85; }
+    .dial-tick { stroke: #c2a874; stroke-opacity: 0.48; stroke-width: 0.9; stroke-linecap: round; }
+    .dial-diamond { fill: #eadbb9; opacity: 0.78; }
+    .center-num { font: 700 28px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #4ec6c2; letter-spacing: -0.5px; }
+    .center-rule { stroke: #c2a874; stroke-opacity: 0.65; stroke-width: 1.2; stroke-linecap: round; }
+    .center-sub { font: 700 9.5px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #9baab9; letter-spacing: 1.8px; }
+    .center-streak { font: 700 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #eadbb9; }
+    .legend-pill-a { fill: #122236; fill-opacity: 0.86; stroke: #c2a874; stroke-opacity: 0.20; stroke-width: 0.75; }
+    .legend-pill-b { fill: #0e1b2c; fill-opacity: 0.78; stroke: #c2a874; stroke-opacity: 0.14; stroke-width: 0.75; }
+    .legend-pill-peak { stroke: #eadbb9; stroke-opacity: 0.56; stroke-width: 1; }
+    .legend-label { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #faf8f2; }
+    .legend-val { font: 500 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #b8c6d4; }
+    .legend-peak { font-weight: 700; fill: #eadbb9; }
+    .legend-swatch { fill-opacity: 0.88; }
+    .legend-bar { fill-opacity: 0.72; }
     .swatch-peak { fill-opacity: 1; }
-    .slice-label { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0b1f24; stroke: none; }
-    .warning { font: 500 10px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #fbbf24; }
-    .slice { fill: #22d3ee; fill-opacity: 0.82; }
-    .slice-peak { fill: #22d3ee; fill-opacity: 1; filter: url(#glow); }
-    text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
+    .slice-label { font: 700 11.5px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #0a1420; stroke: none; }
+    .warning { font: 500 10px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #dca520; }
+    .slice { fill-opacity: 0.90; stroke: #0d1826; stroke-width: 1; }
+    .slice-peak { fill-opacity: 1; filter: url(#glow); }
+    .day-0 { fill: #5a8ab5; } .day-1 { fill: #68b0d4; } .day-2 { fill: #4ec6c2; } .day-3 { fill: #6eb88d; } .day-4 { fill: #e6b647; } .day-5 { fill: #d48f6c; } .day-6 { fill: #b496d8; }
+    text { paint-order: stroke; stroke: #0d1826; stroke-width: 2; stroke-linejoin: round; }
+
     @media (prefers-reduced-motion: reduce) {
       animate, animateTransform { display: none; }
     }
   </style>
-  <rect x="0.5" y="0.5" width="759" height="339" rx="16" class="panel"/>
-  <text x="40" y="36" class="title">Where the week goes</text>
-  <text x="720" y="36" text-anchor="end" class="subtitle">8,225 contributions · last 500 days</text>
+  <rect x="0.5" y="0.5" width="759" height="339" rx="16" class="folio-welt"/>
+    <line x1="16.5" y1="1.5" x2="743.5" y2="1.5" class="folio-highlight"/>
+    <rect x="3.25" y="3.25" width="753.5" height="333.5" rx="13.25" class="folio-groove"/>
+    <rect x="3.55" y="3.75" width="753.5" height="333.5" rx="13.25" class="folio-stitch-sh"/>
+    <rect x="3.25" y="3.25" width="753.5" height="333.5" rx="13.25" class="folio-stitch"/>
+    <rect x="6" y="6" width="748" height="328" rx="10.5" class="folio-well"/>
+    <rect x="6" y="6" width="748" height="328" rx="10.5" fill="url(#wdMina)"/>
+    <path d="M28.5 0.5 L167.48 -0.6 L592.52 -0.6 L731.5 0.5 L592.52 1.6 L167.48 1.6 Z" class="crown-dark" fill="url(#wdCrownD)"/>
+    <path d="M28.5 0.5 L167.48 -0.6 L592.52 -0.6 L731.5 0.5 L592.52 1.6 L167.48 1.6 Z" class="crown-light" fill="url(#wdCrownL)"/>
+    <path d="M28.5 339.5 L167.48 338.56 L592.52 338.56 L731.5 339.5 L592.52 340.44 L167.48 340.44 Z" class="crown-dark" fill="url(#wdCrownD)"/>
+    <path d="M28.5 339.5 L167.48 338.56 L592.52 338.56 L731.5 339.5 L592.52 340.44 L167.48 340.44 Z" class="crown-light" fill="url(#wdCrownL)"/>
+  <polygon points="34,28.4 37.6,32 34,35.6 30.4,32" class="reg-diamond"/>
+  <text x="46" y="36.5" class="title">WEEKDAY CADENCE</text>
+  <text x="726" y="36" text-anchor="end" class="subtitle">8,233 contributions · last 500 days</text>
+  <line x1="28" y1="50" x2="732" y2="50" class="head-seam"/>
   <g class="donut">
+    <circle cx="200" cy="190" r="133" class="dial-outer"/>
+    <circle cx="200" cy="190" r="127" class="dial-track"/>
+    <line x1="324.0" y1="190.0" x2="330.5" y2="190.0" class="dial-tick"/>
+    <line x1="309.1" y1="253.0" x2="313.0" y2="255.3" class="dial-tick"/>
+    <line x1="263.0" y1="299.1" x2="265.3" y2="303.0" class="dial-tick"/>
+    <line x1="200.0" y1="314.0" x2="200.0" y2="320.5" class="dial-tick"/>
+    <line x1="137.0" y1="299.1" x2="134.8" y2="303.0" class="dial-tick"/>
+    <line x1="90.9" y1="253.0" x2="87.0" y2="255.3" class="dial-tick"/>
+    <line x1="76.0" y1="190.0" x2="69.5" y2="190.0" class="dial-tick"/>
+    <line x1="90.9" y1="127.0" x2="87.0" y2="124.7" class="dial-tick"/>
+    <line x1="137.0" y1="80.9" x2="134.7" y2="77.0" class="dial-tick"/>
+    <line x1="200.0" y1="66.0" x2="200.0" y2="59.5" class="dial-tick"/>
+    <line x1="263.0" y1="80.9" x2="265.3" y2="77.0" class="dial-tick"/>
+    <line x1="309.1" y1="127.0" x2="313.0" y2="124.7" class="dial-tick"/>
+    <polygon points="333,187.2 335.8,190 333,192.8 330.2,190" class="dial-diamond"/>
+    <polygon points="200,320.2 202.8,323 200,325.8 197.2,323" class="dial-diamond"/>
+    <polygon points="67,187.2 69.8,190 67,192.8 64.2,190" class="dial-diamond"/>
+    <polygon points="200,54.2 202.8,57 200,59.8 197.2,57" class="dial-diamond"/>
 
-    <path d="M 189.66 60.01 A 132 132 0 0 1 302.05 125.54 L 262.30 148.70 A 86 86 0 0 0 189.08 106.01 Z" class="slice" style="transform-origin:188 192;opacity:1;fill:#22d3ee" transform="scale(1)"><title>Mon: 1382 contributions · 16.8% of the last 500 days</title><animateTransform attributeName="transform" type="scale" values="0.82;1" begin="0.15s" dur="0.6s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><animate attributeName="opacity" values="0;1" begin="0.15s" dur="0.6s" fill="freeze"/></path>
-    <path d="M 303.68 128.43 A 132 132 0 0 1 313.91 231.64 L 270.03 217.83 A 86 86 0 0 0 263.37 150.58 Z" class="slice" style="transform-origin:188 192;opacity:1;fill:#34d399" transform="scale(1)"><title>Tue: 1090 contributions · 13.3% of the last 500 days</title><animateTransform attributeName="transform" type="scale" values="0.82;1" begin="0.25s" dur="0.6s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><animate attributeName="opacity" values="0;1" begin="0.25s" dur="0.6s" fill="freeze"/></path>
-    <path d="M 312.87 234.79 A 132 132 0 0 1 245.40 310.86 L 225.40 269.44 A 86 86 0 0 0 269.36 219.88 Z" class="slice" style="transform-origin:188 192;opacity:1;fill:#a78bfa" transform="scale(1)"><title>Wed: 1068 contributions · 13.0% of the last 500 days</title><animateTransform attributeName="transform" type="scale" values="0.82;1" begin="0.35s" dur="0.6s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><animate attributeName="opacity" values="0;1" begin="0.35s" dur="0.6s" fill="freeze"/></path>
-    <path d="M 242.40 312.27 A 132 132 0 0 1 164.82 321.95 L 172.90 276.66 A 86 86 0 0 0 223.44 270.36 Z" class="slice" style="transform-origin:188 192;opacity:1;fill:#60a5fa" transform="scale(1)"><title>Thu: 820 contributions · 10.0% of the last 500 days</title><animateTransform attributeName="transform" type="scale" values="0.82;1" begin="0.45s" dur="0.6s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><animate attributeName="opacity" values="0;1" begin="0.45s" dur="0.6s" fill="freeze"/></path>
-    <path d="M 161.56 321.33 A 132 132 0 0 1 84.11 273.43 L 120.31 245.05 A 86 86 0 0 0 170.78 276.26 Z" class="slice" style="transform-origin:188 192;opacity:1;fill:#fbbf24" transform="scale(1)"><title>Fri: 955 contributions · 11.6% of the last 500 days</title><animateTransform attributeName="transform" type="scale" values="0.82;1" begin="0.55s" dur="0.6s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><animate attributeName="opacity" values="0;1" begin="0.55s" dur="0.6s" fill="freeze"/></path>
-    <path d="M 82.09 270.79 A 132 132 0 0 1 71.22 130.47 L 111.92 151.91 A 86 86 0 0 0 119.00 243.33 Z" class="slice slice-peak" style="transform-origin:188 192;opacity:1;fill:#fb7185" transform="scale(1)"><title>Sat: 1505 contributions · 18.3% of the last 500 days</title><animate attributeName="opacity" values="1;0.68;1" dur="2.6s" begin="1.3s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" values="0.82;1" begin="0.65s" dur="0.6s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/></path>
-    <path d="M 72.80 127.55 A 132 132 0 0 1 186.34 60.01 L 186.92 106.01 A 86 86 0 0 0 112.95 150.01 Z" class="slice" style="transform-origin:188 192;opacity:1;fill:#f472b6" transform="scale(1)"><title>Sun: 1405 contributions · 17.1% of the last 500 days</title><animateTransform attributeName="transform" type="scale" values="0.82;1" begin="0.75s" dur="0.6s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><animate attributeName="opacity" values="0;1" begin="0.75s" dur="0.6s" fill="freeze"/></path>
-    <text x="242.90" y="101.84" text-anchor="middle" class="slice-label">Mon</text>
-    <text x="296.47" y="185.26" text-anchor="middle" class="slice-label">Tue</text>
-    <text x="269.55" y="268.32" text-anchor="middle" class="slice-label">Wed</text>
-    <text x="201.50" y="304.16" text-anchor="middle" class="slice-label">Thu</text>
-    <text x="130.67" y="288.71" text-anchor="middle" class="slice-label">Fri</text>
-    <text x="79.33" y="204.42" text-anchor="middle" class="slice-label">Sat</text>
-    <text x="132.27" y="102.32" text-anchor="middle" class="slice-label">Sun</text>
-    <text x="188" y="178" text-anchor="middle" class="center-num">8225</text>
-    <text x="188" y="200" text-anchor="middle" class="center-sub">500 days</text>
-    <text x="188" y="232" text-anchor="middle" class="center-streak">4-day streak</text>
+    <path d="M 201.70 70.01 A 120 120 0 0 1 303.89 129.95 L 267.53 150.96 A 78 78 0 0 0 201.10 112.01 Z" class="slice day-0" style="transform-origin:200 190;opacity:1" transform="scale(1)"><title>Mon: 1390 contributions · 16.9% of the last 500 days</title><animateTransform attributeName="transform" type="scale" values="0.84;1" begin="0.15s" dur="0.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><animate attributeName="opacity" values="0;1" begin="0.15s" dur="0.55s" fill="freeze"/></path>
+    <path d="M 305.55 132.91 A 120 120 0 0 1 314.36 226.35 L 274.34 213.63 A 78 78 0 0 0 268.61 152.89 Z" class="slice day-1" style="transform-origin:200 190;opacity:1" transform="scale(1)"><title>Tue: 1090 contributions · 13.2% of the last 500 days</title><animateTransform attributeName="transform" type="scale" values="0.84;1" begin="0.24s" dur="0.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><animate attributeName="opacity" values="0;1" begin="0.24s" dur="0.55s" fill="freeze"/></path>
+    <path d="M 313.29 229.57 A 120 120 0 0 1 251.98 298.16 L 233.79 260.30 A 78 78 0 0 0 273.64 215.72 Z" class="slice day-2" style="transform-origin:200 190;opacity:1" transform="scale(1)"><title>Wed: 1068 contributions · 13.0% of the last 500 days</title><animateTransform attributeName="transform" type="scale" values="0.84;1" begin="0.33s" dur="0.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><animate attributeName="opacity" values="0;1" begin="0.33s" dur="0.55s" fill="freeze"/></path>
+    <path d="M 248.90 299.58 A 120 120 0 0 1 178.78 308.11 L 186.20 266.77 A 78 78 0 0 0 231.79 261.23 Z" class="slice day-3" style="transform-origin:200 190;opacity:1" transform="scale(1)"><title>Thu: 820 contributions · 10.0% of the last 500 days</title><animateTransform attributeName="transform" type="scale" values="0.84;1" begin="0.42s" dur="0.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><animate attributeName="opacity" values="0;1" begin="0.42s" dur="0.55s" fill="freeze"/></path>
+    <path d="M 175.45 307.46 A 120 120 0 0 1 105.51 263.97 L 138.58 238.08 A 78 78 0 0 0 184.04 266.35 Z" class="slice day-4" style="transform-origin:200 190;opacity:1" transform="scale(1)"><title>Fri: 955 contributions · 11.6% of the last 500 days</title><animateTransform attributeName="transform" type="scale" values="0.84;1" begin="0.51s" dur="0.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><animate attributeName="opacity" values="0;1" begin="0.51s" dur="0.55s" fill="freeze"/></path>
+    <path d="M 103.46 261.27 A 120 120 0 0 1 93.81 134.12 L 130.97 153.68 A 78 78 0 0 0 137.25 236.32 Z" class="slice day-5 slice-peak" style="transform-origin:200 190;opacity:1" transform="scale(1)"><title>Sat: 1505 contributions · 18.3% of the last 500 days</title><animate attributeName="opacity" values="1;0.74;1" dur="2.8s" begin="1.3s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" values="0.84;1" begin="0.60s" dur="0.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/></path>
+    <path d="M 95.43 131.14 A 120 120 0 0 1 198.30 70.01 L 198.90 112.01 A 78 78 0 0 0 132.03 151.74 Z" class="slice day-6" style="transform-origin:200 190;opacity:1" transform="scale(1)"><title>Sun: 1405 contributions · 17.1% of the last 500 days</title><animateTransform attributeName="transform" type="scale" values="0.84;1" begin="0.69s" dur="0.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><animate attributeName="opacity" values="0;1" begin="0.69s" dur="0.55s" fill="freeze"/></path>
+    <text x="250.08" y="108.60" text-anchor="middle" class="slice-label">Mon</text>
+    <text x="298.56" y="184.70" text-anchor="middle" class="slice-label">Tue</text>
+    <text x="273.81" y="259.98" text-anchor="middle" class="slice-label">Wed</text>
+    <text x="211.95" y="292.28" text-anchor="middle" class="slice-label">Thu</text>
+    <text x="147.72" y="278.07" text-anchor="middle" class="slice-label">Fri</text>
+    <text x="101.28" y="201.49" text-anchor="middle" class="slice-label">Sat</text>
+    <text x="149.43" y="108.89" text-anchor="middle" class="slice-label">Sun</text>
+    <circle cx="200" cy="190" r="74" class="dial-inner-ring"/>
+    <text x="200" y="178" text-anchor="middle" class="center-num">8,233</text>
+    <line x1="178" y1="189" x2="222" y2="189" class="center-rule"/>
+    <text x="200" y="204" text-anchor="middle" class="center-sub">500 DAYS</text>
+    <text x="200" y="227" text-anchor="middle" class="center-streak">4-day streak</text>
   </g>
   <g class="legend">
-    <rect x="388" y="111" width="12" height="12" rx="2" style="fill:#22d3ee" class="legend-swatch"/>
-      <text x="410" y="120" class="legend-label">Mon</text>
-      <text x="584" y="120" text-anchor="end" class="legend-label">16.8%</text>
-    <rect x="388" y="135" width="12" height="12" rx="2" style="fill:#34d399" class="legend-swatch"/>
-      <text x="410" y="144" class="legend-label">Tue</text>
-      <text x="584" y="144" text-anchor="end" class="legend-label">13.3%</text>
-    <rect x="388" y="159" width="12" height="12" rx="2" style="fill:#a78bfa" class="legend-swatch"/>
-      <text x="410" y="168" class="legend-label">Wed</text>
-      <text x="584" y="168" text-anchor="end" class="legend-label">13.0%</text>
-    <rect x="388" y="183" width="12" height="12" rx="2" style="fill:#60a5fa" class="legend-swatch"/>
-      <text x="410" y="192" class="legend-label">Thu</text>
-      <text x="584" y="192" text-anchor="end" class="legend-label">10.0%</text>
-    <rect x="388" y="207" width="12" height="12" rx="2" style="fill:#fbbf24" class="legend-swatch"/>
-      <text x="410" y="216" class="legend-label">Fri</text>
-      <text x="584" y="216" text-anchor="end" class="legend-label">11.6%</text>
-    <rect x="388" y="231" width="12" height="12" rx="2" style="fill:#fb7185" class="legend-swatch swatch-peak"/>
-      <text x="410" y="240" class="legend-label legend-peak">Sat</text>
-      <text x="584" y="240" text-anchor="end" class="legend-label legend-peak">18.3%</text>
-    <rect x="388" y="255" width="12" height="12" rx="2" style="fill:#f472b6" class="legend-swatch"/>
-      <text x="410" y="264" class="legend-label">Sun</text>
-      <text x="584" y="264" text-anchor="end" class="legend-label">17.1%</text>
+    <g class="legend-row">
+      <rect x="398" y="86" width="314" height="23" rx="5.5" class="legend-pill-a"/>
+      <rect x="408" y="92.5" width="14" height="10" rx="2.5" class="legend-swatch day-0"/>
+      <text x="432" y="101.5" class="legend-label">Mon</text>
+      <rect x="480" y="95.5" width="28" height="4" rx="2" class="legend-bar day-0"/>
+      <text x="698" y="101.5" text-anchor="end" class="legend-val">16.9%</text>
+    </g>
+    <g class="legend-row">
+      <rect x="398" y="115" width="314" height="23" rx="5.5" class="legend-pill-b"/>
+      <rect x="408" y="121.5" width="14" height="10" rx="2.5" class="legend-swatch day-1"/>
+      <text x="432" y="130.5" class="legend-label">Tue</text>
+      <rect x="480" y="124.5" width="22" height="4" rx="2" class="legend-bar day-1"/>
+      <text x="698" y="130.5" text-anchor="end" class="legend-val">13.2%</text>
+    </g>
+    <g class="legend-row">
+      <rect x="398" y="144" width="314" height="23" rx="5.5" class="legend-pill-a"/>
+      <rect x="408" y="150.5" width="14" height="10" rx="2.5" class="legend-swatch day-2"/>
+      <text x="432" y="159.5" class="legend-label">Wed</text>
+      <rect x="480" y="153.5" width="21" height="4" rx="2" class="legend-bar day-2"/>
+      <text x="698" y="159.5" text-anchor="end" class="legend-val">13.0%</text>
+    </g>
+    <g class="legend-row">
+      <rect x="398" y="173" width="314" height="23" rx="5.5" class="legend-pill-b"/>
+      <rect x="408" y="179.5" width="14" height="10" rx="2.5" class="legend-swatch day-3"/>
+      <text x="432" y="188.5" class="legend-label">Thu</text>
+      <rect x="480" y="182.5" width="16" height="4" rx="2" class="legend-bar day-3"/>
+      <text x="698" y="188.5" text-anchor="end" class="legend-val">10.0%</text>
+    </g>
+    <g class="legend-row">
+      <rect x="398" y="202" width="314" height="23" rx="5.5" class="legend-pill-a"/>
+      <rect x="408" y="208.5" width="14" height="10" rx="2.5" class="legend-swatch day-4"/>
+      <text x="432" y="217.5" class="legend-label">Fri</text>
+      <rect x="480" y="211.5" width="19" height="4" rx="2" class="legend-bar day-4"/>
+      <text x="698" y="217.5" text-anchor="end" class="legend-val">11.6%</text>
+    </g>
+    <g class="legend-row">
+      <rect x="398" y="231" width="314" height="23" rx="5.5" class="legend-pill-b legend-pill-peak"/>
+      <rect x="408" y="237.5" width="14" height="10" rx="2.5" class="legend-swatch day-5 swatch-peak"/>
+      <text x="432" y="246.5" class="legend-label legend-peak">Sat</text>
+      <rect x="480" y="240.5" width="30" height="4" rx="2" class="legend-bar day-5"/>
+      <text x="698" y="246.5" text-anchor="end" class="legend-val legend-peak">18.3%</text>
+    </g>
+    <g class="legend-row">
+      <rect x="398" y="260" width="314" height="23" rx="5.5" class="legend-pill-a"/>
+      <rect x="408" y="266.5" width="14" height="10" rx="2.5" class="legend-swatch day-6"/>
+      <text x="432" y="275.5" class="legend-label">Sun</text>
+      <rect x="480" y="269.5" width="28" height="4" rx="2" class="legend-bar day-6"/>
+      <text x="698" y="275.5" text-anchor="end" class="legend-val">17.1%</text>
+    </g>
   </g>
 
 </svg>

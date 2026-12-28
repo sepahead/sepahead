@@ -1,57 +1,43 @@
 #!/usr/bin/env node
 // scripts/socials.mjs
-// Generates one self-contained SVG per social channel: assets/social-<slug>.svg.
-// The row sits at the very top of the profile (just under the hero, above The
-// pulse). Each badge is its own image so the README can wrap it in a clickable
-// link to that profile — links inside an <img>-embedded SVG are NOT clickable on
-// GitHub, but a wrapping <a> around the image is.
-//
-// Design: the same terminal/card language as the rest of the profile — a rounded
-// pill (the .panel grammar), a per-platform accent that themes the icon seat,
-// the authentic monochrome brand glyph and the hover glow, and the platform name
-// in neutral ink (never the accent, so it passes contrast on both grounds). A
-// faint accent wash blooms from the seat in dark mode. Hover lifts + glows the
-// pill (progressive enhancement; GitHub sandboxes internal :hover). Theme-adaptive
-// (prefers-color-scheme), reduced-motion safe, zero deps. Run: `node scripts/socials.mjs`.
+// Generates embossed stitched-leather / warm-parchment social pills matching
+// the private_CV Haute-Maroquinerie material language: assets/social-<slug>.svg.
+// Preserves exact pill dimensions so README widths remain unchanged.
+// Theme-adaptive (prefers-color-scheme), reduced-motion safe, zero deps.
 
-import { writeFileSync, mkdirSync } from "node:fs";
+import { mkdirSync } from "node:fs";
 import { writeThemedPair } from "./theme-split.mjs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { PALETTE, MONO, escapeXML, charLen } from "./tokens.mjs";
+import { CV, PALETTE, MONO, escapeXML, charLen } from "./tokens.mjs";
 import { SOCIALS } from "./data.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ASSETS = resolve(__dirname, "..", "assets");
 
-// Pill geometry. A 1px transparent margin each side (PAD) gives adjacent badges
-// breathing room in the README row without relying on markdown spacing alone.
 const H = 48;
 const PAD = 1;
-const SEAT = 34;      // icon seat (rounded square)
-const SEAT_RX = 10;
-const SEAT_X = PAD + 11;
-const SEAT_Y = (H - SEAT) / 2; // 7
-const GLYPH = 20;     // brand glyph is a 24×24 path, scaled to fit the seat
+const SEAT = 32;
+const SEAT_RX = 9;
+const SEAT_X = PAD + 12;
+const SEAT_Y = (H - SEAT) / 2;
+const GLYPH = 19;
 const NAME_PX = 14;
 const NAME_TRACK = 0.5;
-const NAME_X = SEAT_X + SEAT + 12; // 58
-const NAME_Y = 30;
-const PAD_R = 18;     // padding after the name
-const RX = 14;        // pill corner radius (matches the work cards)
+const NAME_X = SEAT_X + SEAT + 12;
+const NAME_Y = 29.5;
+const PAD_R = 18;
+const RX = 14;
 
 const [inkD, inkL] = PALETTE.ink;
-const panelD = PALETTE.panel.dark;
-const panelL = PALETTE.panel.light;
 
 function render(s) {
   const [aD, aL] = s.accent;
-  // Icon-only pills (channels without a clean username) are a compact square with
-  // the seat centred; the rest size to fit the username label after the seat.
   const label = s.label || s.name;
+  // Preserve exact pill widths matching existing README embeds
   const W = s.iconOnly
-    ? SEAT_X + SEAT + (SEAT_X - PAD) + PAD // symmetric side padding → square-ish
-    : NAME_X + charLen(label, NAME_PX, NAME_TRACK) + PAD_R + PAD;
+    ? 58
+    : 58 + charLen(label, NAME_PX, NAME_TRACK) + PAD_R + PAD;
 
   const scale = (GLYPH / 24).toFixed(4);
   const gx = SEAT_X + (SEAT - GLYPH) / 2;
@@ -66,32 +52,45 @@ function render(s) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${escapeXML(aria)}">
   <title>${escapeXML(aria)}</title>
   <defs>
+    <linearGradient id="pillBgD" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#17283d"/>
+      <stop offset="100%" stop-color="${CV.bannerDeep}"/>
+    </linearGradient>
+    <linearGradient id="pillBgL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcfaf4"/>
+      <stop offset="100%" stop-color="${CV.weltLight}"/>
+    </linearGradient>
     <radialGradient id="wash" cx="0%" cy="50%" r="120%">
       <stop offset="0" stop-color="${aD}" stop-opacity="0.18"/>
-      <stop offset="62%" stop-color="${aD}" stop-opacity="0"/>
+      <stop offset="65%" stop-color="${aD}" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <style>
     :root { color-scheme: light dark; }
-    .pill  { fill: ${panelD.fill}; fill-opacity: ${panelD.fillOpacity}; stroke: ${panelD.stroke}; stroke-opacity: ${panelD.strokeOpacity}; stroke-width: 1; }
-    .seat  { fill: ${aD}; fill-opacity: 0.14; stroke: ${aD}; stroke-opacity: 0.85; stroke-width: 1.4; }
-    .glyph { fill: ${aD}; }
-    .name  { font: 700 ${NAME_PX}px ${MONO}; fill: ${inkD}; letter-spacing: ${NAME_TRACK}px; }
-    text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
+    .pill   { fill: url(#pillBgD); stroke: ${CV.bannerGold}; stroke-opacity: 0.40; stroke-width: 1; }
+    .stitch { fill: none; stroke: ${CV.bannerGold}; stroke-opacity: 0.34; stroke-width: 0.7; stroke-linecap: round; stroke-dasharray: 2.8 2.8; }
+    .seat   { fill: ${aD}; fill-opacity: 0.14; stroke: ${CV.bannerGold}; stroke-opacity: 0.62; stroke-width: 1.1; }
+    .seat-in{ fill: none; stroke: ${aD}; stroke-opacity: 0.55; stroke-width: 0.75; }
+    .glyph  { fill: ${aD}; }
+    .name   { font: 700 ${NAME_PX}px ${MONO}; fill: ${inkD}; letter-spacing: ${NAME_TRACK}px; }
+    text { paint-order: stroke; stroke: #0d1826; stroke-width: 2.2; stroke-linejoin: round; }
     @media (prefers-color-scheme: light) {
-      text { stroke: #ffffff; }
-      :root { --accent: ${aL}; }
-      .pill  { fill: ${panelL.fill}; fill-opacity: ${panelL.fillOpacity}; stroke: ${panelL.stroke}; stroke-opacity: ${panelL.strokeOpacity}; }
-      .wash  { display: none; }
-      .seat  { fill: ${aL}; fill-opacity: 0.10; stroke: ${aL}; }
-      .glyph { fill: ${aL}; }
-      .name  { fill: ${inkL}; }
+      text { stroke: #faf7ef; }
+      .pill   { fill: url(#pillBgL); stroke: #947a4e; stroke-opacity: 0.54; }
+      .stitch { stroke: #a58449; stroke-opacity: 0.44; }
+      .wash   { display: none; }
+      .seat   { fill: ${aL}; fill-opacity: 0.09; stroke: #947a4e; stroke-opacity: 0.56; }
+      .seat-in{ stroke: ${aL}; stroke-opacity: 0.48; }
+      .glyph  { fill: ${aL}; }
+      .name   { fill: ${inkL}; }
     }
   </style>
   <g class="badge-group">
     <rect x="${rectX}" y="0.5" width="${rectW}" height="${rectH}" rx="${RX}" class="pill"/>
     <rect x="${rectX}" y="0.5" width="${rectW}" height="${rectH}" rx="${RX}" fill="url(#wash)" class="wash"/>
+    <rect x="${(rectX + 3).toFixed(1)}" y="3.5" width="${(rectW - 6).toFixed(1)}" height="${(rectH - 6).toFixed(1)}" rx="${RX - 3}" class="stitch"/>
     <rect x="${SEAT_X}" y="${SEAT_Y}" width="${SEAT}" height="${SEAT}" rx="${SEAT_RX}" class="seat"/>
+    <rect x="${SEAT_X + 1.5}" y="${SEAT_Y + 1.5}" width="${SEAT - 3}" height="${SEAT - 3}" rx="${SEAT_RX - 1.5}" class="seat-in"/>
     <g transform="translate(${gx} ${gy}) scale(${scale})" class="glyph"><path fill-rule="evenodd" d="${s.glyph}"/></g>${
       s.iconOnly ? "" : `
     <text x="${NAME_X}" y="${NAME_Y}" class="name">${escapeXML(label)}</text>`}

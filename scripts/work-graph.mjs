@@ -37,6 +37,7 @@ import { fileURLToPath } from "node:url";
 import { ECOSYSTEM_EDGES, EDGE_TYPES, HALDIR_NCP, LOCAL_NCP, validateEcosystemEdges } from "./ecosystem.mjs";
 import { localOwnershipSvg } from "./work-graph-local.mjs";
 import { staticSvg } from "./svg-motion.mjs";
+import { CV, SANS, folioCSS, folioFrameMarkup, folioGradientDefs, minaKhaniPattern, regDiamond } from "./tokens.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_PATH = resolve(__dirname, "..", "assets", "work-graph.svg");
@@ -1801,22 +1802,24 @@ const nodeEls = Object.values(nodes).map(nodeMark);
 // amber (the connective protocol literally framing the work it connects).
 // ---------------------------------------------------------------------------
 const frame = `<g class="frame">
-    <line x1="27" y1="11" x2="833" y2="11" class="wg-rule"/>
-    <path d="M 37 11 H 27 A 16 16 0 0 0 11 27 V 37" class="wg-bracket"/>
-    <path d="M 823 11 H 833 A 16 16 0 0 1 849 27 V 37" class="wg-bracket"/>
-    <path d="M 849 ${H - 37} V ${H - 27} A 16 16 0 0 1 833 ${H - 11} H 823" class="wg-bracket"/>
-    <path d="M 37 ${H - 11} H 27 A 16 16 0 0 1 11 ${H - 27} V ${H - 37}" class="wg-bracket"/>
+    <path d="M 39 14 H 28 A 14 14 0 0 0 14 28 V 39" class="wg-bracket"/>
+    <path d="M 821 14 H 832 A 14 14 0 0 1 846 28 V 39" class="wg-bracket"/>
+    <path d="M 846 ${H - 39} V ${H - 28} A 14 14 0 0 1 832 ${H - 14} H 821" class="wg-bracket"/>
+    <path d="M 39 ${H - 14} H 28 A 14 14 0 0 1 14 ${H - 28} V ${H - 39}" class="wg-bracket"/>
   </g>`;
 
 // ---------------------------------------------------------------------------
 // Assemble.
 // ---------------------------------------------------------------------------
 const aria = [LOCAL_NCP.title, LOCAL_NCP.summary, LOCAL_NCP.transport, LOCAL_NCP.boundary, LOCAL_NCP.monitor, LOCAL_NCP.availability, LOCAL_NCP.research, LOCAL_NCP.status].join(" ");
+const wgFolioCss = folioCSS("wg");
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${escapeXML(aria)}">
   <title>NCP interfaces and project relationships</title>
   <desc>${escapeXML(aria)}</desc>
   <defs>
+    ${folioGradientDefs("wg")}
+    ${minaKhaniPattern("wgMina", "silk-stroke", "silk-dot")}
     <radialGradient id="hubGrad" cx="50%" cy="42%" r="65%">
       <stop offset="0%" stop-color="#06281d"/>
       <stop offset="100%" stop-color="#0a1117"/>
@@ -1847,35 +1850,37 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
   </defs>
   <style>
     :root { color-scheme: light dark; }
-    .cap        { font: 400 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; }
-    .boundary-note { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9da7b3; }
+    ${wgFolioCss.dark}
+    .reg-diamond { fill: ${CV.bannerChampagne}; }
+    .cap        { font: 700 11px ${SANS}; fill: ${CV.bannerLabel}; }
+    .boundary-note { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9baab9; }
     .edge-runtime, .edge-library, .edge-library-head, .edge-environment, .edge-dataset, .edge-contract, .edge-tool { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .edge-clearance { fill: none; stroke: #0d1117; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+    .edge-clearance { fill: none; stroke: #0d1826; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
     .edge-clearance-protocol { stroke-width: 12; }
-    .edge-runtime { stroke: #fbbf24; stroke-width: 2.1; }
-    .edge-runtime-head { fill: #fbbf24; }
-    .edge-library { stroke: #6ee7b7; stroke-width: 2.1; stroke-dasharray: 8 5; }
-    .edge-library-head { stroke: #6ee7b7; stroke-width: 2.1; }
-    .edge-environment { stroke: #d1c0a2; stroke-width: 2.3; stroke-dasharray: 16 7; }
-    .edge-environment-head { fill: #d1c0a2; }
-    .edge-status { font-size: 9.5px; fill: #9da7b3; }
-    .edge-dataset { stroke: #8291a6; stroke-width: 1.9; stroke-dasharray: 1 6; }
-    .edge-tool { stroke: #8291a6; stroke-width: 1.9; stroke-dasharray: 6 5; }
-    .edge-supply-head { fill: #8291a6; }
-    .edge-contract { stroke: #fbbf24; stroke-width: 2.1; }
-    .edge-contract-head { fill: #fbbf24; }
-    .edge-label, .legend-label, .legend-key { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c9d1d9; letter-spacing: 0 !important; text-transform: none !important; }
-    .legend-key { font-size: 10.5px; fill: #9da7b3; }
+    .edge-runtime { stroke: #e8b84b; stroke-width: 2.1; }
+    .edge-runtime-head { fill: #e8b84b; }
+    .edge-library { stroke: #4ec6c2; stroke-width: 2.1; stroke-dasharray: 8 5; }
+    .edge-library-head { stroke: #4ec6c2; stroke-width: 2.1; }
+    .edge-environment { stroke: #d4c3a3; stroke-width: 2.3; stroke-dasharray: 16 7; }
+    .edge-environment-head { fill: #d4c3a3; }
+    .edge-status { font-size: 9.5px; fill: #9baab9; }
+    .edge-dataset { stroke: #899cb0; stroke-width: 1.9; stroke-dasharray: 1 6; }
+    .edge-tool { stroke: #899cb0; stroke-width: 1.9; stroke-dasharray: 6 5; }
+    .edge-supply-head { fill: #899cb0; }
+    .edge-contract { stroke: #e8b84b; stroke-width: 2.1; }
+    .edge-contract-head { fill: #e8b84b; }
+    .edge-label, .legend-label, .legend-key { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: ${CV.bannerIvory}; letter-spacing: 0 !important; text-transform: none !important; }
+    .legend-key { font-size: 10.5px; fill: #9baab9; }
     .edge-label { stroke-width: 5px !important; }
     .edge-label-environment { font-size: 10.5px; }
-    .edge-label-protocol { fill: #fcd34d; }
-    .edge-label-library { fill: #a7f3d0; }
-    .edge-label-dataset, .edge-label-tool { fill: #9da7b3; font-size: 10.5px; }
-    .edge-label-contract { fill: #fcd34d; }
+    .edge-label-protocol { fill: ${CV.bannerChampagne}; }
+    .edge-label-library { fill: #9ae5e2; }
+    .edge-label-dataset, .edge-label-tool { fill: #9baab9; font-size: 10.5px; }
+    .edge-label-contract { fill: ${CV.bannerChampagne}; }
     .legend-label { font-size: 13px; }
-    .scope-box { fill: none; stroke: #8291a6; stroke-width: 1; stroke-dasharray: 5 5; }
-    .chip       { fill: #0d1117; stroke-width: 1.5; }
-    .chip-label { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c9d1d9; }
+    .scope-box { fill: none; stroke: #899cb0; stroke-width: 1; stroke-dasharray: 5 5; }
+    .chip       { fill: #0d1826; stroke-width: 1.5; }
+    .chip-label { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: ${CV.bannerIvory}; }
     .hub-fill   { fill: url(#hubGrad); }
     .hub-ring   { fill: none; stroke: url(#hubBezel); stroke-width: 2.2; }
     .hub-glow   { fill: none; stroke: #34d399; stroke-width: 6; stroke-opacity: 0.18; filter: url(#soft); }
@@ -1972,7 +1977,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
     .mw-ring      { fill: none; stroke: url(#mwBezel); stroke-width: 2.2; }
     .mw-groove    { fill: none; stroke: #05070b; stroke-opacity: 0.5; stroke-width: 1; }
     .mw-hairline  { fill: none; stroke: #2b333d; stroke-opacity: 0.55; stroke-width: 1; }
-    .gal-label  { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #ef4444; }
+    .gal-label  { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #e5ba48; }
     .haldir-label    { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #2dd4bf; }
     .cba-label       { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #93c5fd; }
     .cba-glow        { fill: none; stroke: #7dd3fc; stroke-width: 3.5; stroke-opacity: 0.22; filter: url(#soft); stroke-linejoin: round; }
@@ -2021,58 +2026,59 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
     .rfa-record      { fill: #17070c; fill-opacity: 0.94; stroke: #fda4af; stroke-width: 0.8; stroke-opacity: 0.62; }
     .rfa-sample      { fill: none; stroke: #ffe4e6; stroke-width: 0.75; stroke-opacity: 0.88; stroke-linecap: round; stroke-linejoin: round; }
     .rfa-focus       { fill: none; stroke: #fff1f2; stroke-width: 1.05; stroke-linecap: round; filter: url(#edgeGlow); }
-    .wg-rule    { stroke: #30363d; stroke-width: 1; stroke-opacity: 0.55; }
-    .wg-bracket { fill: none; stroke: #fbbf24; stroke-width: 1.5; stroke-linecap: round; stroke-opacity: 0.85; }
-    .panel      { fill: #ffffff; fill-opacity: 0.022; stroke: #ffffff; stroke-opacity: 0.07; }
-    text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; text-transform: uppercase; letter-spacing: 2.5px; }
+    .wg-rule    { stroke: ${CV.bannerGold}; stroke-width: 0.9; stroke-opacity: 0.36; stroke-dasharray: 3.2 3.2; stroke-linecap: round; }
+    .wg-bracket { fill: none; stroke: ${CV.bannerGold}; stroke-width: 1.55; stroke-linecap: round; stroke-opacity: 0.82; }
+    text { paint-order: stroke; stroke: #0d1826; stroke-width: 2.6; stroke-linejoin: round; text-transform: uppercase; letter-spacing: 2.5px; }
     @media (prefers-color-scheme: light) {
-      .boundary-note { fill: #57606a; }
-      text { stroke: #ffffff; }
-      .cap { fill: #57606a; }
-      .edge-runtime { stroke: #985700; } .edge-runtime-head { fill: #985700; }
-      .edge-library, .edge-library-head { stroke: #087859; }
-      .edge-dataset, .edge-tool { stroke: #607086; } .edge-supply-head { fill: #607086; }
+      ${wgFolioCss.light}
+      .reg-diamond { fill: ${CV.bronze[1]}; }
+      .boundary-note { fill: ${CV.mutedLight}; }
+      text { stroke: #fbf9f3; }
+      .cap { fill: ${CV.bronze[1]}; }
+      .edge-runtime { stroke: #965c18; } .edge-runtime-head { fill: #965c18; }
+      .edge-library, .edge-library-head { stroke: #195554; }
+      .edge-dataset, .edge-tool { stroke: #5b6e82; } .edge-supply-head { fill: #5b6e82; }
       .edge-environment { stroke: #786044; } .edge-environment-head { fill: #786044; }
-      .edge-status { fill: #607086; }
-      .edge-label-dataset, .edge-label-tool { fill: #607086; }
-      .edge-clearance { stroke: #f7f8f9; }
-      .edge-contract { stroke: #985700; } .edge-contract-head { fill: #985700; }
-      .edge-label, .legend-label { fill: #435365; } .legend-key { fill: #607086; }
-      .edge-label-protocol { fill: #805000; }
-      .edge-label-library { fill: #08664d; }
-      .edge-label-contract { fill: #805000; }
-      .chip { fill: #ffffff; }
-      .chip-label { fill: #1f2328; }
-      .hub-glow { stroke: #059669; stroke-opacity: 0.12; }
-      .hub-label { fill: #059669; }
-      .logo-label { fill: #57626f; }
-      .tri-label { fill: #6d28d9; }
-      .gate-label { fill: #b45309; }
-      .cube-label { fill: #c2410c; }
+      .edge-status { fill: #5b6e82; }
+      .edge-label-dataset, .edge-label-tool { fill: #5b6e82; }
+      .edge-clearance { stroke: #fbf9f3; }
+      .edge-contract { stroke: #965c18; } .edge-contract-head { fill: #965c18; }
+      .edge-label, .legend-label { fill: ${CV.prussianInk}; } .legend-key { fill: ${CV.mutedLight}; }
+      .edge-label-protocol { fill: #8a500b; }
+      .edge-label-library { fill: #195554; }
+      .edge-label-contract { fill: #8a500b; }
+      .chip { fill: #fbf9f3; }
+      .chip-label { fill: ${CV.prussianInk}; }
+      .hub-glow { stroke: #14664b; stroke-opacity: 0.12; }
+      .hub-label { fill: #14664b; }
+      .logo-label { fill: #1e5f74; }
+      .tri-label { fill: #58488a; }
+      .gate-label { fill: #8f5610; }
+      .cube-label { fill: #7e5236; }
       .flag-edge { stroke: #000000; stroke-opacity: 0.25; }
-      .vox-label { fill: #c026d3; }
-      .raven-label { fill: #425c47; }
-      .raven-cursor { fill: #425c47; }
-      .radar-label { fill: #0284c7; }
-      .gal-label { fill: #dc2626; }
-      .haldir-label { fill: #0d9488; }
-      .cba-label { fill: #1d4ed8; }
+      .vox-label { fill: #744c84; }
+      .raven-label { fill: #3f522a; }
+      .raven-cursor { fill: #3f522a; }
+      .radar-label { fill: #24628c; }
+      .gal-label { fill: #8a5e10; }
+      .haldir-label { fill: #1e6b62; }
+      .cba-label { fill: #265898; }
       .cba-hairline { stroke: #334155; stroke-opacity: 0.42; }
       .cba-glow { stroke-opacity: 0.13; }
-      .rfa-label { fill: #be123c; }
+      .rfa-label { fill: #902a44; }
       .rfa-hairline { stroke: #4c0519; stroke-opacity: 0.38; }
       .rfa-glow { stroke-opacity: 0.08; }
-      .wg-rule { stroke: #d0d7de; stroke-opacity: 0.9; }
-      .wg-bracket { stroke: #b45309; }
-      .panel { fill: #0b1f2a; fill-opacity: 0.025; stroke: #0b1f2a; stroke-opacity: 0.08; }
+      .wg-rule { stroke: #9c7e47; stroke-opacity: 0.48; }
+      .wg-bracket { stroke: #8a5e00; stroke-opacity: 0.85; }
     }
     @media (prefers-reduced-motion: reduce) {
       animate, animateMotion, animateTransform { display: none; }
     }
   </style>
 
-  <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" class="panel"/>
-  <text x="40" y="40" class="cap">THE&#160;SYSTEM&#160;//&#160;HOW&#160;THE&#160;WORK&#160;CONNECTS</text>
+  ${folioFrameMarkup({ x: 0.5, y: 0.5, w: W - 1, h: H - 1, rx: 16, welt: 6, idPrefix: "wg", patternId: "wgMina", crownInset: 34, crownHalfH: 1.2 })}
+  ${regDiamond(32, 36, 3.6)}
+  <text x="44" y="40" class="cap">THE&#160;SYSTEM&#160;//&#160;HOW&#160;THE&#160;WORK&#160;CONNECTS</text>
   <text x="820" y="40" text-anchor="end" class="cap">INTERFACES&#160;//&#160;DEPENDENCIES</text>
   <line x1="40" y1="760" x2="820" y2="760" class="wg-rule"/>
   <text x="40" y="787" class="cap">CONNECTION TYPES</text>

@@ -1,30 +1,34 @@
 #!/usr/bin/env node
 // scripts/repo-tree.mjs
-// Generates assets/repo-tree.svg, a `tree ~/sep` directory listing of the public
-// "More repositories" for the Selected-work sub-section. Twin of connect.svg /
-// agents.svg grammar (rounded panel, accent spine, top sweep, blinking cursor,
-// comms-rail flow) but VIOLET-accented to inherit the parent "02 Selected work"
-// section (subordinate, not a new hero). The sub-header banner (title-more.svg)
-// carries the section title, so the panel itself opens straight on the command.
-// The ├─/└─ branches are drawn paths, not glyphs. The star/fork badges
-// auto-refresh from the live repos when a token is present (the work-cards cron
-// runs this too); baked-in values are the fallback. Display-only (the README
-// carries the real click row). Theme-adaptive, reduced-motion safe, zero deps.
-// Run: `node scripts/repo-tree.mjs`.
+// Generates assets/repo-tree.svg — Haute-Maroquinerie stitched-leather folio
+// directory listing of the public "More repositories" under Selected Work.
+// Midnight Prussian Sapphire stitched leather (dark) / Warm Alabaster Parchment
+// stitched leather (light) with Mina-Khani silk watermark, 3-zone Art Deco
+// crowns, antique-brass tree branches, and satin-champagne comms rail.
+// Theme-adaptive, reduced-motion safe, zero deps.
 
-import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { writeThemedPair } from "./theme-split.mjs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { PALETTE, MONO, escapeXML, charLen, sweepDefs, CURBLINK_KEYFRAMES } from "./tokens.mjs";
+import {
+  CV,
+  PALETTE,
+  MONO,
+  CURBLINK_KEYFRAMES,
+  escapeXML,
+  charLen,
+  folioCSS,
+  folioFrameMarkup,
+  folioGradientDefs,
+  minaKhaniPattern,
+  sweepDefs,
+} from "./tokens.mjs";
 import { REPOS } from "./data.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(__dirname, "..", "assets", "repo-tree.svg");
 
-// Live badge refresh (mirrors work-cards.mjs). Seed from the last published
-// tree, then use authenticated live counts when available. data.mjs is only the
-// first-generation fallback.
 async function hydrateBadges(list) {
   try {
     const committed = readFileSync(
@@ -41,7 +45,7 @@ async function hydrateBadges(list) {
       if (Number.isFinite(count)) r.count = count;
     }
   } catch {
-    // First generation: no published tree yet; data.mjs remains the fallback.
+    // First generation fallback
   }
 
   const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || "";
@@ -69,9 +73,7 @@ async function hydrateBadges(list) {
 }
 await hydrateBadges(REPOS);
 
-// ---------------------------------------------------------------------------
-// Layout (everything derives from REPOS.length, so the tree reflows on edit).
-// ---------------------------------------------------------------------------
+// Layout (preserves exact 860 × 258 viewBox for 5 repos)
 const W = 860;
 const X = 40;
 const RIGHT = 820;
@@ -92,15 +94,22 @@ const spineEnd = H - 18;
 const [inkD, inkL] = PALETTE.ink;
 const [mutedD, mutedL] = PALETTE.muted;
 const [ruleD, ruleL] = PALETTE.rule;
-const [vioD, vioL] = PALETTE.accents.work;
+const [goldD, goldL] = PALETTE.accents.work;
+const [tealD, tealL] = PALETTE.accents.pulse;
 const [flowD, flowL] = PALETTE.flow;
-const pD = PALETTE.panel.dark;
-const pL = PALETTE.panel.light;
+const fCss = folioCSS("rt");
 
 const HEADER = "❯ tree ~/sep --pub --sort activity";
 const cmdCursorX = X + charLen(HEADER, 14, 0) + 6;
 
-const sweepFwd = sweepDefs("sweepFwd", { x1from: -120, x1to: RIGHT, x2from: 0, x2to: RIGHT + 120, color: vioD, dur: "3.4s" });
+const sweepFwd = sweepDefs("sweepFwd", {
+  x1from: -120,
+  x1to: RIGHT,
+  x2from: 0,
+  x2to: RIGHT + 120,
+  color: CV.bannerChampagne,
+  dur: "3.6s",
+});
 
 const rows = REPOS.map((r, i) => {
   const baseline = ROW0_Y + i * PITCH;
@@ -111,7 +120,7 @@ const rows = REPOS.map((r, i) => {
     const text = r.metric === "forks" ? `forks ${r.count}` : `&#9733;${r.count}`;
     badge = `<text x="${bx}" y="${baseline}" class="badge">${text}</text>`;
   }
-  return `  <path d="M${TRUNK_X} ${cy} H68" class="branch"/><text x="${NAME_X}" y="${baseline}" class="name">${escapeXML(r.name)}</text>${badge}<text x="${NOTE_RIGHT}" y="${baseline}" text-anchor="end" class="note">// ${escapeXML(r.area)}</text>`;
+  return `  <path d="M${TRUNK_X} ${cy} H66" class="branch"/><circle cx="67.5" cy="${cy}" r="1.7" class="branch-dot"/><text x="${NAME_X}" y="${baseline}" class="name">${escapeXML(r.name)}</text>${badge}<text x="${NOTE_RIGHT}" y="${baseline}" text-anchor="end" class="note">// ${escapeXML(r.area)}</text>`;
 }).join("\n");
 
 const aria =
@@ -123,30 +132,39 @@ const aria =
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${escapeXML(aria)}">
   <title>More repositories</title>
-  <defs>${sweepFwd}</defs>
+  <defs>
+    ${folioGradientDefs("rt")}
+    ${minaKhaniPattern("rtMina", "silk-stroke", "silk-dot")}
+    ${sweepFwd}
+  </defs>
   <style>
     :root { color-scheme: light dark; }
-    .panel { fill: ${pD.fill}; fill-opacity: ${pD.fillOpacity}; stroke: ${pD.stroke}; stroke-opacity: ${pD.strokeOpacity}; }
-    .spine { stroke: ${vioD}; stroke-width: 4; stroke-linecap: round; }
-    .prompt{ font: 600 14px ${MONO}; fill: ${vioD}; }
+    ${fCss.dark}
+    .spine { fill: ${goldD}; }
+    .prompt{ font: 600 14px ${MONO}; fill: ${goldD}; }
     .cmd   { font: 600 14px ${MONO}; fill: ${inkD}; }
     .arg, .flag { font: 600 14px ${MONO}; fill: ${mutedD}; }
-    .val, .root { font: 600 14px ${MONO}; fill: ${vioD}; }
-    .branch{ stroke: ${vioD}; stroke-opacity: 0.55; stroke-width: 1.4; fill: none; stroke-linecap: round; }
+    .val   { font: 600 14px ${MONO}; fill: ${tealD}; }
+    .root  { font: 700 14px ${MONO}; fill: ${CV.bannerChampagne}; }
+    .branch{ stroke: ${goldD}; stroke-opacity: 0.62; stroke-width: 1.3; fill: none; stroke-linecap: round; }
+    .branch-dot { fill: ${tealD}; }
     .name  { font: 600 14px ${MONO}; fill: ${inkD}; }
-    .badge { font: 600 11px ${MONO}; fill: ${vioD}; }
+    .badge { font: 600 11px ${MONO}; fill: ${CV.bannerChampagne}; }
     .note  { font: 400 12.5px ${MONO}; fill: ${mutedD}; }
     .rail  { stroke: ${ruleD}; stroke-width: 1; }
-    .flow  { fill: none; stroke: ${flowD}; stroke-width: 2.4; stroke-dasharray: 1.5 9; stroke-linecap: round; opacity: 0.9; }
-    .cursor{ fill: ${vioD}; animation: curblink 1s steps(1) infinite; }
+    .flow  { fill: none; stroke: ${flowD}; stroke-width: 2.2; stroke-dasharray: 1.5 9; stroke-linecap: round; opacity: 0.85; }
+    .cursor{ fill: ${goldD}; animation: curblink 1s steps(1) infinite; }
     ${CURBLINK_KEYFRAMES}
-    text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
+    text { paint-order: stroke; stroke: #0d1826; stroke-width: 2.2; stroke-linejoin: round; }
     @media (prefers-color-scheme: light) {
-      text { stroke: #ffffff; }
-      .panel { fill: ${pL.fill}; fill-opacity: ${pL.fillOpacity}; stroke: ${pL.stroke}; stroke-opacity: ${pL.strokeOpacity}; }
-      .spine, .branch { stroke: ${vioL}; }
-      .prompt, .val, .root, .badge { fill: ${vioL}; }
-      .cursor { fill: ${vioL}; }
+      text { stroke: #fbf9f3; }
+      ${fCss.light}
+      .spine { fill: ${goldL}; }
+      .branch { stroke: ${goldL}; stroke-opacity: 0.56; }
+      .branch-dot { fill: ${tealL}; }
+      .prompt, .root, .badge { fill: ${goldL}; }
+      .val { fill: ${tealL}; }
+      .cursor { fill: ${goldL}; }
       .cmd, .name { fill: ${inkL}; }
       .arg, .flag, .note { fill: ${mutedL}; }
       .rail { stroke: ${ruleL}; }
@@ -159,12 +177,12 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
     }
   </style>
 
-  <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" class="panel"/>
-  <rect x="${X}" y="0.5" width="${RIGHT - X}" height="3" rx="1.5" fill="url(#sweepFwd)"/>
-  <path d="M6 16 V${spineEnd}" class="spine"/>
+  ${folioFrameMarkup({ x: 0.5, y: 0.5, w: W - 1, h: H - 1, rx: 16, welt: 5.5, idPrefix: "rt", patternId: "rtMina", crownInset: 28, crownHalfH: 1.1 })}
+  <rect x="${X}" y="1.5" width="${RIGHT - X}" height="2.4" rx="1.2" fill="url(#sweepFwd)" opacity="0.72"/>
+  <path d="M16 18 L18 22 V${spineEnd - 4} L16 ${spineEnd} L14 ${spineEnd - 4} V22 Z" class="spine"/>
 
-  <text x="${X}" y="${PROMPT_Y}"><tspan class="prompt">&#10095; </tspan><tspan class="cmd">tree </tspan><tspan class="arg">~/sep </tspan><tspan class="flag">--pub --sort </tspan><tspan class="val">activity</tspan></text>
-  <rect x="${cmdCursorX.toFixed(0)}" y="${PROMPT_Y - 13}" width="9" height="15" rx="1" class="cursor"/>
+  <text x="${X}" y="${PROMPT_Y}"><tspan class="prompt">&#10095;</tspan><tspan class="cmd" dx="8.4">tree</tspan><tspan class="arg" dx="8.4">~/sep</tspan><tspan class="flag" dx="8.4">--pub</tspan><tspan class="flag" dx="8.4">--sort</tspan><tspan class="val" dx="8.4">activity</tspan></text>
+  <rect x="${cmdCursorX.toFixed(0)}" y="${PROMPT_Y - 13}" width="8" height="15" rx="1" class="cursor"/>
 
   <text x="${X}" y="${ROOT_Y}" class="root">sepahead/</text>
   <path d="M${TRUNK_X} ${ROOT_Y + 8} V${trunkBottom}" class="branch"/>
@@ -172,7 +190,7 @@ ${rows}
 
   <line x1="${X}" y1="${railY}" x2="${RIGHT}" y2="${railY}" class="rail"/>
   <path d="M${X} ${railY} H${RIGHT}" class="flow">
-    <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.5s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.6s" repeatCount="indefinite"/>
   </path>
 </svg>
 `;

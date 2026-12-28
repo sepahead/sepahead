@@ -1,26 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 52" width="860" height="52" role="img" aria-label="Selected work">
   <title>Selected work</title>
+  <defs><linearGradient id="titleSweep-work" gradientUnits="userSpaceOnUse" x1="181" y1="0" x2="271" y2="0">
+      <stop offset="0" stop-color="#eadbb9" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#eadbb9" stop-opacity="0.88"/>
+      <stop offset="1" stop-color="#eadbb9" stop-opacity="0"/>
+      <animate attributeName="x1" from="181" to="661" dur="3.8s" begin="0.3s" repeatCount="indefinite"/>
+      <animate attributeName="x2" from="271" to="751" dur="3.8s" begin="0.3s" repeatCount="indefinite"/>
+    </linearGradient></defs>
   <style>
-    .idx    { font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #a78bfa; letter-spacing: 1px; }
-    .prompt { font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; }
-    .caret  { fill: #a78bfa; }
-    .label  { font: 700 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c9d1d9; letter-spacing: 4px; }
-    .cap    { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; letter-spacing: 2px; }
-    .spine  { stroke: #a78bfa; stroke-width: 4; stroke-linecap: round; }
-    .rule   { stroke: #30363d; stroke-width: 1; }
-    .cursor { fill: #a78bfa; animation: curblink 1s steps(1) 0.3s infinite; }
+    .ob-base { fill: #947642; }
+    .ob-teal { fill: #4ec6c2; }
+    .ob-gold { fill: #eadbb9; }
+    .reg-diamond { fill: #c2a874; }
+    .idx    { font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #eadbb9; letter-spacing: 1.2px; }
+    .label  { font: 700 15px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #faf8f2; letter-spacing: 3.1px; }
+    .cap    { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9baab9; letter-spacing: 1.4px; }
+    .cursor { fill: #c2a874; animation: curblink 1s steps(1) 0.3s infinite; }
+    .rule-sub { stroke: #263a4f; stroke-width: 0.75; stroke-opacity: 0.7; }
+    .blade-bronze { fill: #947642; opacity: 0.92; }
+    .blade-teal   { fill: #4ec6c2; opacity: 0.82; }
+    .blade-gold   { fill: #eadbb9; opacity: 0.88; }
+    .blade-stitch { stroke: #0d1826; stroke-opacity: 0.42; stroke-width: 0.7; stroke-dasharray: 2.2 2.4; stroke-linecap: round; }
     @keyframes curblink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
     text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
+
     @media (prefers-reduced-motion: reduce) {
       animate { display: none; }
       .cursor { animation: none; visibility: hidden; }
     }
   </style>
-  <path d="M4 13 V39" class="spine"/>
-  <text x="22" y="33" class="idx">02</text>
-  <text x="50" y="33" class="prompt">~/sep <tspan class="caret">&#10095;</tspan></text>
-  <text x="132" y="33" class="label" textLength="157" lengthAdjust="spacingAndGlyphs">SELECTED WORK</text>
-  <text x="856" y="33" text-anchor="end" class="cap"># 6 featured · 6 tools</text>
-  <line x1="132" y1="42.5" x2="856" y2="42.5" class="rule"/>
-  <rect x="299" y="22" width="9" height="14" rx="1" class="cursor"/>
+  <g class="obelisk">
+    <path d="M7 10 L9.6 13.5 V38.5 L7 42 L4.4 38.5 V13.5 Z" class="ob-base"/>
+    <path d="M4.4 20 L9.6 16 V24 L4.4 28 Z" class="ob-teal"/>
+    <path d="M4.4 31 L9.6 27 V35 L4.4 39 Z" class="ob-gold"/>
+  </g>
+  <text x="20" y="32" class="idx">02</text>
+  <polygon points="50,22.9 54.1,27 50,31.1 45.9,27" class="reg-diamond"/>
+  <text x="66" y="32" class="label" textLength="175" lengthAdjust="spacingAndGlyphs">SELECTED WORK</text>
+  <rect x="251" y="21" width="7" height="13" rx="1" class="cursor"/>
+  <g class="triple-blade">
+    <path d="M272.35 21.45 H661 L659.65 24.15 H271 Z" class="blade-bronze"/>
+    <line x1="274" y1="22.8" x2="658" y2="22.8" class="blade-stitch"/>
+    <path d="M278.05 25.95 H655 L653.95 28.05 H277 Z" class="blade-teal"/>
+    <line x1="280" y1="27" x2="652" y2="27" class="blade-stitch"/>
+    <path d="M284.1 30.1 H649 L647.9 32.3 H283 Z" class="blade-gold"/>
+    <line x1="286" y1="31.2" x2="646" y2="31.2" class="blade-stitch"/>
+  </g>
+  <rect x="271" y="21.5" width="390" height="11" fill="url(#titleSweep-work)" opacity="0.55"/>
+  <text x="854" y="31" text-anchor="end" class="cap"># 6 featured · 6 tools</text>
+  <line x1="20" y1="47.5" x2="854" y2="47.5" class="rule-sub"/>
 </svg>

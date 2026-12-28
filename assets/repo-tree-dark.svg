@@ -1,28 +1,79 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 258" width="860" height="258" role="img" aria-label="More repositories: a directory tree of 5 public repos under sepahead. brojapid-activationfunctions (4 stars): Standalone target-correct BROJA-PID analysis of binary contextual neural activation functions (v2.0.0, sole author Sepehr Mahmoudian, Zenodo doi:10.5281/zenodo.25132267). mahmoudian-2020-rescience (forked by 2): ReScience C info-theoretic transfer-function analysis. nest-simulator: NEST simulator fork with original contributions. relief-atlas: Manifest-driven local/cloud synthetic 3D data generation pipeline (10,079 planned items) for disaster-relief meshes and Gaussian splats. silmaril-vision-studio: computer-vision studio and testbed.">
   <title>More repositories</title>
-  <defs><linearGradient id="sweepFwd" gradientUnits="userSpaceOnUse" x1="-120" y1="0" x2="0" y2="0">
-      <stop offset="0" stop-color="#a78bfa" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#a78bfa" stop-opacity="0.9"/>
-      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
-      <animate attributeName="x1" from="-120" to="820" dur="3.4s" repeatCount="indefinite"/>
-      <animate attributeName="x2" from="0" to="940" dur="3.4s" repeatCount="indefinite"/>
-    </linearGradient></defs>
+  <defs>
+    <linearGradient id="rtWeltD" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#192c42"/>
+      <stop offset="50%" stop-color="#112032"/>
+      <stop offset="100%" stop-color="#0b1523"/>
+    </linearGradient>
+    <linearGradient id="rtWellD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1826"/>
+      <stop offset="100%" stop-color="#132336"/>
+    </linearGradient>
+    <linearGradient id="rtCrownD" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#947642" stop-opacity="0"/>
+      <stop offset="10%" stop-color="#947642" stop-opacity="0.92"/>
+      <stop offset="33%" stop-color="#947642" stop-opacity="0.95"/>
+      <stop offset="39%" stop-color="#4ec6c2" stop-opacity="0.92"/>
+      <stop offset="61%" stop-color="#4ec6c2" stop-opacity="0.92"/>
+      <stop offset="67%" stop-color="#eadbb9" stop-opacity="0.95"/>
+      <stop offset="90%" stop-color="#eadbb9" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#eadbb9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rtCrownL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8a5e00" stop-opacity="0"/>
+      <stop offset="10%" stop-color="#8a5e00" stop-opacity="0.88"/>
+      <stop offset="33%" stop-color="#8a5e00" stop-opacity="0.92"/>
+      <stop offset="39%" stop-color="#1f6968" stop-opacity="0.90"/>
+      <stop offset="61%" stop-color="#1f6968" stop-opacity="0.90"/>
+      <stop offset="67%" stop-color="#dca520" stop-opacity="0.92"/>
+      <stop offset="90%" stop-color="#dca520" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#dca520" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="rtMina" width="24" height="16.8" patternUnits="userSpaceOnUse">
+      <path d="M0 0 C5.3 0.1 6.1 7.5 12 8.4 C17.9 9.3 18.7 16.7 24 16.8 M0 16.8 C5.3 16.7 6.1 9.3 12 8.4 C17.9 7.5 18.7 0.1 24 0" fill="none" class="silk-stroke" stroke-width="0.55" stroke-linecap="round"/>
+      <path d="M12 5.16 C12.36 6.32 13.44 6.76 14.44 6.1 C13.96 7.22 14.44 8.08 15.44 8.4 C14.44 8.72 13.96 9.58 14.44 10.7 C13.44 10.04 12.36 10.48 12 11.64 C11.64 10.48 10.56 10.04 9.56 10.7 C10.04 9.58 9.56 8.72 8.56 8.4 C9.56 8.08 10.04 7.22 9.56 6.1 C10.56 6.76 11.64 6.32 12 5.16 Z" fill="none" class="silk-stroke" stroke-width="0.55" stroke-linejoin="round"/>
+      <circle cx="0" cy="0" r="1.05" class="silk-dot"/>
+      <circle cx="24" cy="0" r="1.05" class="silk-dot"/>
+      <circle cx="0" cy="16.8" r="1.05" class="silk-dot"/>
+      <circle cx="24" cy="16.8" r="1.05" class="silk-dot"/>
+    </pattern>
+    <linearGradient id="sweepFwd" gradientUnits="userSpaceOnUse" x1="-120" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#eadbb9" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#eadbb9" stop-opacity="0.88"/>
+      <stop offset="1" stop-color="#eadbb9" stop-opacity="0"/>
+      <animate attributeName="x1" from="-120" to="820" dur="3.6s" repeatCount="indefinite"/>
+      <animate attributeName="x2" from="0" to="940" dur="3.6s" repeatCount="indefinite"/>
+    </linearGradient>
+  </defs>
   <style>
-    .panel { fill: #ffffff; fill-opacity: 0.022; stroke: #ffffff; stroke-opacity: 0.07; }
-    .spine { stroke: #a78bfa; stroke-width: 4; stroke-linecap: round; }
-    .prompt{ font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #a78bfa; }
-    .cmd   { font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c9d1d9; }
-    .arg, .flag { font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; }
-    .val, .root { font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #a78bfa; }
-    .branch{ stroke: #a78bfa; stroke-opacity: 0.55; stroke-width: 1.4; fill: none; stroke-linecap: round; }
-    .name  { font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c9d1d9; }
-    .badge { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #a78bfa; }
-    .note  { font: 400 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; }
-    .rail  { stroke: #30363d; stroke-width: 1; }
-    .flow  { fill: none; stroke: #e2faff; stroke-width: 2.4; stroke-dasharray: 1.5 9; stroke-linecap: round; opacity: 0.9; }
-    .cursor{ fill: #a78bfa; animation: curblink 1s steps(1) infinite; }
+    .folio-welt { fill: url(#rtWeltD); stroke: #c2a874; stroke-opacity: 0.34; stroke-width: 1; }
+    .folio-well { fill: url(#rtWellD); stroke: #243a52; stroke-opacity: 0.78; stroke-width: 0.85; }
+    .folio-groove { fill: none; stroke: #050b13; stroke-opacity: 0.55; stroke-width: 2.2; }
+    .folio-stitch-sh { fill: none; stroke: #040910; stroke-opacity: 0.52; stroke-width: 0.95; stroke-linecap: round; stroke-dasharray: 3.4 3.2; }
+    .folio-stitch { fill: none; stroke: #c2a874; stroke-opacity: 0.50; stroke-width: 0.78; stroke-linecap: round; stroke-dasharray: 3.4 3.2; }
+    .folio-highlight { fill: none; stroke: #eadbb9; stroke-opacity: 0.14; stroke-width: 0.75; }
+    .silk-stroke { stroke: #c2a874; stroke-opacity: 0.085; }
+    .silk-dot { fill: #eadbb9; fill-opacity: 0.095; }
+    .crown-light { display: none; }
+    .crown-dark { display: inline; }
+    .spine { fill: #c2a874; }
+    .prompt{ font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c2a874; }
+    .cmd   { font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #faf8f2; }
+    .arg, .flag { font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9baab9; }
+    .val   { font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #4ec6c2; }
+    .root  { font: 700 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #eadbb9; }
+    .branch{ stroke: #c2a874; stroke-opacity: 0.62; stroke-width: 1.3; fill: none; stroke-linecap: round; }
+    .branch-dot { fill: #4ec6c2; }
+    .name  { font: 600 14px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #faf8f2; }
+    .badge { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #eadbb9; }
+    .note  { font: 400 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9baab9; }
+    .rail  { stroke: #263a4f; stroke-width: 1; }
+    .flow  { fill: none; stroke: #eadbb9; stroke-width: 2.2; stroke-dasharray: 1.5 9; stroke-linecap: round; opacity: 0.85; }
+    .cursor{ fill: #c2a874; animation: curblink 1s steps(1) infinite; }
     @keyframes curblink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
-    text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
+    text { paint-order: stroke; stroke: #0d1826; stroke-width: 2.2; stroke-linejoin: round; }
+
     @media (prefers-reduced-motion: reduce) {
       animate { display: none; }
       .cursor { animation: none; visibility: hidden; }
@@ -30,23 +81,33 @@
     }
   </style>
 
-  <rect x="0.5" y="0.5" width="859" height="257" rx="16" class="panel"/>
-  <rect x="40" y="0.5" width="780" height="3" rx="1.5" fill="url(#sweepFwd)"/>
-  <path d="M6 16 V240" class="spine"/>
+  <rect x="0.5" y="0.5" width="859" height="257" rx="16" class="folio-welt"/>
+    <line x1="16.5" y1="1.5" x2="843.5" y2="1.5" class="folio-highlight"/>
+    <rect x="3.25" y="3.25" width="853.5" height="251.5" rx="13.25" class="folio-groove"/>
+    <rect x="3.55" y="3.75" width="853.5" height="251.5" rx="13.25" class="folio-stitch-sh"/>
+    <rect x="3.25" y="3.25" width="853.5" height="251.5" rx="13.25" class="folio-stitch"/>
+    <rect x="6" y="6" width="848" height="246" rx="10.5" class="folio-well"/>
+    <rect x="6" y="6" width="848" height="246" rx="10.5" fill="url(#rtMina)"/>
+    <path d="M28.5 0.5 L189.48 -0.6 L670.52 -0.6 L831.5 0.5 L670.52 1.6 L189.48 1.6 Z" class="crown-dark" fill="url(#rtCrownD)"/>
+    <path d="M28.5 0.5 L189.48 -0.6 L670.52 -0.6 L831.5 0.5 L670.52 1.6 L189.48 1.6 Z" class="crown-light" fill="url(#rtCrownL)"/>
+    <path d="M28.5 257.5 L189.48 256.56 L670.52 256.56 L831.5 257.5 L670.52 258.44 L189.48 258.44 Z" class="crown-dark" fill="url(#rtCrownD)"/>
+    <path d="M28.5 257.5 L189.48 256.56 L670.52 256.56 L831.5 257.5 L670.52 258.44 L189.48 258.44 Z" class="crown-light" fill="url(#rtCrownL)"/>
+  <rect x="40" y="1.5" width="780" height="2.4" rx="1.2" fill="url(#sweepFwd)" opacity="0.72"/>
+  <path d="M16 18 L18 22 V236 L16 240 L14 236 V22 Z" class="spine"/>
 
-  <text x="40" y="40"><tspan class="prompt">&#10095; </tspan><tspan class="cmd">tree </tspan><tspan class="arg">~/sep </tspan><tspan class="flag">--pub --sort </tspan><tspan class="val">activity</tspan></text>
-  <rect x="332" y="27" width="9" height="15" rx="1" class="cursor"/>
+  <text x="40" y="40"><tspan class="prompt">&#10095;</tspan><tspan class="cmd" dx="8.4">tree</tspan><tspan class="arg" dx="8.4">~/sep</tspan><tspan class="flag" dx="8.4">--pub</tspan><tspan class="flag" dx="8.4">--sort</tspan><tspan class="val" dx="8.4">activity</tspan></text>
+  <rect x="332" y="27" width="8" height="15" rx="1" class="cursor"/>
 
   <text x="40" y="72" class="root">sepahead/</text>
   <path d="M48 80 V218" class="branch"/>
-  <path d="M48 98 H68" class="branch"/><text x="72" y="102" class="name">brojapid-activationfunctions</text><text x="319" y="102" class="badge">&#9733;4</text><text x="812" y="102" text-anchor="end" class="note">// v2.0.0 · BROJA-PID activation analysis (Zenodo)</text>
-  <path d="M48 128 H68" class="branch"/><text x="72" y="132" class="name">mahmoudian-2020-rescience</text><text x="294" y="132" class="badge">forks 2</text><text x="812" y="132" text-anchor="end" class="note">// ReScience C: info-theoretic transfer fn</text>
-  <path d="M48 158 H68" class="branch"/><text x="72" y="162" class="name">nest-simulator</text><text x="812" y="162" text-anchor="end" class="note">// NEST simulator fork: orig. contributions</text>
-  <path d="M48 188 H68" class="branch"/><text x="72" y="192" class="name">relief-atlas</text><text x="812" y="192" text-anchor="end" class="note">// 10,079-item 3D mesh &amp; splat pipeline</text>
-  <path d="M48 218 H68" class="branch"/><text x="72" y="222" class="name">silmaril-vision-studio</text><text x="812" y="222" text-anchor="end" class="note">// computer-vision studio &amp; testbed</text>
+  <path d="M48 98 H66" class="branch"/><circle cx="67.5" cy="98" r="1.7" class="branch-dot"/><text x="72" y="102" class="name">brojapid-activationfunctions</text><text x="319" y="102" class="badge">&#9733;4</text><text x="812" y="102" text-anchor="end" class="note">// v2.0.0 · BROJA-PID activation analysis (Zenodo)</text>
+  <path d="M48 128 H66" class="branch"/><circle cx="67.5" cy="128" r="1.7" class="branch-dot"/><text x="72" y="132" class="name">mahmoudian-2020-rescience</text><text x="294" y="132" class="badge">forks 2</text><text x="812" y="132" text-anchor="end" class="note">// ReScience C: info-theoretic transfer fn</text>
+  <path d="M48 158 H66" class="branch"/><circle cx="67.5" cy="158" r="1.7" class="branch-dot"/><text x="72" y="162" class="name">nest-simulator</text><text x="812" y="162" text-anchor="end" class="note">// NEST simulator fork: orig. contributions</text>
+  <path d="M48 188 H66" class="branch"/><circle cx="67.5" cy="188" r="1.7" class="branch-dot"/><text x="72" y="192" class="name">relief-atlas</text><text x="812" y="192" text-anchor="end" class="note">// 10,079-item 3D mesh &amp; splat pipeline</text>
+  <path d="M48 218 H66" class="branch"/><circle cx="67.5" cy="218" r="1.7" class="branch-dot"/><text x="72" y="222" class="name">silmaril-vision-studio</text><text x="812" y="222" text-anchor="end" class="note">// computer-vision studio &amp; testbed</text>
 
   <line x1="40" y1="238" x2="820" y2="238" class="rail"/>
   <path d="M40 238 H820" class="flow">
-    <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.5s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.6s" repeatCount="indefinite"/>
   </path>
 </svg>

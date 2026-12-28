@@ -1,36 +1,103 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 132" width="860" height="132" role="img" aria-label="Open channel: reach me via sepmhn [at] gmail [dot] com or sepahead.github.io/sepahead/#contact">
   <title>Open channel</title>
   <defs>
+    <linearGradient id="cnWeltD" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#192c42"/>
+      <stop offset="50%" stop-color="#112032"/>
+      <stop offset="100%" stop-color="#0b1523"/>
+    </linearGradient>
+    <linearGradient id="cnWellD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1826"/>
+      <stop offset="100%" stop-color="#132336"/>
+    </linearGradient>
+    <linearGradient id="cnWeltL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6f1e4"/>
+      <stop offset="55%" stop-color="#efe6d3"/>
+      <stop offset="100%" stop-color="#e5d9c0"/>
+    </linearGradient>
+    <linearGradient id="cnWellL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdfcf8"/>
+      <stop offset="100%" stop-color="#f6f1e5"/>
+    </linearGradient>
+    <linearGradient id="cnCrownD" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#947642" stop-opacity="0"/>
+      <stop offset="10%" stop-color="#947642" stop-opacity="0.92"/>
+      <stop offset="33%" stop-color="#947642" stop-opacity="0.95"/>
+      <stop offset="39%" stop-color="#4ec6c2" stop-opacity="0.92"/>
+      <stop offset="61%" stop-color="#4ec6c2" stop-opacity="0.92"/>
+      <stop offset="67%" stop-color="#eadbb9" stop-opacity="0.95"/>
+      <stop offset="90%" stop-color="#eadbb9" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#eadbb9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cnCrownL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8a5e00" stop-opacity="0"/>
+      <stop offset="10%" stop-color="#8a5e00" stop-opacity="0.88"/>
+      <stop offset="33%" stop-color="#8a5e00" stop-opacity="0.92"/>
+      <stop offset="39%" stop-color="#1f6968" stop-opacity="0.90"/>
+      <stop offset="61%" stop-color="#1f6968" stop-opacity="0.90"/>
+      <stop offset="67%" stop-color="#dca520" stop-opacity="0.92"/>
+      <stop offset="90%" stop-color="#dca520" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#dca520" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="cnGirih" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M13 24.04 L15.57 19.21 L19.56 19.56 L19.21 15.57 L24.04 13 L19.21 10.43 L19.56 6.44 L15.57 6.79 L13 1.96 L10.43 6.79 L6.44 6.44 L6.79 10.43 L1.96 13 L6.79 15.57 L6.44 19.56 L10.43 19.21 Z M17.58 14.9 L14.9 17.58 L11.1 17.58 L8.42 14.9 L8.42 11.1 L11.1 8.42 L14.9 8.42 L17.58 11.1 Z M13.96 13 C15.4 14.28 17.16 14.28 18.6 13 C17.16 11.72 15.4 11.72 13.96 13 M13.68 13.68 C13.79 15.6 15.04 16.85 16.96 16.96 C16.85 15.04 15.6 13.79 13.68 13.68 M13 13.96 C11.72 15.4 11.72 17.16 13 18.6 C14.28 17.16 14.28 15.4 13 13.96 M12.32 13.68 C10.4 13.79 9.15 15.04 9.04 16.96 C10.96 16.85 12.21 15.6 12.32 13.68 M12.04 13 C10.6 11.72 8.84 11.72 7.4 13 C8.84 14.28 10.6 14.28 12.04 13 M12.32 12.32 C12.21 10.4 10.96 9.15 9.04 9.04 C9.15 10.96 10.4 12.21 12.32 12.32 M13 12.04 C14.28 10.6 14.28 8.84 13 7.4 C11.72 8.84 11.72 10.6 13 12.04 M13.68 12.32 C15.6 12.21 16.85 10.96 16.96 9.04 C15.04 9.15 13.79 10.4 13.68 12.32" fill="none" class="silk-stroke" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="13" cy="13" r="0.64" class="silk-dot"/>
+    </pattern>
     <linearGradient id="sweepFwd" gradientUnits="userSpaceOnUse" x1="-120" y1="0" x2="0" y2="0">
-      <stop offset="0" stop-color="#f472b6" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#f472b6" stop-opacity="0.9"/>
-      <stop offset="1" stop-color="#f472b6" stop-opacity="0"/>
-      <animate attributeName="x1" from="-120" to="820" dur="3.6s" repeatCount="indefinite"/>
-      <animate attributeName="x2" from="0" to="940" dur="3.6s" repeatCount="indefinite"/>
+      <stop offset="0" stop-color="#eadbb9" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#eadbb9" stop-opacity="0.88"/>
+      <stop offset="1" stop-color="#eadbb9" stop-opacity="0"/>
+      <animate attributeName="x1" from="-120" to="820" dur="3.8s" repeatCount="indefinite"/>
+      <animate attributeName="x2" from="0" to="940" dur="3.8s" repeatCount="indefinite"/>
     </linearGradient>
   </defs>
   <style>
-    .panel { fill: #ffffff; fill-opacity: 0.022; stroke: #ffffff; stroke-opacity: 0.07; }
-    .spine { stroke: #f472b6; stroke-width: 4; stroke-linecap: round; }
-    .cap   { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; letter-spacing: 2px; }
-    .cmd   { font: 500 16px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; }
-    .addr  { font: 500 16px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #c9d1d9; }
-    .at    { font: 500 16px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #f472b6; }
-    .prompt{ font: 500 16px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #f472b6; }
-    .tag   { font: 400 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #8b949e; }
-    .rail  { stroke: #30363d; stroke-width: 1; }
-    .flow  { fill: none; stroke: #e2faff; stroke-width: 2.4; stroke-dasharray: 1.5 9; stroke-linecap: round; opacity: 0.9; }
-    .cursor{ fill: #f472b6; animation: curblink 1s steps(1) infinite; }
+    .folio-welt { fill: url(#cnWeltD); stroke: #c2a874; stroke-opacity: 0.34; stroke-width: 1; }
+    .folio-well { fill: url(#cnWellD); stroke: #243a52; stroke-opacity: 0.78; stroke-width: 0.85; }
+    .folio-groove { fill: none; stroke: #050b13; stroke-opacity: 0.55; stroke-width: 2.2; }
+    .folio-stitch-sh { fill: none; stroke: #040910; stroke-opacity: 0.52; stroke-width: 0.95; stroke-linecap: round; stroke-dasharray: 3.4 3.2; }
+    .folio-stitch { fill: none; stroke: #c2a874; stroke-opacity: 0.50; stroke-width: 0.78; stroke-linecap: round; stroke-dasharray: 3.4 3.2; }
+    .folio-highlight { fill: none; stroke: #eadbb9; stroke-opacity: 0.14; stroke-width: 0.75; }
+    .silk-stroke { stroke: #c2a874; stroke-opacity: 0.085; }
+    .silk-dot { fill: #eadbb9; fill-opacity: 0.095; }
+    .crown-light { display: none; }
+    .crown-dark { display: inline; }
+    .spine { fill: #d99b8c; }
+    .reg-diamond { fill: #eadbb9; }
+    .star-spark { fill: #eadbb9; color: #c2a874; opacity: 0.42; }
+    .cap   { font: 700 10.5px 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; fill: #c8b99b; letter-spacing: 2.2px; }
+    .cmd   { font: 500 16px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9baab9; }
+    .addr  { font: 600 16px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #faf8f2; }
+    .at    { font: 600 16px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #d99b8c; }
+    .prompt{ font: 600 16px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #eadbb9; }
+    .tag   { font: 400 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9baab9; }
+    .rail  { stroke: #263a4f; stroke-width: 1; }
+    .flow  { fill: none; stroke: #eadbb9; stroke-width: 2.2; stroke-dasharray: 1.5 9; stroke-linecap: round; opacity: 0.85; }
+    .cursor{ fill: #dca520; animation: curblink 1s steps(1) infinite; }
     @keyframes curblink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
-    text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
-    text { stroke: #ffffff; }
-      .panel { fill: #0b1f2a; fill-opacity: 0.025; stroke: #0b1f2a; stroke-opacity: 0.08; }
-      .spine { stroke: #db2777; }
-      .cap, .cmd, .tag { fill: #57606a; }
-      .addr { fill: #1f2328; }
-      .at, .prompt, .cursor { fill: #db2777; }
-      .rail { stroke: #d0d7de; }
-      .flow { stroke: #22d3ee; }
+    text { paint-order: stroke; stroke: #0d1826; stroke-width: 2.2; stroke-linejoin: round; }
+    text { stroke: #fbf9f3; }
+
+      .folio-welt { fill: url(#cnWeltL); stroke: #8d764c; stroke-opacity: 0.44; }
+      .folio-well { fill: url(#cnWellL); stroke: #cbbda0; stroke-opacity: 0.75; }
+      .folio-groove { stroke: #9d865d; stroke-opacity: 0.16; }
+      .folio-stitch-sh { stroke: #6a5533; stroke-opacity: 0.24; }
+      .folio-stitch { stroke: #a58449; stroke-opacity: 0.52; }
+      .folio-highlight { stroke: #ffffff; stroke-opacity: 0.80; }
+      .silk-stroke { stroke: #1f3f60; stroke-opacity: 0.065; }
+      .silk-dot { fill: #1f3f60; fill-opacity: 0.075; }
+      .crown-dark { display: none; }
+      .crown-light { display: inline; }
+      .spine { fill: #743e37; }
+      .reg-diamond { fill: #8a5e00; }
+      .star-spark { fill: #8a5e00; color: #8a5e00; opacity: 0.34; }
+      .cap { fill: #8a5e00; }
+      .cmd, .tag { fill: #51606e; }
+      .addr { fill: #233446; }
+      .at { fill: #743e37; }
+      .prompt, .cursor { fill: #8a5e00; }
+      .rail { stroke: #b8c1c7; }
+      .flow { stroke: #1f6968; }
     @media (prefers-reduced-motion: reduce) {
       animate { display: none; }
       .cursor { animation: none; visibility: hidden; }
@@ -38,21 +105,34 @@
     }
   </style>
 
-  <rect x="0.5" y="0.5" width="859" height="131" rx="16" class="panel"/>
-  <rect x="40" y="0.5" width="780" height="3" rx="1.5" fill="url(#sweepFwd)"/>
-  <path d="M6 20 V112" class="spine"/>
+  <rect x="0.5" y="0.5" width="859" height="131" rx="16" class="folio-welt"/>
+    <line x1="16.5" y1="1.5" x2="843.5" y2="1.5" class="folio-highlight"/>
+    <rect x="3.25" y="3.25" width="853.5" height="125.5" rx="13.25" class="folio-groove"/>
+    <rect x="3.55" y="3.75" width="853.5" height="125.5" rx="13.25" class="folio-stitch-sh"/>
+    <rect x="3.25" y="3.25" width="853.5" height="125.5" rx="13.25" class="folio-stitch"/>
+    <rect x="6" y="6" width="848" height="120" rx="10.5" class="folio-well"/>
+    <rect x="6" y="6" width="848" height="120" rx="10.5" fill="url(#cnGirih)"/>
+    <path d="M28.5 0.5 L189.48 -0.6 L670.52 -0.6 L831.5 0.5 L670.52 1.6 L189.48 1.6 Z" class="crown-dark" fill="url(#cnCrownD)"/>
+    <path d="M28.5 0.5 L189.48 -0.6 L670.52 -0.6 L831.5 0.5 L670.52 1.6 L189.48 1.6 Z" class="crown-light" fill="url(#cnCrownL)"/>
+    <path d="M28.5 131.5 L189.48 130.56 L670.52 130.56 L831.5 131.5 L670.52 132.44 L189.48 132.44 Z" class="crown-dark" fill="url(#cnCrownD)"/>
+    <path d="M28.5 131.5 L189.48 130.56 L670.52 130.56 L831.5 131.5 L670.52 132.44 L189.48 132.44 Z" class="crown-light" fill="url(#cnCrownL)"/>
+  <rect x="40" y="1.5" width="780" height="2.4" rx="1.2" fill="url(#sweepFwd)" opacity="0.65"/>
+  <path d="M16 18 L18 22 V110 L16 114 L14 110 V22 Z" class="spine"/>
+  <g class="star-spark">
+    <path d="M804 44 L806.88 59.12 L822 62 L806.88 64.88 L804 80 L801.12 64.88 L786 62 L801.12 59.12 Z"/>
+    <circle cx="804" cy="62" r="7.56" fill="none" stroke="currentColor" stroke-width="0.6" stroke-opacity="0.55"/>
+  </g>
 
-  <text x="40" y="34" class="cap">// OPEN CHANNEL // REACH ME</text>
+  <polygon points="44,26.8 47.2,30 44,33.2 40.8,30" class="reg-diamond"/>
+  <text x="54" y="34" class="cap">OPEN CHANNEL // REACH ME</text>
 
-  <text x="40" y="76">
-    <tspan class="prompt">❯ </tspan><tspan class="cmd">mail </tspan><tspan class="addr">sepmhn</tspan><tspan class="at">&#64;</tspan><tspan class="addr">gmail</tspan><tspan class="at">&#46;</tspan><tspan class="addr">com</tspan>
-  </text>
-  <rect x="267" y="63" width="9" height="17" rx="1" class="cursor"/>
+  <text x="40" y="74"><tspan class="prompt">&#10095;</tspan><tspan class="cmd" dx="9.6">mail</tspan><tspan class="addr" dx="9.6">sepmhn</tspan><tspan class="at">&#64;</tspan><tspan class="addr">gmail</tspan><tspan class="at">&#46;</tspan><tspan class="addr">com</tspan></text>
+  <rect x="267" y="61" width="8" height="17" rx="1" class="cursor"/>
 
-  <text x="40" y="100" class="tag">// always open to interesting problems</text>
+  <text x="40" y="97" class="tag">// always open to interesting problems · Berlin, Germany</text>
 
-  <line x1="40" y1="116" x2="820" y2="116" class="rail"/>
-  <path d="M40 116 H820" class="flow">
-    <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.5s" repeatCount="indefinite"/>
+  <line x1="40" y1="114" x2="820" y2="114" class="rail"/>
+  <path d="M40 114 H820" class="flow">
+    <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.6s" repeatCount="indefinite"/>
   </path>
 </svg>
