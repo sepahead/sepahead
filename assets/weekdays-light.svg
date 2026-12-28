@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-label="Weekday contribution share over the last 500 days: 8233 total, peak Sat at 18.3%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-label="Weekday contribution share over the last 500 days: 8234 total, peak Sat at 18.3%">
   <defs>
     <linearGradient id="wdWeltD" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#192c42"/>
@@ -142,7 +142,7 @@
     <path d="M28.5 339.5 L167.48 338.56 L592.52 338.56 L731.5 339.5 L592.52 340.44 L167.48 340.44 Z" class="crown-light" fill="url(#wdCrownL)"/>
   <polygon points="34,28.4 37.6,32 34,35.6 30.4,32" class="reg-diamond"/>
   <text x="46" y="36.5" class="title">WEEKDAY CADENCE</text>
-  <text x="726" y="36" text-anchor="end" class="subtitle">8,233 contributions · last 500 days</text>
+  <text x="726" y="36" text-anchor="end" class="subtitle">8,234 contributions · last 500 days</text>
   <line x1="28" y1="50" x2="732" y2="50" class="head-seam"/>
   <g class="donut">
     <circle cx="200" cy="190" r="133" class="dial-outer"/>
@@ -164,22 +164,22 @@
     <polygon points="67,187.2 69.8,190 67,192.8 64.2,190" class="dial-diamond"/>
     <polygon points="200,54.2 202.8,57 200,59.8 197.2,57" class="dial-diamond"/>
 
-    <path d="M 201.70 70.01 A 120 120 0 0 1 303.89 129.95 L 267.53 150.96 A 78 78 0 0 0 201.10 112.01 Z" class="slice day-0" style="transform-origin:200 190;opacity:1" transform="scale(1)"><title>Mon: 1390 contributions · 16.9% of the last 500 days</title><animateTransform attributeName="transform" type="scale" values="0.84;1" begin="0.15s" dur="0.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><animate attributeName="opacity" values="0;1" begin="0.15s" dur="0.55s" fill="freeze"/></path>
-    <path d="M 305.55 132.91 A 120 120 0 0 1 314.36 226.35 L 274.34 213.63 A 78 78 0 0 0 268.61 152.89 Z" class="slice day-1" style="transform-origin:200 190;opacity:1" transform="scale(1)"><title>Tue: 1090 contributions · 13.2% of the last 500 days</title><animateTransform attributeName="transform" type="scale" values="0.84;1" begin="0.24s" dur="0.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><animate attributeName="opacity" values="0;1" begin="0.24s" dur="0.55s" fill="freeze"/></path>
-    <path d="M 313.29 229.57 A 120 120 0 0 1 251.98 298.16 L 233.79 260.30 A 78 78 0 0 0 273.64 215.72 Z" class="slice day-2" style="transform-origin:200 190;opacity:1" transform="scale(1)"><title>Wed: 1068 contributions · 13.0% of the last 500 days</title><animateTransform attributeName="transform" type="scale" values="0.84;1" begin="0.33s" dur="0.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><animate attributeName="opacity" values="0;1" begin="0.33s" dur="0.55s" fill="freeze"/></path>
-    <path d="M 248.90 299.58 A 120 120 0 0 1 178.78 308.11 L 186.20 266.77 A 78 78 0 0 0 231.79 261.23 Z" class="slice day-3" style="transform-origin:200 190;opacity:1" transform="scale(1)"><title>Thu: 820 contributions · 10.0% of the last 500 days</title><animateTransform attributeName="transform" type="scale" values="0.84;1" begin="0.42s" dur="0.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><animate attributeName="opacity" values="0;1" begin="0.42s" dur="0.55s" fill="freeze"/></path>
-    <path d="M 175.45 307.46 A 120 120 0 0 1 105.51 263.97 L 138.58 238.08 A 78 78 0 0 0 184.04 266.35 Z" class="slice day-4" style="transform-origin:200 190;opacity:1" transform="scale(1)"><title>Fri: 955 contributions · 11.6% of the last 500 days</title><animateTransform attributeName="transform" type="scale" values="0.84;1" begin="0.51s" dur="0.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><animate attributeName="opacity" values="0;1" begin="0.51s" dur="0.55s" fill="freeze"/></path>
-    <path d="M 103.46 261.27 A 120 120 0 0 1 93.81 134.12 L 130.97 153.68 A 78 78 0 0 0 137.25 236.32 Z" class="slice day-5 slice-peak" style="transform-origin:200 190;opacity:1" transform="scale(1)"><title>Sat: 1505 contributions · 18.3% of the last 500 days</title><animate attributeName="opacity" values="1;0.74;1" dur="2.8s" begin="1.3s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" values="0.84;1" begin="0.60s" dur="0.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/></path>
-    <path d="M 95.43 131.14 A 120 120 0 0 1 198.30 70.01 L 198.90 112.01 A 78 78 0 0 0 132.03 151.74 Z" class="slice day-6" style="transform-origin:200 190;opacity:1" transform="scale(1)"><title>Sun: 1405 contributions · 17.1% of the last 500 days</title><animateTransform attributeName="transform" type="scale" values="0.84;1" begin="0.69s" dur="0.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><animate attributeName="opacity" values="0;1" begin="0.69s" dur="0.55s" fill="freeze"/></path>
-    <text x="250.08" y="108.60" text-anchor="middle" class="slice-label">Mon</text>
-    <text x="298.56" y="184.70" text-anchor="middle" class="slice-label">Tue</text>
-    <text x="273.81" y="259.98" text-anchor="middle" class="slice-label">Wed</text>
-    <text x="211.95" y="292.28" text-anchor="middle" class="slice-label">Thu</text>
-    <text x="147.72" y="278.07" text-anchor="middle" class="slice-label">Fri</text>
-    <text x="101.28" y="201.49" text-anchor="middle" class="slice-label">Sat</text>
-    <text x="149.43" y="108.89" text-anchor="middle" class="slice-label">Sun</text>
+    <path d="M 201.70 70.01 A 120 120 0 0 1 303.93 130.01 L 267.55 151.01 A 78 78 0 0 0 201.10 112.01 Z" class="slice day-0" style="transform-origin:200 190;opacity:1" transform="scale(1)"><title>Mon: 1391 contributions · 16.9% of the last 500 days</title><animateTransform attributeName="transform" type="scale" values="0.84;1" begin="0.15s" dur="0.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><animate attributeName="opacity" values="0;1" begin="0.15s" dur="0.55s" fill="freeze"/></path>
+    <path d="M 305.58 132.97 A 120 120 0 0 1 314.34 226.41 L 274.32 213.67 A 78 78 0 0 0 268.63 152.93 Z" class="slice day-1" style="transform-origin:200 190;opacity:1" transform="scale(1)"><title>Tue: 1090 contributions · 13.2% of the last 500 days</title><animateTransform attributeName="transform" type="scale" values="0.84;1" begin="0.24s" dur="0.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><animate attributeName="opacity" values="0;1" begin="0.24s" dur="0.55s" fill="freeze"/></path>
+    <path d="M 313.27 229.63 A 120 120 0 0 1 251.93 298.18 L 233.76 260.32 A 78 78 0 0 0 273.62 215.76 Z" class="slice day-2" style="transform-origin:200 190;opacity:1" transform="scale(1)"><title>Wed: 1068 contributions · 13.0% of the last 500 days</title><animateTransform attributeName="transform" type="scale" values="0.84;1" begin="0.33s" dur="0.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><animate attributeName="opacity" values="0;1" begin="0.33s" dur="0.55s" fill="freeze"/></path>
+    <path d="M 248.85 299.61 A 120 120 0 0 1 178.73 308.10 L 186.18 266.77 A 78 78 0 0 0 231.75 261.24 Z" class="slice day-3" style="transform-origin:200 190;opacity:1" transform="scale(1)"><title>Thu: 820 contributions · 10.0% of the last 500 days</title><animateTransform attributeName="transform" type="scale" values="0.84;1" begin="0.42s" dur="0.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><animate attributeName="opacity" values="0;1" begin="0.42s" dur="0.55s" fill="freeze"/></path>
+    <path d="M 175.40 307.45 A 120 120 0 0 1 105.49 263.94 L 138.57 238.06 A 78 78 0 0 0 184.01 266.34 Z" class="slice day-4" style="transform-origin:200 190;opacity:1" transform="scale(1)"><title>Fri: 955 contributions · 11.6% of the last 500 days</title><animateTransform attributeName="transform" type="scale" values="0.84;1" begin="0.51s" dur="0.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><animate attributeName="opacity" values="0;1" begin="0.51s" dur="0.55s" fill="freeze"/></path>
+    <path d="M 103.44 261.24 A 120 120 0 0 1 93.81 134.10 L 130.98 153.67 A 78 78 0 0 0 137.23 236.31 Z" class="slice day-5 slice-peak" style="transform-origin:200 190;opacity:1" transform="scale(1)"><title>Sat: 1505 contributions · 18.3% of the last 500 days</title><animate attributeName="opacity" values="1;0.74;1" dur="2.8s" begin="1.3s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" values="0.84;1" begin="0.60s" dur="0.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/></path>
+    <path d="M 95.44 131.12 A 120 120 0 0 1 198.30 70.01 L 198.90 112.01 A 78 78 0 0 0 132.03 151.73 Z" class="slice day-6" style="transform-origin:200 190;opacity:1" transform="scale(1)"><title>Sun: 1405 contributions · 17.1% of the last 500 days</title><animateTransform attributeName="transform" type="scale" values="0.84;1" begin="0.69s" dur="0.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/><animate attributeName="opacity" values="0;1" begin="0.69s" dur="0.55s" fill="freeze"/></path>
+    <text x="250.11" y="108.62" text-anchor="middle" class="slice-label">Mon</text>
+    <text x="298.57" y="184.76" text-anchor="middle" class="slice-label">Tue</text>
+    <text x="273.78" y="260.01" text-anchor="middle" class="slice-label">Wed</text>
+    <text x="211.91" y="292.28" text-anchor="middle" class="slice-label">Thu</text>
+    <text x="147.69" y="278.05" text-anchor="middle" class="slice-label">Fri</text>
+    <text x="101.28" y="201.47" text-anchor="middle" class="slice-label">Sat</text>
+    <text x="149.44" y="108.89" text-anchor="middle" class="slice-label">Sun</text>
     <circle cx="200" cy="190" r="74" class="dial-inner-ring"/>
-    <text x="200" y="178" text-anchor="middle" class="center-num">8,233</text>
+    <text x="200" y="178" text-anchor="middle" class="center-num">8,234</text>
     <line x1="178" y1="189" x2="222" y2="189" class="center-rule"/>
     <text x="200" y="204" text-anchor="middle" class="center-sub">500 DAYS</text>
     <text x="200" y="227" text-anchor="middle" class="center-streak">4-day streak</text>
