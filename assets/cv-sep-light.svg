@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 160" width="32" height="160" role="presentation" aria-hidden="true">
+  <defs>
+    <linearGradient id="fadeDark" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="160">
+      <stop offset="0" stop-color="#c9d1d9" stop-opacity="0"/>
+      <stop offset="0.12" stop-color="#c9d1d9" stop-opacity="0.24"/>
+      <stop offset="0.60" stop-color="#c9d1d9" stop-opacity="0.24"/>
+      <stop offset="0.72" stop-color="#c9d1d9" stop-opacity="0"/>
+      <stop offset="1" stop-color="#c9d1d9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fadeLight" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="160">
+      <stop offset="0" stop-color="#1f2328" stop-opacity="0"/>
+      <stop offset="0.12" stop-color="#1f2328" stop-opacity="0.2"/>
+      <stop offset="0.60" stop-color="#1f2328" stop-opacity="0.2"/>
+      <stop offset="0.72" stop-color="#1f2328" stop-opacity="0"/>
+      <stop offset="1" stop-color="#1f2328" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .rule { stroke: url(#fadeDark); stroke-width: 1.6; stroke-linecap: round; }
+    .rule { stroke: url(#fadeLight); }
+  </style>
+  <line x1="16" y1="0" x2="16" y2="160" class="rule"/>
+</svg>

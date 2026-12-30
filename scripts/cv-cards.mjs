@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // scripts/cv-cards.mjs
 // Generates the self-hosted CV / Lebenslauf cards used by the profile README:
-// assets/cv-screen-en.svg and assets/cv-screen-de.svg (written as dark/light pairs).
+// assets/cv-handheld-en.svg and assets/cv-handheld-de.svg (written as dark/light pairs).
 // Each card is one image (cyberpunk handheld screen above, edition label below) wrapped
 // in a clickable link to its PDF — GitHub strips inline SVG from READMEs, so the
-// icon must ship as an image file. Same 108×80 geometry as the social cards.
+// icon must ship as an image file. 216×160 cards (2× the social cards).
+// Also writes the matching fading separators: cv-sep-* (vertical, between the two
+// cards) and cv-sep-h-* (horizontal, below the two CV items).
 // Zero deps. Run: `node scripts/cv-cards.mjs`.
 
 import { mkdirSync } from "node:fs";
@@ -16,21 +18,29 @@ import { PALETTE, escapeXML } from "./tokens.mjs";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ASSETS = resolve(__dirname, "..", "assets");
 
-const W = 108;
-const H = 80;
-const SEAT = 48;
-const SEAT_RX = 12;
-const SEAT_X = (W - SEAT) / 2;           // 30
-const SEAT_Y = 2;
-const GLYPH = 34;
-const RX = 16;
-const LABEL_Y = 71;
-const LABEL_PX = 11;
+const W = 216;
+const H = 160;
+const SEAT = 96;
+const SEAT_RX = 24;
+const SEAT_X = (W - SEAT) / 2;           // 60
+const SEAT_Y = 4;
+const GLYPH = 68;
+const RX = 32;
+const LABEL_Y = 142;
+const LABEL_PX = 22;
+
+// Separator geometry: vertical rule between the two cards (H matches the
+// cards) and a horizontal rule under the pair (W matches the two-card strip).
+const SEP_W = 32;
+const SEP_H = H;
+const SEP_H_W = W * 2 + SEP_W;            // 464
+const SEP_H_H = 18;
 
 const panelD = PALETTE.panel.dark;
 const panelL = PALETTE.panel.light;
 const LINK_D = "#58a6ff";
 const LINK_L = "#0969da";
+const [inkD, inkL] = PALETTE.ink;
 
 // Same CV mark drawn inline on the profile site: a cyberpunk handheld screen
 // device with EN / DE on its display, scan line, flicker and status light.
@@ -49,16 +59,16 @@ const glyphParts = (mark) => `
 
 const CARDS = [
   {
-    file: "cv-screen-en",
+    file: "cv-handheld-en",
     mark: "EN",
-    label: "English CV ↗",
+    label: "English CV",
     title: "Sepehr Mahmoudian — English Curriculum Vitae (PDF)",
     accent: ["#22d3ee", "#0e7490"],
   },
   {
-    file: "cv-screen-de",
+    file: "cv-handheld-de",
     mark: "DE",
-    label: "Lebenslauf ↗",
+    label: "Lebenslauf",
     title: "Sepehr Mahmoudian — Deutscher Lebenslauf (PDF)",
     accent: ["#a78bfa", "#6d28d9"],
   },
@@ -163,6 +173,62 @@ function render(card) {
 `;
 }
 
+function renderSepV() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SEP_W} ${SEP_H}" width="${SEP_W}" height="${SEP_H}" role="presentation" aria-hidden="true">
+  <defs>
+    <linearGradient id="fadeDark" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${SEP_H}">
+      <stop offset="0" stop-color="${inkD}" stop-opacity="0"/>
+      <stop offset="0.12" stop-color="${inkD}" stop-opacity="0.24"/>
+      <stop offset="0.60" stop-color="${inkD}" stop-opacity="0.24"/>
+      <stop offset="0.72" stop-color="${inkD}" stop-opacity="0"/>
+      <stop offset="1" stop-color="${inkD}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fadeLight" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${SEP_H}">
+      <stop offset="0" stop-color="${inkL}" stop-opacity="0"/>
+      <stop offset="0.12" stop-color="${inkL}" stop-opacity="0.2"/>
+      <stop offset="0.60" stop-color="${inkL}" stop-opacity="0.2"/>
+      <stop offset="0.72" stop-color="${inkL}" stop-opacity="0"/>
+      <stop offset="1" stop-color="${inkL}" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .rule { stroke: url(#fadeDark); stroke-width: 1.6; stroke-linecap: round; }
+    @media (prefers-color-scheme: light) {
+      .rule { stroke: url(#fadeLight); }
+    }
+  </style>
+  <line x1="${SEP_W / 2}" y1="0" x2="${SEP_W / 2}" y2="${SEP_H}" class="rule"/>
+</svg>
+`;
+}
+
+function renderSepH() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SEP_H_W} ${SEP_H_H}" width="${SEP_H_W}" height="${SEP_H_H}" role="presentation" aria-hidden="true">
+  <defs>
+    <linearGradient id="fadeDark" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${SEP_H_W}" y2="0">
+      <stop offset="0" stop-color="${inkD}" stop-opacity="0"/>
+      <stop offset="0.10" stop-color="${inkD}" stop-opacity="0.24"/>
+      <stop offset="0.90" stop-color="${inkD}" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="${inkD}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fadeLight" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${SEP_H_W}" y2="0">
+      <stop offset="0" stop-color="${inkL}" stop-opacity="0"/>
+      <stop offset="0.10" stop-color="${inkL}" stop-opacity="0.2"/>
+      <stop offset="0.90" stop-color="${inkL}" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="${inkL}" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .rule { stroke: url(#fadeDark); stroke-width: 1.3; stroke-linecap: round; }
+    @media (prefers-color-scheme: light) {
+      .rule { stroke: url(#fadeLight); }
+    }
+  </style>
+  <line x1="0" y1="${SEP_H_H / 2}" x2="${SEP_H_W}" y2="${SEP_H_H / 2}" class="rule"/>
+</svg>
+`;
+}
+
 mkdirSync(ASSETS, { recursive: true });
 for (const card of CARDS) {
   const out = resolve(ASSETS, `${card.file}.svg`);
@@ -170,3 +236,9 @@ for (const card of CARDS) {
   writeThemedPair(out, svg);
   console.log(`[cv-cards] wrote ${out} (${svg.length} bytes)`);
 }
+const sepV = resolve(ASSETS, "cv-sep.svg");
+writeThemedPair(sepV, renderSepV());
+console.log(`[cv-cards] wrote ${sepV}`);
+const sepH = resolve(ASSETS, "cv-sep-h.svg");
+writeThemedPair(sepH, renderSepH());
+console.log(`[cv-cards] wrote ${sepH}`);
