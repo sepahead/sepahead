@@ -1,151 +1,153 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 162 120" width="162" height="120" role="img" aria-label="Sepehr Mahmoudian — English Curriculum Vitae (PDF)">
   <title>Sepehr Mahmoudian — English Curriculum Vitae (PDF)</title>
-  <defs>
-    <radialGradient id="wash" cx="50%" cy="30%" r="85%">
-      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.22"/>
-      <stop offset="70%" stop-color="#22d3ee" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
   <style>
     .badge-group { color: #22d3ee; }
-    .tile  { fill: #ffffff; fill-opacity: 0.022; }
-    .cv-shadow { opacity: 0.34; }
-    .cv-halo { animation: cvHalo 6s ease-in-out infinite; }
-    .cv-ring { transform-origin: 90px 90px; animation: cvRing 24s linear infinite; }
-    .cv-sheen { animation: cvSheen 10s ease-in-out infinite; }
-    .cv-scan { opacity: 0; animation: cvScan 6s ease-in-out infinite; }
+    .cv-ink { stroke: #a5f3fc; }
+    .cv-inkdim { stroke: #22d3ee; }
+    .cv-fill { fill: #a5f3fc; }
+    .cv-glowf { filter: url(#cvGlowD); }
+    .cv-halo { animation: cvHalo 5s ease-in-out infinite; }
+    .cv-glow { animation: cvGlow 4.5s ease-in-out infinite; }
+    .cv-float { animation: cvFloat 5.6s ease-in-out infinite, cvFlicker 6.5s steps(1) infinite; }
+    .cv-base { animation: cvBase 4.5s ease-in-out infinite; }
+    .cv-beam { opacity: 0; animation: cvBeam 4.5s linear infinite; }
+    .cv-p { animation: cvRise 4.8s linear infinite; }
+    .cv-p2 { animation-delay: 1.6s; }
+    .cv-p3 { animation-delay: 2.9s; }
     .name  { font: 600 16px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #58a6ff; }
     @keyframes cvHalo {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 0.95; }
+    }
+    @keyframes cvGlow {
       0%, 100% { opacity: 0.72; }
       50% { opacity: 1; }
     }
-    @keyframes cvRing {
-      to { transform: rotate(360deg); }
+    @keyframes cvFloat {
+      0%, 100% { transform: translateY(1.4px); }
+      50% { transform: translateY(-1.8px); }
     }
-    @keyframes cvSheen {
-      0%, 64% { transform: translateX(-64px); opacity: 0; }
-      70% { opacity: 0.5; }
-      84%, 100% { transform: translateX(112px); opacity: 0; }
+    @keyframes cvFlicker {
+      0%, 40%, 43%, 46%, 76%, 79%, 100% { opacity: 1; }
+      41% { opacity: 0.82; }
+      44% { opacity: 0.88; }
+      77% { opacity: 0.9; }
     }
-    @keyframes cvScan {
-      0%, 64% { transform: translateY(0); opacity: 0; }
-      70% { opacity: 0.6; }
-      90% { transform: translateY(140px); opacity: 0.6; }
-      95%, 100% { transform: translateY(140px); opacity: 0; }
+    @keyframes cvBase {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 1; }
+    }
+    @keyframes cvBeam {
+      0% { transform: translateY(0); opacity: 0; }
+      8% { opacity: 0.85; }
+      55% { transform: translateY(100px); opacity: 0.85; }
+      62%, 100% { transform: translateY(100px); opacity: 0; }
+    }
+    @keyframes cvRise {
+      0% { transform: translateY(4px); opacity: 0; }
+      18% { opacity: 0.85; }
+      78% { opacity: 0.7; }
+      100% { transform: translateY(-16px); opacity: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .cv-halo, .cv-ring, .cv-sheen, .cv-scan { animation: none; }
-      .cv-sheen, .cv-scan { opacity: 0; }
+      .cv-halo, .cv-glow, .cv-float, .cv-base, .cv-beam, .cv-p { animation: none; }
+      .cv-beam { opacity: 0; }
     }
     .badge-group { color: #0e7490; }
-      .tile  { fill: #0b1f2a; fill-opacity: 0.025; }
-      .wash  { display: none; }
-      .cv-shadow { opacity: 0.22; }
+      .cv-ink { stroke: #0e7490; }
+      .cv-inkdim { stroke: #0e7490; }
+      .cv-fill { fill: #0e7490; }
+      .cv-glowf { filter: url(#cvGlowL); }
       .name  { fill: #0969da; }
   </style>
   <g class="badge-group">
-    <rect x="44" y="2" width="74" height="74" rx="24" class="tile"/>
-    <rect x="44" y="2" width="74" height="74" rx="24" fill="url(#wash)" class="wash"/>
     <g transform="translate(45 3) scale(0.4000)">
     <defs>
-      <radialGradient id="cvSeat" cx="36%" cy="28%" r="82%">
-        <stop offset="0" stop-color="#1c4d5c"/>
-        <stop offset="0.52" stop-color="#0b1a25"/>
-        <stop offset="1" stop-color="#060b12"/>
-      </radialGradient>
-      <linearGradient id="cvRim" x1="34" y1="24" x2="146" y2="157" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#314753"/>
-        <stop offset="0.16" stop-color="#bac9cf"/>
-        <stop offset="0.34" stop-color="#5c7a86"/>
-        <stop offset="0.52" stop-color="#243b47"/>
-        <stop offset="0.7" stop-color="#7d959b"/>
-        <stop offset="0.86" stop-color="#344b57"/>
-        <stop offset="1" stop-color="#839491"/>
+      <filter id="cvGlowD" x="-45%" y="-45%" width="190%" height="190%">
+        <feGaussianBlur stdDeviation="2.6" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="cvGlowL" x="-45%" y="-45%" width="190%" height="190%">
+        <feGaussianBlur stdDeviation="0.7" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <linearGradient id="cvCone" x1="90" y1="160" x2="90" y2="20" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#22d3ee" stop-opacity="0.42"/>
+        <stop offset="0.45" stop-color="#22d3ee" stop-opacity="0.20"/>
+        <stop offset="1" stop-color="#22d3ee" stop-opacity="0.03"/>
       </linearGradient>
-      <linearGradient id="cvBack" x1="64" y1="47" x2="136" y2="140" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#0e7490"/>
-        <stop offset="1" stop-color="#0b1a25"/>
+      <linearGradient id="cvSheet" x1="54" y1="22" x2="128" y2="122" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#22d3ee" stop-opacity="0.40"/>
+        <stop offset="0.52" stop-color="#0e7490" stop-opacity="0.22"/>
+        <stop offset="1" stop-color="#0e7490" stop-opacity="0.42"/>
       </linearGradient>
-      <linearGradient id="cvPaper" x1="58" y1="42" x2="130" y2="139" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#fdfbf4"/>
-        <stop offset="0.58" stop-color="#ebe5d7"/>
-        <stop offset="1" stop-color="#c2caca"/>
+      <linearGradient id="cvFold" x1="108" y1="22" x2="128" y2="42" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#22d3ee" stop-opacity="0.9"/>
+        <stop offset="1" stop-color="#0e7490" stop-opacity="0.75"/>
       </linearGradient>
-      <linearGradient id="cvFold" x1="108" y1="42" x2="130" y2="64" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#e6e1d4"/>
-        <stop offset="1" stop-color="#a9b4b9"/>
-      </linearGradient>
-      <linearGradient id="cvPhoto" x1="67" y1="59" x2="91" y2="88" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#22d3ee"/>
-        <stop offset="1" stop-color="#0e7490"/>
-      </linearGradient>
-      <linearGradient id="cvRibbon" x1="104" y1="121" x2="124" y2="139" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#5ee7f7"/>
-        <stop offset="1" stop-color="#0b7285"/>
-      </linearGradient>
-      <radialGradient id="cvSeal" cx="35%" cy="28%" r="78%">
-        <stop offset="0" stop-color="#fff5c8"/>
-        <stop offset="0.46" stop-color="#e4ba5c"/>
-        <stop offset="1" stop-color="#9a681f"/>
-      </radialGradient>
-      <radialGradient id="cvHalo" cx="50%" cy="50%" r="50%">
-        <stop offset="0" stop-color="#22d3ee" stop-opacity="0.34"/>
-        <stop offset="0.64" stop-color="#22d3ee" stop-opacity="0.14"/>
-        <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
-      </radialGradient>
-      <pattern id="cvScanlines" width="6" height="6" patternUnits="userSpaceOnUse">
-        <rect width="6" height="1.6" fill="#22d3ee" fill-opacity="0.22"/>
-      </pattern>
-      <linearGradient id="cvSheen" x1="0" y1="0" x2="1" y2="0">
+      <linearGradient id="cvBeam" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#22d3ee" stop-opacity="0"/>
-        <stop offset="0.5" stop-color="#22d3ee" stop-opacity="0.95"/>
+        <stop offset="0.6" stop-color="#22d3ee" stop-opacity="0.25"/>
+        <stop offset="0.8" stop-color="#22d3ee" stop-opacity="0.9"/>
         <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
       </linearGradient>
-      <clipPath id="cvPaperClip">
-        <path d="M64 42H108L130 64V132Q130 138 124 138H64Q58 138 58 132V48Q58 42 64 42Z"/>
-      </clipPath>
-      <clipPath id="cvOuterClip">
-        <circle cx="90" cy="90" r="81.5"/>
+      <radialGradient id="cvHalo" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#22d3ee" stop-opacity="0.30"/>
+        <stop offset="0.6" stop-color="#22d3ee" stop-opacity="0.12"/>
+        <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+      </radialGradient>
+      <pattern id="cvScan" width="4" height="4" patternUnits="userSpaceOnUse">
+        <rect width="4" height="1" fill="#0e7490" fill-opacity="0.5"/>
+      </pattern>
+      <clipPath id="cvSheetClip">
+        <path d="M62 22H108L128 42V114Q128 122 120 122H62Q54 122 54 114V30Q54 22 62 22Z"/>
       </clipPath>
     </defs>
-    <g id="cv-medallion">
-      <circle class="cv-halo" cx="90" cy="90" r="88" fill="url(#cvHalo)"/>
-      <circle class="cv-ring" cx="90" cy="90" r="87" fill="none" stroke="#22d3ee" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="28 8 4 8 20 8 4 10" pathLength="360" opacity="0.72"/>
-      <circle class="cv-shadow" cx="90" cy="94" r="82" fill="#000000"/>
-      <circle cx="90" cy="90" r="82" fill="none" stroke="#22d3ee" stroke-opacity="0.24" stroke-width="3.4"/>
-      <circle cx="90" cy="90" r="82" fill="#050b10" stroke="#020609" stroke-width="4"/>
-      <circle cx="90" cy="90" r="81" fill="none" stroke="url(#cvRim)" stroke-width="5"/>
-      <circle cx="90" cy="90" r="77.2" fill="none" stroke="#03090f" stroke-width="1.8"/>
-      <circle cx="90" cy="90" r="74.6" fill="none" stroke="#22d3ee" stroke-opacity="0.95" stroke-width="1.4"/>
-      <circle cx="90" cy="90" r="74" fill="url(#cvSeat)"/>
-      <circle cx="90" cy="90" r="74" fill="url(#cvScanlines)" opacity="0.55"/>
-      <path d="M32 60A66 66 0 0 1 73 22" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.4" stroke-linecap="round"/>
-      <path d="M147 121A66 66 0 0 1 114 154" fill="none" stroke="#000000" stroke-opacity="0.35" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M70 47H115L136 68V134Q136 140 130 140H70Q64 140 64 134V53Q64 47 70 47Z" fill="url(#cvBack)" stroke="#061018" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M64 42H108L130 64V132Q130 138 124 138H64Q58 138 58 132V48Q58 42 64 42Z" fill="none" stroke="#22d3ee" stroke-opacity="0.4" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M64 42H108L130 64V132Q130 138 124 138H64Q58 138 58 132V48Q58 42 64 42Z" fill="url(#cvPaper)" stroke="#07121b" stroke-width="2.6" stroke-linejoin="round"/>
-      <path d="M108 42V57Q108 64 115 64H130Z" fill="url(#cvFold)" stroke="#07121b" stroke-width="1.8" stroke-linejoin="round"/>
-      <rect x="67" y="49" width="34" height="5" rx="2.5" fill="#0e7490"/>
-      <rect x="67" y="59" width="24" height="29" rx="4.2" fill="url(#cvPhoto)" stroke="#07121b" stroke-width="1.4"/>
-      <circle cx="79" cy="69" r="4.2" fill="#e9e4d7"/>
-      <path d="M71.5 83Q72.5 76 79 76Q85.5 76 86.5 83Z" fill="#e9e4d7"/>
-      <path d="M97 64H119M97 74H115M97 84H111" fill="none" stroke="#1d2b36" stroke-width="4.4" stroke-linecap="round" opacity="0.82"/>
-      <path d="M67 101H120M67 112H109M67 123H95" fill="none" stroke="#33414a" stroke-width="4.6" stroke-linecap="round" opacity="0.72"/>
-      <path d="M105 121L101 140L110 136L114 124Z" fill="url(#cvRibbon)" stroke="#061018" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M119 121L125 139L116 136L113 124Z" fill="url(#cvRibbon)" stroke="#061018" stroke-width="1.6" stroke-linejoin="round"/>
-      <circle cx="112" cy="109" r="18.6" fill="none" stroke="#22d3ee" stroke-width="1.5" opacity="0.8"/>
-      <circle cx="112" cy="109" r="15" fill="url(#cvSeal)" stroke="#3a270e" stroke-width="2.2"/>
-      <circle cx="112" cy="109" r="11.2" fill="none" stroke="#7d581f" stroke-opacity="0.75" stroke-width="1.2"/>
-      <path d="M106.8 109.6L110.6 113.4L117.4 105.6" fill="none" stroke="#3a270e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <g clip-path="url(#cvPaperClip)">
-        <rect x="50" y="36" width="90" height="110" fill="url(#cvScanlines)" opacity="0.62"/>
-        <path class="cv-sheen" d="M86 34H100L78 146H64Z" fill="url(#cvSheen)"/>
+    <g id="cv-holo-projection">
+      <ellipse class="cv-halo" cx="90" cy="80" rx="70" ry="64" fill="url(#cvHalo)"/>
+      <g class="cv-inkdim" fill="none" stroke-width="1.6" stroke-linecap="round" opacity="0.62">
+        <path d="M38 44V26H56M142 44V26H124M38 100V118H56M142 100V118H124"/>
+        <path d="M38 34H43M142 34H137M38 110H43M142 110H137" stroke-width="1.1"/>
       </g>
-      <g clip-path="url(#cvOuterClip)">
-        <g class="cv-scan">
-          <rect x="6" y="16" width="168" height="11" fill="#22d3ee" opacity="0.16"/>
-          <rect x="6" y="20" width="168" height="2.4" fill="#22d3ee"/>
+      <g class="cv-glow">
+        <path d="M72 159L48 30Q90 15 132 30L108 159Z" fill="url(#cvCone)"/>
+        <path class="cv-inkdim" d="M78 159L66 24M90 159V16M102 159L114 24" fill="none" stroke-opacity="0.2" stroke-width="0.9" stroke-dasharray="3 5"/>
+      </g>
+      <g class="cv-float cv-glowf">
+        <path d="M62 22H108L128 42V114Q128 122 120 122H62Q54 122 54 114V30Q54 22 62 22Z" transform="translate(6 -4)" fill="none" stroke="#22d3ee" stroke-opacity="0.4" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="3 3.5"/>
+        <path d="M62 22H108L128 42V114Q128 122 120 122H62Q54 122 54 114V30Q54 22 62 22Z" fill="url(#cvSheet)" stroke="#a5f3fc" stroke-width="2.8" stroke-linejoin="round" class="cv-ink"/>
+        <path d="M62 22H108L128 42V114Q128 122 120 122H62Q54 122 54 114V30Q54 22 62 22Z" transform="translate(2.6 2.6)" fill="none" stroke="#22d3ee" stroke-opacity="0.6" stroke-width="1" stroke-linejoin="round"/>
+        <g clip-path="url(#cvSheetClip)">
+          <rect x="54" y="22" width="74" height="100" fill="url(#cvScan)" opacity="0.55"/>
+          <rect x="60.5" y="31" width="22" height="25" rx="3" fill="#22d3ee" fill-opacity="0.18" stroke="#a5f3fc" stroke-width="1.5" class="cv-ink"/>
+          <circle cx="71.5" cy="39.5" r="3.7" class="cv-fill" opacity="0.95"/>
+          <path d="M65 53.6Q65.6 47.6 71.5 47.6Q77.4 47.6 78 53.6Z" class="cv-fill" opacity="0.9"/>
+          <rect x="88" y="32.5" width="25" height="5.2" rx="2.6" class="cv-fill" opacity="0.95"/>
+          <path d="M88 43.5H114M88 51H108" fill="none" stroke="#a5f3fc" stroke-width="3.2" stroke-linecap="round" opacity="0.7" class="cv-ink"/>
+          <path d="M61 63H117M61 71.5H110M61 80H115M61 88.5H102" fill="none" stroke="#a5f3fc" stroke-width="3.4" stroke-linecap="round" opacity="0.85" class="cv-ink"/>
+          <path d="M61 100H92M61 108.5H84" fill="none" stroke="#a5f3fc" stroke-width="3.2" stroke-linecap="round" opacity="0.62" class="cv-ink"/>
+          <g class="cv-seal">
+            <circle cx="107" cy="103" r="11.5" fill="#0e7490" fill-opacity="0.4" stroke="#a5f3fc" stroke-width="2.2" class="cv-ink"/>
+            <circle cx="107" cy="103" r="7.6" fill="none" stroke="#22d3ee" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.85"/>
+            <path d="M102.4 103.4L105.8 106.8L111.7 100.4" fill="none" stroke="#a5f3fc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="cv-ink"/>
+          </g>
+          <rect class="cv-beam" x="52" y="18" width="78" height="10" fill="url(#cvBeam)"/>
+          <path d="M108 22V35Q108 42 115 42H128Z" fill="url(#cvFold)" stroke="#a5f3fc" stroke-width="1.8" stroke-linejoin="round" class="cv-ink"/>
         </g>
+      </g>
+      <g class="cv-base">
+        <ellipse class="cv-inkdim" cx="90" cy="158" rx="48" ry="12" fill="none" stroke-opacity="0.45" stroke-width="1.3" stroke-dasharray="5 5"/>
+        <ellipse class="cv-inkdim" cx="90" cy="158" rx="33" ry="8.4" fill="none" stroke-width="1.8"/>
+        <ellipse cx="90" cy="158" rx="20" ry="5" fill="#22d3ee" fill-opacity="0.35"/>
+        <ellipse cx="90" cy="157.4" rx="12" ry="2.9" class="cv-fill" opacity="0.95"/>
+      </g>
+      <g class="cv-fill">
+        <circle class="cv-p" cx="50" cy="98" r="1.5" opacity="0.8"/>
+        <circle class="cv-p cv-p2" cx="128" cy="70" r="1.3" opacity="0.7"/>
+        <circle class="cv-p cv-p3" cx="67" cy="132" r="1.7" opacity="0.8"/>
+        <circle class="cv-p cv-p2" cx="112" cy="130" r="1.4" opacity="0.75"/>
+        <circle class="cv-p cv-p3" cx="143" cy="92" r="1.2" opacity="0.65"/>
+        <circle class="cv-p" cx="56" cy="34" r="1.2" opacity="0.65"/>
       </g>
     </g>
     </g>
