@@ -48,11 +48,11 @@ export const EDGE_TYPES = {
 // Every edge names the evidence that supports it. Library edges point from the user to the library;
 // data, asset and model edges point from the provider to the consumer.
 export const ECOSYSTEM_EDGES = [
-  { a: "ncp", b: "engram", kind: "protocol", role: "neural", label: "Neural", labelAt: [240, 303], bow: 0, evidence: "NCP local v1 profile ncp.local-lockstep.v1; Paper2Brain neural owner (private source); NCP v1 qualification in progress" },
+  { a: "ncp", b: "engram", kind: "protocol", role: "neural", label: "Neural", labelAt: [240, 303], bow: 0, evidence: "Paper2Brain packages/ncp2-nest (NCP 2 rev 7, NEST 3.9/3.10) alongside legacy NCP local v1 packages/ncp-nest (private source)" },
   { a: "ncp", b: "galadriel", kind: "protocol", role: "monitor", label: "Monitor", labelAt: [323, 239], bow: 0, evidence: "galadriel crates/galadriel-local-adapter (NCP 2 loop reader, rev 7)" },
   { a: "ncp", b: "prisoma", kind: "protocol", role: "capture", label: "Capture", labelAt: [488, 326], bow: 0, evidence: "prisoma crates/ncp-loop-capture (NCP 2 loop capture, rev 7) and integrations/ncp-transcript" },
   { a: "ncp", b: "crebain", kind: "protocol", role: "body", label: "Body", labelAt: [447, 435], bow: 0, evidence: "crebain docs/NATIVE_NCP_SIMULATION.md and src-tauri/crates/ncp-simulation (NCP 2 core, rev 7)" },
-  { a: "ncp", b: "haldir", kind: "contract", label: "Authorization", labelAt: [196, 232], bow: 0, evidence: `haldir crates/${HALDIR_NCP.crate} at NCP wire ${HALDIR_NCP.wire} ${HALDIR_NCP.candidate}` },
+  { a: "ncp", b: "haldir", kind: "contract", label: "Authorization", labelAt: [196, 232], bow: 0, evidence: `haldir crates/${HALDIR_NCP.crate} at NCP wire ${HALDIR_NCP.wire} ${HALDIR_NCP.candidate}; additive experimental crates/haldir-ncp2 on NCP 2 rev 7` },
   { a: "galadriel", b: "pidrs", kind: "library", label: "PID library", bow: -8, evidence: "galadriel Cargo.toml: pid-core, optional dependence feature" },
   { a: "prisoma", b: "pidrs", kind: "library", label: "PID library", bow: 8, evidence: "prisoma pid-rs submodule; Cargo.lock pid-core" },
   { a: "engram", b: "cortexel", kind: "library", label: "Figure contracts", labelAt: [109, 448], labelAngle: -82, bow: -24, evidence: "Paper2Brain frontend, backend and scripts/cortexel-postimages use Cortexel" },
