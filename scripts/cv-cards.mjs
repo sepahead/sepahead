@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // scripts/cv-cards.mjs
 // Generates the self-hosted CV / Lebenslauf cards used by the profile README:
-// assets/cv-card-en.svg and assets/cv-card-de.svg (written as dark/light pairs).
+// assets/cv-dossier-en.svg and assets/cv-dossier-de.svg (written as dark/light pairs).
 // Each card is one image (cyberpunk CV glyph above, edition label below) wrapped
 // in a clickable link to its PDF — GitHub strips inline SVG from READMEs, so the
 // icon must ship as an image file. Same 108×80 geometry as the social cards.
@@ -32,32 +32,41 @@ const panelL = PALETTE.panel.light;
 const LINK_D = "#58a6ff";
 const LINK_L = "#0969da";
 
-// Same custom cyberpunk glyph drawn inline on the profile site: chamfered
-// dossier, biometric scan lens with reticle ticks, resume lines with a data
-// node, and circuit pins on the right edge.
+// Same custom cyberpunk CV dossier drawn inline on the profile site: folded
+// corner, ID portrait with scan beam and glow, data rows, experience timeline,
+// circuit pins, and HUD corner brackets.
 const GLYPH_PARTS = `
-    <path class="sheet" d="M5.7 2.5H14.4L20 8.1V18.2L17.2 21.5H6L3 18.5V5.2Z"/>
-    <circle class="ring" cx="8.1" cy="8.4" r="2.15"/>
-    <circle class="dot" cx="8.1" cy="8.4" r="0.8"/>
-    <path class="tick" d="M8.1 5.5v-.75M8.1 11.3v.75M5.15 8.4h-.75M11.05 8.4h.75"/>
-    <path class="line" d="M11.9 7.4h4.9M11.9 10.2h3.2"/>
-    <path class="line" d="M6.3 14.1h11.2M6.3 16.7h8.9"/>
-    <path class="line" d="M6.3 19.2h5.9"/>
-    <circle class="dot" cx="14.1" cy="19.2" r="0.85"/>
-    <path class="tick" d="M20 12.2h1.35M20 15h1.35"/>
-    <circle class="dot" cx="21.55" cy="12.2" r="0.5"/>
-    <circle class="dot" cx="21.55" cy="15" r="0.5"/>
-    <path class="scan" d="M6.2 5.2h11.4"/>`;
+    <path class="cv-glyph-sheet" d="M5.6 1.8H14.6L20.8 8V17.9L17.4 21.9H6.1L2.8 18.6V4.8Z"/>
+    <path class="cv-glyph-fold-fill" d="M14.6 1.8V8H20.8Z"/>
+    <path class="cv-glyph-fold" d="M14.6 1.8V8H20.8"/>
+    <rect class="cv-glyph-portrait" x="5.2" y="6.1" width="5.8" height="6.9" rx="1.2"/>
+    <circle class="cv-glyph-figure" cx="8.1" cy="8.35" r="1.35"/>
+    <path class="cv-glyph-figure" d="M5.65 12.15c.35-1.35 1.25-2.05 2.45-2.05s2.1.7 2.45 2.05Z"/>
+    <path class="cv-glyph-line cv-glyph-strong" d="M12.9 6.9h4.4"/>
+    <path class="cv-glyph-line cv-glyph-dim" d="M12.9 9.1h3.2"/>
+    <path class="cv-glyph-line cv-glyph-dim" d="M12.9 11.3h3.9"/>
+    <path class="cv-glyph-divider" d="M5.3 14.1h12.7"/>
+    <path class="cv-glyph-spine" d="M6.55 16.6v1.5"/>
+    <circle class="cv-glyph-node" cx="6.55" cy="15.45" r="1.05"/>
+    <circle class="cv-glyph-node cv-glyph-node-dim" cx="6.55" cy="19.15" r=".85"/>
+    <path class="cv-glyph-line cv-glyph-strong" d="M9.1 15.55h7.9"/>
+    <path class="cv-glyph-line cv-glyph-dim" d="M9.1 19.05h6.1"/>
+    <path class="cv-glyph-pin" d="M20.8 12.4h1.3M20.8 15.3h1.3"/>
+    <circle class="cv-glyph-pin-dot" cx="22.35" cy="12.4" r=".58"/>
+    <circle class="cv-glyph-pin-dot" cx="22.35" cy="15.3" r=".58"/>
+    <path class="cv-glyph-hud" d="M1.1 4.2V1.1H4.2M19.8 22.9H22.9V19.8"/>
+    <path class="cv-glyph-scan-glow" d="M3.8 5.2h17"/>
+    <path class="cv-glyph-scan" d="M3.8 5.2h17"/>`;
 
 const CARDS = [
   {
-    file: "cv-card-en",
+    file: "cv-dossier-en",
     label: "English CV ↗",
     title: "Sepehr Mahmoudian — English Curriculum Vitae (PDF)",
     accent: ["#22d3ee", "#0e7490"],
   },
   {
-    file: "cv-card-de",
+    file: "cv-dossier-de",
     label: "Lebenslauf ↗",
     title: "Sepehr Mahmoudian — Deutscher Lebenslauf (PDF)",
     accent: ["#a78bfa", "#6d28d9"],
@@ -82,34 +91,47 @@ function render(card) {
     </radialGradient>
   </defs>
   <style>
+    .badge-group { color: ${aD}; }
     .tile  { fill: ${panelD.fill}; fill-opacity: ${panelD.fillOpacity}; }
-    .seat  { fill: ${aD}; fill-opacity: 0.14; }
-    .sheet { fill: ${aD}; fill-opacity: 0.08; stroke: ${aD}; stroke-width: 1.45; stroke-linejoin: round; }
-    .ring  { fill: none; stroke: ${aD}; stroke-width: 1.25; }
-    .dot   { fill: ${aD}; }
-    .line  { fill: none; stroke: ${aD}; stroke-width: 1.35; stroke-linecap: round; }
-    .tick  { fill: none; stroke: ${aD}; stroke-width: 1.05; stroke-linecap: round; opacity: 0.72; }
-    .scan  { fill: none; stroke: ${aD}; stroke-width: 1.1; stroke-linecap: round; opacity: 0; animation: cvScan 3.4s ease-in-out infinite; }
+    .seat  { fill: currentColor; fill-opacity: 0.14; }
+    .cv-glyph-sheet { fill: currentColor; fill-opacity: 0.09; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+    .cv-glyph-fold-fill { fill: currentColor; fill-opacity: 0.22; }
+    .cv-glyph-fold { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; opacity: 0.85; }
+    .cv-glyph-portrait { fill: currentColor; fill-opacity: 0.06; stroke: currentColor; stroke-width: 1.15; }
+    .cv-glyph-figure { fill: currentColor; }
+    .cv-glyph-line { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+    .cv-glyph-strong { stroke-width: 1.55; }
+    .cv-glyph-dim { opacity: 0.65; stroke-width: 1.2; }
+    .cv-glyph-divider { fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; opacity: 0.35; }
+    .cv-glyph-spine { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; opacity: 0.5; }
+    .cv-glyph-node { fill: currentColor; }
+    .cv-glyph-node-dim { opacity: 0.7; }
+    .cv-glyph-pin { fill: none; stroke: currentColor; stroke-width: 1.05; stroke-linecap: round; opacity: 0.75; }
+    .cv-glyph-pin-dot { fill: currentColor; }
+    .cv-glyph-hud { fill: none; stroke: currentColor; stroke-width: 0.95; stroke-linecap: round; opacity: 0.42; }
+    .cv-glyph-scan-glow { fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; opacity: 0; animation: cvScanGlow 3.6s ease-in-out infinite; }
+    .cv-glyph-scan { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; opacity: 0; animation: cvScan 3.6s ease-in-out infinite; }
     .name  { font: 600 ${LABEL_PX}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: ${LINK_D}; }
     @keyframes cvScan {
       0%, 8% { transform: translateY(0); opacity: 0; }
-      18% { opacity: 0.55; }
-      68% { opacity: 0.55; }
-      86%, 100% { transform: translateY(11.4px); opacity: 0; }
+      16% { opacity: 0.85; }
+      68% { opacity: 0.85; }
+      86%, 100% { transform: translateY(13.6px); opacity: 0; }
+    }
+    @keyframes cvScanGlow {
+      0%, 8% { transform: translateY(0); opacity: 0; }
+      16% { opacity: 0.16; }
+      68% { opacity: 0.16; }
+      86%, 100% { transform: translateY(13.6px); opacity: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .scan { animation: none; opacity: 0; }
+      .cv-glyph-scan, .cv-glyph-scan-glow { animation: none; opacity: 0; }
     }
     @media (prefers-color-scheme: light) {
+      .badge-group { color: ${aL}; }
       .tile  { fill: ${panelL.fill}; fill-opacity: ${panelL.fillOpacity}; }
       .wash  { display: none; }
-      .seat  { fill: ${aL}; fill-opacity: 0.11; }
-      .sheet { fill: ${aL}; fill-opacity: 0.08; stroke: ${aL}; }
-      .ring  { stroke: ${aL}; }
-      .dot   { fill: ${aL}; }
-      .line  { stroke: ${aL}; }
-      .tick  { stroke: ${aL}; }
-      .scan  { stroke: ${aL}; }
+      .seat  { fill-opacity: 0.11; }
       .name  { fill: ${LINK_L}; }
     }
   </style>
