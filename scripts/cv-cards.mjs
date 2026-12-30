@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // scripts/cv-cards.mjs
 // Generates the self-hosted CV / Lebenslauf cards used by the profile README:
-// assets/cv-medal-en.svg and assets/cv-medal-de.svg (written as dark/light pairs).
+// assets/cv-holo-en.svg and assets/cv-holo-de.svg (written as dark/light pairs).
 // Each card is one image (a solid metal-rimmed CV medallion above the edition
 // label) wrapped in a clickable link to its PDF — GitHub strips inline SVG from
 // READMEs, so the icon must ship as an image file. 162×120 cards (1.5× the
@@ -42,12 +42,13 @@ const LINK_D = "#58a6ff";
 const LINK_L = "#0969da";
 const [inkD, inkL] = PALETTE.ink;
 
-// The CV mark is a solid project-style medallion: a brushed gunmetal rim and
-// dark accent seat hold a shaded paper dossier with a folded corner, solid
-// portrait and text blocks, a ribbon and a gold verification seal. A clipped
-// sheen crosses the paper every 10 seconds; reduced motion keeps it still.
-// The medallion is drawn in its own 180×180 coordinate space and scaled into
-// the 72px seat.
+// The CV mark is a neon CV medallion: a brushed gunmetal rim, dark accent
+// seat with scanlines, and a glowing paper dossier with a folded corner, solid
+// portrait and text blocks, ribbon and gold verification seal. HUD ticks and
+// accent rings frame the rim; a slow paper sheen and scan line sweep across
+// the medallion, and the HUD ring rotates slowly. Reduced motion keeps it
+// still. Drawn in its own 180×180 coordinate space and scaled into the 72px
+// seat.
 const glyphParts = (card) => {
   const [aD] = card.accent;
   const [seatTop, seatMid, seatLow] = card.seat;
@@ -94,25 +95,41 @@ const glyphParts = (card) => {
         <stop offset="0.46" stop-color="#e4ba5c"/>
         <stop offset="1" stop-color="#9a681f"/>
       </radialGradient>
+      <radialGradient id="cvHalo" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="${aD}" stop-opacity="0.34"/>
+        <stop offset="0.64" stop-color="${aD}" stop-opacity="0.14"/>
+        <stop offset="1" stop-color="${aD}" stop-opacity="0"/>
+      </radialGradient>
+      <pattern id="cvScanlines" width="6" height="6" patternUnits="userSpaceOnUse">
+        <rect width="6" height="1.6" fill="${aD}" fill-opacity="0.22"/>
+      </pattern>
       <linearGradient id="cvSheen" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
-        <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.9"/>
-        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset="0" stop-color="${aD}" stop-opacity="0"/>
+        <stop offset="0.5" stop-color="${aD}" stop-opacity="0.95"/>
+        <stop offset="1" stop-color="${aD}" stop-opacity="0"/>
       </linearGradient>
       <clipPath id="cvPaperClip">
         <path d="M64 42H108L130 64V132Q130 138 124 138H64Q58 138 58 132V48Q58 42 64 42Z"/>
       </clipPath>
+      <clipPath id="cvOuterClip">
+        <circle cx="90" cy="90" r="81.5"/>
+      </clipPath>
     </defs>
     <g id="cv-medallion">
+      <circle class="cv-halo" cx="90" cy="90" r="88" fill="url(#cvHalo)"/>
+      <circle class="cv-ring" cx="90" cy="90" r="87" fill="none" stroke="${aD}" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="28 8 4 8 20 8 4 10" pathLength="360" opacity="0.72"/>
       <circle class="cv-shadow" cx="90" cy="94" r="82" fill="#000000"/>
+      <circle cx="90" cy="90" r="82" fill="none" stroke="${aD}" stroke-opacity="0.24" stroke-width="3.4"/>
       <circle cx="90" cy="90" r="82" fill="#050b10" stroke="#020609" stroke-width="4"/>
       <circle cx="90" cy="90" r="81" fill="none" stroke="url(#cvRim)" stroke-width="5"/>
       <circle cx="90" cy="90" r="77.2" fill="none" stroke="#03090f" stroke-width="1.8"/>
-      <circle cx="90" cy="90" r="74.6" fill="none" stroke="${aD}" stroke-opacity="0.62" stroke-width="1.15"/>
+      <circle cx="90" cy="90" r="74.6" fill="none" stroke="${aD}" stroke-opacity="0.95" stroke-width="1.4"/>
       <circle cx="90" cy="90" r="74" fill="url(#cvSeat)"/>
+      <circle cx="90" cy="90" r="74" fill="url(#cvScanlines)" opacity="0.55"/>
       <path d="M32 60A66 66 0 0 1 73 22" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.4" stroke-linecap="round"/>
       <path d="M147 121A66 66 0 0 1 114 154" fill="none" stroke="#000000" stroke-opacity="0.35" stroke-width="1.6" stroke-linecap="round"/>
       <path d="M70 47H115L136 68V134Q136 140 130 140H70Q64 140 64 134V53Q64 47 70 47Z" fill="url(#cvBack)" stroke="#061018" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M64 42H108L130 64V132Q130 138 124 138H64Q58 138 58 132V48Q58 42 64 42Z" fill="none" stroke="${aD}" stroke-opacity="0.4" stroke-width="6" stroke-linejoin="round"/>
       <path d="M64 42H108L130 64V132Q130 138 124 138H64Q58 138 58 132V48Q58 42 64 42Z" fill="url(#cvPaper)" stroke="#07121b" stroke-width="2.6" stroke-linejoin="round"/>
       <path d="M108 42V57Q108 64 115 64H130Z" fill="url(#cvFold)" stroke="#07121b" stroke-width="1.8" stroke-linejoin="round"/>
       <rect x="67" y="49" width="34" height="5" rx="2.5" fill="${card.deep}"/>
@@ -123,18 +140,26 @@ const glyphParts = (card) => {
       <path d="M67 101H120M67 112H109M67 123H95" fill="none" stroke="#33414a" stroke-width="4.6" stroke-linecap="round" opacity="0.72"/>
       <path d="M105 121L101 140L110 136L114 124Z" fill="url(#cvRibbon)" stroke="#061018" stroke-width="1.6" stroke-linejoin="round"/>
       <path d="M119 121L125 139L116 136L113 124Z" fill="url(#cvRibbon)" stroke="#061018" stroke-width="1.6" stroke-linejoin="round"/>
+      <circle cx="112" cy="109" r="18.6" fill="none" stroke="${aD}" stroke-width="1.5" opacity="0.8"/>
       <circle cx="112" cy="109" r="15" fill="url(#cvSeal)" stroke="#3a270e" stroke-width="2.2"/>
       <circle cx="112" cy="109" r="11.2" fill="none" stroke="#7d581f" stroke-opacity="0.75" stroke-width="1.2"/>
       <path d="M106.8 109.6L110.6 113.4L117.4 105.6" fill="none" stroke="#3a270e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
       <g clip-path="url(#cvPaperClip)">
+        <rect x="50" y="36" width="90" height="110" fill="url(#cvScanlines)" opacity="0.62"/>
         <path class="cv-sheen" d="M86 34H100L78 146H64Z" fill="url(#cvSheen)"/>
+      </g>
+      <g clip-path="url(#cvOuterClip)">
+        <g class="cv-scan">
+          <rect x="6" y="16" width="168" height="11" fill="${aD}" opacity="0.16"/>
+          <rect x="6" y="20" width="168" height="2.4" fill="${aD}"/>
+        </g>
       </g>
     </g>`;
 };
 
 const CARDS = [
   {
-    file: "cv-medal-en",
+    file: "cv-holo-en",
     label: "English CV",
     title: "Sepehr Mahmoudian — English Curriculum Vitae (PDF)",
     accent: ["#22d3ee", "#0e7490"],
@@ -143,7 +168,7 @@ const CARDS = [
     ribbon: ["#5ee7f7", "#0b7285"],
   },
   {
-    file: "cv-medal-de",
+    file: "cv-holo-de",
     label: "Lebenslauf",
     title: "Sepehr Mahmoudian — Deutscher Lebenslauf (PDF)",
     accent: ["#a78bfa", "#6d28d9"],
@@ -172,15 +197,32 @@ function render(card) {
     .badge-group { color: ${aD}; }
     .tile  { fill: ${panelD.fill}; fill-opacity: ${panelD.fillOpacity}; }
     .cv-shadow { opacity: 0.34; }
+    .cv-halo { animation: cvHalo 6s ease-in-out infinite; }
+    .cv-ring { transform-origin: 90px 90px; animation: cvRing 24s linear infinite; }
     .cv-sheen { animation: cvSheen 10s ease-in-out infinite; }
+    .cv-scan { opacity: 0; animation: cvScan 6s ease-in-out infinite; }
     .name  { font: 600 ${LABEL_PX}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: ${LINK_D}; }
+    @keyframes cvHalo {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+    @keyframes cvRing {
+      to { transform: rotate(360deg); }
+    }
     @keyframes cvSheen {
       0%, 64% { transform: translateX(-64px); opacity: 0; }
-      70% { opacity: 0.3; }
+      70% { opacity: 0.5; }
       84%, 100% { transform: translateX(112px); opacity: 0; }
     }
+    @keyframes cvScan {
+      0%, 64% { transform: translateY(0); opacity: 0; }
+      70% { opacity: 0.6; }
+      90% { transform: translateY(140px); opacity: 0.6; }
+      95%, 100% { transform: translateY(140px); opacity: 0; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      .cv-sheen { animation: none; }
+      .cv-halo, .cv-ring, .cv-sheen, .cv-scan { animation: none; }
+      .cv-sheen, .cv-scan { opacity: 0; }
     }
     @media (prefers-color-scheme: light) {
       .badge-group { color: ${aL}; }
