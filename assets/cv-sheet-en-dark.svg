@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 80" width="108" height="80" role="img" aria-label="Sepehr Mahmoudian — English Curriculum Vitae (PDF)">
+  <title>Sepehr Mahmoudian — English Curriculum Vitae (PDF)</title>
+  <defs>
+    <radialGradient id="wash" cx="50%" cy="30%" r="85%">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.24"/>
+      <stop offset="70%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .badge-group { color: #22d3ee; }
+    .tile  { fill: #ffffff; fill-opacity: 0.022; }
+    .seat  { fill: currentColor; fill-opacity: 0.14; }
+    .cv-glyph-sheet { fill: currentColor; fill-opacity: 0.1; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; }
+    .cv-glyph-fold-fill { fill: currentColor; fill-opacity: 0.34; animation: cvFold 4s ease-in-out infinite; }
+    .cv-glyph-fold { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .cv-glyph-portrait { fill: currentColor; fill-opacity: 0.14; stroke: currentColor; stroke-width: 1.65; animation: cvPortraitPulse 4s ease-in-out infinite; }
+    .cv-glyph-ping { fill: none; stroke: currentColor; stroke-width: 1.35; opacity: 0; transform-box: fill-box; transform-origin: center; animation: cvPing 4s ease-out infinite; }
+    .cv-glyph-figure { fill: currentColor; }
+    .cv-glyph-line { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
+    .cv-glyph-strong { stroke-width: 2.1; }
+    .cv-glyph-dim { stroke-opacity: 0.62; stroke-width: 1.7; }
+    .cv-glyph-divider { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-opacity: 0.38; }
+    .cv-glyph-node { fill: currentColor; transform-box: fill-box; transform-origin: center; }
+    .cv-glyph-node-dim { fill-opacity: 0.68; }
+    .cv-glyph-type { stroke-dasharray: 1; stroke-dashoffset: 0; animation: cvType 4s linear infinite; }
+    .cv-glyph-dot { animation: cvDot 4s ease-out infinite; }
+    .cv-glyph-scan-glow { fill: none; stroke: currentColor; stroke-width: 4.6; stroke-linecap: round; opacity: 0; animation: cvBeamGlow 4s ease-in-out infinite; }
+    .cv-glyph-scan { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; opacity: 0; animation: cvBeam 4s ease-in-out infinite; }
+    .name  { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #58a6ff; }
+    @keyframes cvType {
+      0% { stroke-dashoffset: 1; opacity: 0; }
+      1% { opacity: 1; }
+      13% { stroke-dashoffset: 0; opacity: 1; }
+      92% { stroke-dashoffset: 0; opacity: 1; }
+      93%, 100% { stroke-dashoffset: 1; opacity: 0; }
+    }
+    @keyframes cvDot {
+      0% { transform: scale(0.2); opacity: 0; }
+      1% { opacity: 1; }
+      8% { transform: scale(1); opacity: 1; }
+      92% { transform: scale(1); opacity: 1; }
+      95%, 100% { transform: scale(0.2); opacity: 0; }
+    }
+    @keyframes cvBeam {
+      0%, 4% { transform: translateY(0); opacity: 0; }
+      10% { opacity: 1; }
+      39% { transform: translateY(16.4px); opacity: 1; }
+      46%, 100% { transform: translateY(16.4px); opacity: 0; }
+    }
+    @keyframes cvBeamGlow {
+      0%, 4% { transform: translateY(0); opacity: 0; }
+      10% { opacity: 0.28; }
+      39% { transform: translateY(16.4px); opacity: 0.28; }
+      46%, 100% { transform: translateY(16.4px); opacity: 0; }
+    }
+    @keyframes cvPing {
+      0%, 55% { transform: scale(1); opacity: 0; }
+      60% { opacity: 0.6; }
+      88%, 100% { transform: scale(1.45); opacity: 0; }
+    }
+    @keyframes cvPortraitPulse {
+      0%, 52%, 90%, 100% { fill-opacity: 0.14; }
+      62% { fill-opacity: 0.28; }
+    }
+    @keyframes cvFold {
+      0%, 3%, 16%, 100% { fill-opacity: 0.34; }
+      9% { fill-opacity: 0.62; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cv-glyph-type, .cv-glyph-dot, .cv-glyph-scan, .cv-glyph-scan-glow,
+      .cv-glyph-ping, .cv-glyph-fold-fill, .cv-glyph-portrait { animation: none; }
+      .cv-glyph-type { stroke-dashoffset: 0; opacity: 1; }
+      .cv-glyph-dot { transform: none; opacity: 1; }
+      .cv-glyph-scan, .cv-glyph-scan-glow, .cv-glyph-ping { opacity: 0; }
+      .cv-glyph-fold-fill { fill-opacity: 0.34; }
+      .cv-glyph-portrait { fill-opacity: 0.14; }
+    }
+  </style>
+  <g class="badge-group">
+    <rect x="29" y="1" width="50" height="50" rx="16" class="tile"/>
+    <rect x="29" y="1" width="50" height="50" rx="16" fill="url(#wash)" class="wash"/>
+    <rect x="30" y="2" width="48" height="48" rx="12" class="seat"/>
+    <g transform="translate(38 10) scale(1.3333)">
+    <path class="cv-glyph-sheet" d="M6.8 1.9H14.9L20.1 7.1V19.3C20.1 20.8 18.9 22 17.4 22H6.8C5.3 22 4.1 20.8 4.1 19.3V4.6C4.1 3.1 5.3 1.9 6.8 1.9Z"/>
+    <path class="cv-glyph-fold-fill" d="M14.9 1.9V7.1H20.1Z"/>
+    <path class="cv-glyph-fold" d="M14.9 1.9V7.1H20.1"/>
+    <circle class="cv-glyph-portrait" cx="9.2" cy="9.1" r="3.25"/>
+    <circle class="cv-glyph-ping" cx="9.2" cy="9.1" r="3.25"/>
+    <circle class="cv-glyph-figure" cx="9.2" cy="8.25" r="1.15"/>
+    <path class="cv-glyph-figure" d="M7.55 11.65c0-1.25.75-2.05 1.65-2.05s1.65.8 1.65 2.05c-.5.2-1.05.3-1.65.3s-1.15-.1-1.65-.3Z"/>
+    <path class="cv-glyph-line cv-glyph-strong cv-glyph-type" pathLength="1" style="animation-delay:.42s" d="M13.9 7.6H18.2"/>
+    <path class="cv-glyph-line cv-glyph-dim cv-glyph-type" pathLength="1" style="animation-delay:.6s" d="M13.9 10H16.9"/>
+    <path class="cv-glyph-line cv-glyph-dim cv-glyph-type" pathLength="1" style="animation-delay:.76s" d="M13.9 12.4H17.8"/>
+    <path class="cv-glyph-divider cv-glyph-type" pathLength="1" style="animation-delay:.92s" d="M5.9 14.7H18.3"/>
+    <circle class="cv-glyph-node cv-glyph-dot" style="animation-delay:1.05s" cx="6.8" cy="16.7" r="1.05"/>
+    <path class="cv-glyph-line cv-glyph-strong cv-glyph-type" pathLength="1" style="animation-delay:1.05s" d="M8.9 16.7H18.2"/>
+    <circle class="cv-glyph-node cv-glyph-node-dim cv-glyph-dot" style="animation-delay:1.22s" cx="6.8" cy="19.4" r=".85"/>
+    <path class="cv-glyph-line cv-glyph-dim cv-glyph-type" pathLength="1" style="animation-delay:1.22s" d="M8.9 19.4H15.9"/>
+    <path class="cv-glyph-scan-glow" d="M5.2 3.4H18.9"/>
+    <path class="cv-glyph-scan" d="M5.2 3.4H18.9"/>
+    </g>
+    <text x="54" y="71" text-anchor="middle" class="name">English CV ↗</text>
+  </g>
+</svg>

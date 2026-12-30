@@ -19,7 +19,7 @@ on:
       - "assets/rail-*.svg"
       - "assets/repo-tree-*.svg"
       - "assets/social-*.svg"
-      - "assets/cv-dossier-*.svg"
+      - "assets/cv-sheet-*.svg"
       - "assets/work-card-*.svg"
       - "assets/work-graph-*.svg"
       - "assets/title-*.svg"
@@ -58,5 +58,5 @@ jobs:
           node scripts/toolbox-rails.mjs
           node scripts/work-graph.mjs
           node scripts/section-titles.mjs
-          git add --intent-to-add assets/agents-*.svg assets/hero-*.svg assets/connect-*.svg assets/rail-*.svg assets/repo-tree-*.svg assets/social-*.svg assets/cv-dossier-*.svg assets/work-graph-*.svg assets/title-*.svg
-          git diff --exit-code -- assets/agents-*.svg assets/hero-*.svg assets/connect-*.svg assets/rail-*.svg assets/repo-tree-*.svg assets/social-*.svg assets/cv-dossier-*.svg assets/work-graph-*.svg assets/title-*.svg
+          git add --intent-to-add assets/agents-*.svg assets/hero-*.svg assets/connect-*.svg assets/rail-*.svg assets/repo-tree-*.svg assets/social-*.svg assets/cv-sheet-*.svg assets/work-graph-*.svg assets/title-*.svg
+          git diff --exit-code -- assets/agents-*.svg assets/hero-*.svg assets/connect-*.svg assets/rail-*.svg assets/repo-tree-*.svg assets/social-*.svg assets/cv-sheet-*.svg assets/work-graph-*.svg assets/title-*.svg
