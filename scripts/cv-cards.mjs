@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // scripts/cv-cards.mjs
 // Generates the self-hosted CV / Lebenslauf cards used by the profile README:
-// assets/cv-fold-en.svg and assets/cv-fold-de.svg (written as dark/light pairs).
-// Each card is one image (an opened foldable phone above, edition label below) wrapped
-// in a clickable link to its PDF — GitHub strips inline SVG from READMEs, so the
-// icon must ship as an image file. 162×120 cards (1.5× the social cards).
+// assets/cv-medal-en.svg and assets/cv-medal-de.svg (written as dark/light pairs).
+// Each card is one image (a solid metal-rimmed CV medallion above the edition
+// label) wrapped in a clickable link to its PDF — GitHub strips inline SVG from
+// READMEs, so the icon must ship as an image file. 162×120 cards (1.5× the
+// social cards).
 // Also writes the matching fading separators: cv-rule-v-* (vertical, between the
 // two CV cards) and cv-rule-h-* (horizontal, under the social strip above the CVs).
 // Zero deps. Run: `node scripts/cv-cards.mjs`.
@@ -21,10 +22,8 @@ const ASSETS = resolve(__dirname, "..", "assets");
 const W = 162;
 const H = 120;
 const SEAT = 72;
-const SEAT_RX = 18;
 const SEAT_X = (W - SEAT) / 2;           // 45
 const SEAT_Y = 3;
-const GLYPH = 52;
 const RX = 24;
 const LABEL_Y = 107;
 const LABEL_PX = 16;
@@ -43,139 +42,158 @@ const LINK_D = "#58a6ff";
 const LINK_L = "#0969da";
 const [inkD, inkL] = PALETTE.ink;
 
-// Same CV mark drawn inline on the profile site, redrawn as an opened foldable
-// phone: two displays around a center crease and hinge caps, a mini CV page on
-// the left half, and the EN / DE edition mark on the right half. Scan line,
-// text flicker and status light animate on a 4s loop.
-const glyphParts = (mark) => `
-    <rect class="cv-fold-hinge" x="11.25" y="3" width="1.5" height="0.85" rx="0.42"/>
-    <rect class="cv-fold-hinge" x="11.25" y="20.05" width="1.5" height="0.85" rx="0.42"/>
-    <path class="cv-fold-body" d="M3.3 3.7H10.6Q12 3.7 12 4.25Q12 3.7 13.4 3.7H20.7Q22.8 3.7 22.8 5.8V18.2Q22.8 20.3 20.7 20.3H13.4Q12 20.3 12 19.75Q12 20.3 10.6 20.3H3.3Q1.2 20.3 1.2 18.2V5.8Q1.2 3.7 3.3 3.7Z"/>
-    <rect class="cv-fold-page" x="2.35" y="5.25" width="8.9" height="13.5" rx="1"/>
-    <rect class="cv-fold-display" x="12.75" y="5.25" width="8.9" height="13.5" rx="1"/>
-    <path class="cv-fold-crease" d="M12 4.75V19.25"/>
-    <rect class="cv-fold-frame" x="4.6" y="7.3" width="4.4" height="5.2" rx="0.7"/>
-    <circle class="cv-fold-frame" cx="6.8" cy="9.45" r="0.95"/>
-    <path class="cv-fold-frame" d="M5.15 11.85Q5.6 10.55 6.8 10.55Q8 10.55 8.45 11.85"/>
-    <path class="cv-fold-lines" d="M4.3 14.55H9.7M4.3 16H8.5M4.3 17.45H7.1"/>
-    <path class="cv-fold-hud" d="M14.2 7.2V6.5H15M20.2 16.8V17.5H19.4"/>
-    <text class="cv-fold-text" x="17.2" y="13" text-anchor="middle">${mark}</text>
-    <path class="cv-fold-bar" d="M15.2 14.15H19.2"/>
-    <circle class="cv-fold-led" cx="20.55" cy="6.35" r="0.32"/>
-    <path class="cv-fold-beam-glow" d="M2.75 6.1H21.25"/>
-    <path class="cv-fold-beam" d="M2.75 6.1H21.25"/>`;
+// The CV mark is a solid project-style medallion: a brushed gunmetal rim and
+// dark accent seat hold a shaded paper dossier with a folded corner, solid
+// portrait and text blocks, a ribbon and a gold verification seal. A clipped
+// sheen crosses the paper every 10 seconds; reduced motion keeps it still.
+// The medallion is drawn in its own 180×180 coordinate space and scaled into
+// the 72px seat.
+const glyphParts = (card) => {
+  const [aD] = card.accent;
+  const [seatTop, seatMid, seatLow] = card.seat;
+  const [ribTop, ribLow] = card.ribbon;
+  return `
+    <defs>
+      <radialGradient id="cvSeat" cx="36%" cy="28%" r="82%">
+        <stop offset="0" stop-color="${seatTop}"/>
+        <stop offset="0.52" stop-color="${seatMid}"/>
+        <stop offset="1" stop-color="${seatLow}"/>
+      </radialGradient>
+      <linearGradient id="cvRim" x1="34" y1="24" x2="146" y2="157" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#314753"/>
+        <stop offset="0.16" stop-color="#bac9cf"/>
+        <stop offset="0.34" stop-color="#5c7a86"/>
+        <stop offset="0.52" stop-color="#243b47"/>
+        <stop offset="0.7" stop-color="#7d959b"/>
+        <stop offset="0.86" stop-color="#344b57"/>
+        <stop offset="1" stop-color="#839491"/>
+      </linearGradient>
+      <linearGradient id="cvBack" x1="64" y1="47" x2="136" y2="140" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="${card.deep}"/>
+        <stop offset="1" stop-color="${seatMid}"/>
+      </linearGradient>
+      <linearGradient id="cvPaper" x1="58" y1="42" x2="130" y2="139" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#fdfbf4"/>
+        <stop offset="0.58" stop-color="#ebe5d7"/>
+        <stop offset="1" stop-color="#c2caca"/>
+      </linearGradient>
+      <linearGradient id="cvFold" x1="108" y1="42" x2="130" y2="64" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#e6e1d4"/>
+        <stop offset="1" stop-color="#a9b4b9"/>
+      </linearGradient>
+      <linearGradient id="cvPhoto" x1="67" y1="59" x2="91" y2="88" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="${aD}"/>
+        <stop offset="1" stop-color="${card.deep}"/>
+      </linearGradient>
+      <linearGradient id="cvRibbon" x1="104" y1="121" x2="124" y2="139" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="${ribTop}"/>
+        <stop offset="1" stop-color="${ribLow}"/>
+      </linearGradient>
+      <radialGradient id="cvSeal" cx="35%" cy="28%" r="78%">
+        <stop offset="0" stop-color="#fff5c8"/>
+        <stop offset="0.46" stop-color="#e4ba5c"/>
+        <stop offset="1" stop-color="#9a681f"/>
+      </radialGradient>
+      <linearGradient id="cvSheen" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.9"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+      </linearGradient>
+      <clipPath id="cvPaperClip">
+        <path d="M64 42H108L130 64V132Q130 138 124 138H64Q58 138 58 132V48Q58 42 64 42Z"/>
+      </clipPath>
+    </defs>
+    <g id="cv-medallion">
+      <circle class="cv-shadow" cx="90" cy="94" r="82" fill="#000000"/>
+      <circle cx="90" cy="90" r="82" fill="#050b10" stroke="#020609" stroke-width="4"/>
+      <circle cx="90" cy="90" r="81" fill="none" stroke="url(#cvRim)" stroke-width="5"/>
+      <circle cx="90" cy="90" r="77.2" fill="none" stroke="#03090f" stroke-width="1.8"/>
+      <circle cx="90" cy="90" r="74.6" fill="none" stroke="${aD}" stroke-opacity="0.62" stroke-width="1.15"/>
+      <circle cx="90" cy="90" r="74" fill="url(#cvSeat)"/>
+      <path d="M32 60A66 66 0 0 1 73 22" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M147 121A66 66 0 0 1 114 154" fill="none" stroke="#000000" stroke-opacity="0.35" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M70 47H115L136 68V134Q136 140 130 140H70Q64 140 64 134V53Q64 47 70 47Z" fill="url(#cvBack)" stroke="#061018" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M64 42H108L130 64V132Q130 138 124 138H64Q58 138 58 132V48Q58 42 64 42Z" fill="url(#cvPaper)" stroke="#07121b" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M108 42V57Q108 64 115 64H130Z" fill="url(#cvFold)" stroke="#07121b" stroke-width="1.8" stroke-linejoin="round"/>
+      <rect x="67" y="49" width="34" height="5" rx="2.5" fill="${card.deep}"/>
+      <rect x="67" y="59" width="24" height="29" rx="4.2" fill="url(#cvPhoto)" stroke="#07121b" stroke-width="1.4"/>
+      <circle cx="79" cy="69" r="4.2" fill="#e9e4d7"/>
+      <path d="M71.5 83Q72.5 76 79 76Q85.5 76 86.5 83Z" fill="#e9e4d7"/>
+      <path d="M97 64H119M97 74H115M97 84H111" fill="none" stroke="#1d2b36" stroke-width="4.4" stroke-linecap="round" opacity="0.82"/>
+      <path d="M67 101H120M67 112H109M67 123H95" fill="none" stroke="#33414a" stroke-width="4.6" stroke-linecap="round" opacity="0.72"/>
+      <path d="M105 121L101 140L110 136L114 124Z" fill="url(#cvRibbon)" stroke="#061018" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M119 121L125 139L116 136L113 124Z" fill="url(#cvRibbon)" stroke="#061018" stroke-width="1.6" stroke-linejoin="round"/>
+      <circle cx="112" cy="109" r="15" fill="url(#cvSeal)" stroke="#3a270e" stroke-width="2.2"/>
+      <circle cx="112" cy="109" r="11.2" fill="none" stroke="#7d581f" stroke-opacity="0.75" stroke-width="1.2"/>
+      <path d="M106.8 109.6L110.6 113.4L117.4 105.6" fill="none" stroke="#3a270e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <g clip-path="url(#cvPaperClip)">
+        <path class="cv-sheen" d="M86 34H100L78 146H64Z" fill="url(#cvSheen)"/>
+      </g>
+    </g>`;
+};
 
 const CARDS = [
   {
-    file: "cv-fold-en",
-    mark: "EN",
+    file: "cv-medal-en",
     label: "English CV",
     title: "Sepehr Mahmoudian — English Curriculum Vitae (PDF)",
     accent: ["#22d3ee", "#0e7490"],
+    deep: "#0e7490",
+    seat: ["#1c4d5c", "#0b1a25", "#060b12"],
+    ribbon: ["#5ee7f7", "#0b7285"],
   },
   {
-    file: "cv-fold-de",
-    mark: "DE",
+    file: "cv-medal-de",
     label: "Lebenslauf",
     title: "Sepehr Mahmoudian — Deutscher Lebenslauf (PDF)",
     accent: ["#a78bfa", "#6d28d9"],
+    deep: "#6d28d9",
+    seat: ["#392a6a", "#15142b", "#070812"],
+    ribbon: ["#c4b2ff", "#5b2bb8"],
   },
 ];
 
 function render(card) {
   const [aD, aL] = card.accent;
-  const scale = (GLYPH / 24).toFixed(4);
-  const gx = SEAT_X + (SEAT - GLYPH) / 2;
-  const gy = SEAT_Y + (SEAT - GLYPH) / 2;
-  const rectSize = SEAT + 2;
+  const scale = (SEAT / 180).toFixed(4);
   const tileX = SEAT_X - 1;
   const tileY = SEAT_Y - 1;
+  const rectSize = SEAT + 2;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${escapeXML(card.title)}">
   <title>${escapeXML(card.title)}</title>
   <defs>
     <radialGradient id="wash" cx="50%" cy="30%" r="85%">
-      <stop offset="0" stop-color="${aD}" stop-opacity="0.24"/>
+      <stop offset="0" stop-color="${aD}" stop-opacity="0.22"/>
       <stop offset="70%" stop-color="${aD}" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <style>
     .badge-group { color: ${aD}; }
     .tile  { fill: ${panelD.fill}; fill-opacity: ${panelD.fillOpacity}; }
-    .seat  { fill: currentColor; fill-opacity: 0.14; }
-    .cv-fold-body { fill: currentColor; fill-opacity: 0.08; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
-    .cv-fold-hinge { fill: currentColor; opacity: 0.6; }
-    .cv-fold-page { fill: currentColor; fill-opacity: 0.12; stroke: currentColor; stroke-width: 1.1; }
-    .cv-fold-display { fill: currentColor; fill-opacity: 0.2; stroke: currentColor; stroke-width: 1.15; animation: cvScreen 4s ease-in-out infinite; }
-    .cv-fold-crease { fill: none; stroke: currentColor; stroke-width: 0.9; stroke-linecap: round; stroke-dasharray: 1.1 1; opacity: 0.5; }
-    .cv-fold-frame { fill: none; stroke: currentColor; stroke-width: 0.85; stroke-linejoin: round; stroke-linecap: round; opacity: 0.85; }
-    .cv-fold-lines { fill: none; stroke: currentColor; stroke-width: 0.7; stroke-linecap: round; opacity: 0.5; }
-    .cv-fold-hud { fill: none; stroke: currentColor; stroke-width: 0.85; stroke-linecap: round; opacity: 0.85; animation: cvHud 4s ease-in-out infinite; }
-    .cv-fold-text { fill: currentColor; font: 800 6px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.18px; animation: cvText 4s linear infinite; }
-    .cv-fold-bar { fill: none; stroke: currentColor; stroke-width: 1.05; stroke-linecap: round; opacity: 0.75; }
-    .cv-fold-led { fill: currentColor; animation: cvLed 4s ease-in-out infinite; }
-    .cv-fold-beam-glow { fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; opacity: 0; animation: cvScanGlow 4s ease-in-out infinite; }
-    .cv-fold-beam { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; opacity: 0; animation: cvScan 4s ease-in-out infinite; }
+    .cv-shadow { opacity: 0.34; }
+    .cv-sheen { animation: cvSheen 10s ease-in-out infinite; }
     .name  { font: 600 ${LABEL_PX}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: ${LINK_D}; }
-    @keyframes cvScan {
-      0%, 4% { transform: translateY(0); opacity: 0; }
-      10% { opacity: 0.95; }
-      34% { transform: translateY(11.6px); opacity: 0.95; }
-      42%, 100% { transform: translateY(11.6px); opacity: 0; }
-    }
-    @keyframes cvScanGlow {
-      0%, 4% { transform: translateY(0); opacity: 0; }
-      10% { opacity: 0.24; }
-      34% { transform: translateY(11.6px); opacity: 0.24; }
-      42%, 100% { transform: translateY(11.6px); opacity: 0; }
-    }
-    @keyframes cvText {
-      0%, 100% { opacity: 1; }
-      5% { opacity: 0.55; }
-      6.5% { opacity: 1; }
-      8% { opacity: 0.72; }
-      9.5% { opacity: 1; }
-      46% { opacity: 1; }
-      47.5% { opacity: 0.5; }
-      49% { opacity: 1; }
-    }
-    @keyframes cvScreen {
-      0%, 42%, 100% { fill-opacity: 0.2; }
-      55% { fill-opacity: 0.31; }
-      68% { fill-opacity: 0.2; }
-    }
-    @keyframes cvHud {
-      0%, 40%, 100% { opacity: 0.85; }
-      52% { opacity: 0.35; }
-      64% { opacity: 0.85; }
-    }
-    @keyframes cvLed {
-      0%, 44%, 100% { opacity: 1; }
-      48%, 56% { opacity: 0.2; }
-      60% { opacity: 1; }
+    @keyframes cvSheen {
+      0%, 64% { transform: translateX(-64px); opacity: 0; }
+      70% { opacity: 0.3; }
+      84%, 100% { transform: translateX(112px); opacity: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .cv-fold-display, .cv-fold-hud, .cv-fold-text, .cv-fold-led,
-      .cv-fold-beam, .cv-fold-beam-glow { animation: none; }
-      .cv-fold-display { fill-opacity: 0.2; }
-      .cv-fold-hud { opacity: 0.85; }
-      .cv-fold-text { opacity: 1; }
-      .cv-fold-led { opacity: 1; }
-      .cv-fold-beam, .cv-fold-beam-glow { opacity: 0; }
+      .cv-sheen { animation: none; }
     }
     @media (prefers-color-scheme: light) {
       .badge-group { color: ${aL}; }
       .tile  { fill: ${panelL.fill}; fill-opacity: ${panelL.fillOpacity}; }
       .wash  { display: none; }
-      .seat  { fill-opacity: 0.11; }
+      .cv-shadow { opacity: 0.22; }
       .name  { fill: ${LINK_L}; }
     }
   </style>
   <g class="badge-group">
     <rect x="${tileX}" y="${tileY}" width="${rectSize}" height="${rectSize}" rx="${RX}" class="tile"/>
     <rect x="${tileX}" y="${tileY}" width="${rectSize}" height="${rectSize}" rx="${RX}" fill="url(#wash)" class="wash"/>
-    <rect x="${SEAT_X}" y="${SEAT_Y}" width="${SEAT}" height="${SEAT}" rx="${SEAT_RX}" class="seat"/>
-    <g transform="translate(${gx} ${gy}) scale(${scale})">${glyphParts(card.mark)}
+    <g transform="translate(${SEAT_X} ${SEAT_Y}) scale(${scale})">${glyphParts(card)}
     </g>
     <text x="${W / 2}" y="${LABEL_Y}" text-anchor="middle" class="name">${escapeXML(card.label)}</text>
   </g>
