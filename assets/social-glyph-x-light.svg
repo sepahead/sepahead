@@ -7,12 +7,12 @@
     </radialGradient>
   </defs>
   <style>
-    .tile  { fill: #ffffff; fill-opacity: 0.022; stroke: #ffffff; stroke-opacity: 0.07; stroke-width: 1; }
-    .seat  { fill: #e7e9ea; fill-opacity: 0.16; stroke: #e7e9ea; stroke-opacity: 0.9; stroke-width: 1.5; }
+    .tile  { fill: #ffffff; fill-opacity: 0.022; }
+    .seat  { fill: #e7e9ea; fill-opacity: 0.14; }
     .glyph { fill: #e7e9ea; }
-    .tile  { fill: #0b1f2a; fill-opacity: 0.025; stroke: #0b1f2a; stroke-opacity: 0.08; }
+    .tile  { fill: #0b1f2a; fill-opacity: 0.025; }
       .wash  { display: none; }
-      .seat  { fill: #0f1419; fill-opacity: 0.12; stroke: #0f1419; }
+      .seat  { fill: #0f1419; fill-opacity: 0.11; }
       .glyph { fill: #0f1419; }
   </style>
   <g class="badge-group">

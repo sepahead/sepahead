@@ -224,7 +224,7 @@ export const RAILS = [
 ];
 
 // Social channels, rendered as the self-hosted icon tiles at the top of the
-// profile (socials.mjs → assets/social-tile-<slug>.svg, one clickable icon each;
+// profile (socials.mjs → assets/social-glyph-<slug>.svg, one clickable icon each;
 // the README puts the channel text link below the icon).
 // Single source of truth: `name` is the platform (also the README text link),
 // `handle` the tooltip/aria detail, `accent` the platform's [dark, light] brand
