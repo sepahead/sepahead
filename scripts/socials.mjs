@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // scripts/socials.mjs
 // Generates one self-contained SVG icon tile per social channel:
-// assets/social-<slug>.svg.
+// assets/social-tile-<slug>.svg.
 // The row sits at the very top of the profile (just under the hero, above The
 // pulse). Each icon is its own image so the README can wrap it in a clickable
 // link to that profile — links inside an <img>-embedded SVG are NOT clickable on
@@ -78,7 +78,7 @@ function render(s) {
 
 mkdirSync(ASSETS, { recursive: true });
 for (const s of SOCIALS) {
-  const out = resolve(ASSETS, `social-${s.slug}.svg`);
+  const out = resolve(ASSETS, `social-tile-${s.slug}.svg`);
   const svg = render(s);
   writeThemedPair(out, svg);
   console.log(`[socials] wrote ${out} (${svg.length} bytes)`);
