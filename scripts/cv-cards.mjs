@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // scripts/cv-cards.mjs
 // Generates the self-hosted CV / Lebenslauf cards used by the profile README:
-// assets/cv-pda-en.svg and assets/cv-pda-de.svg (written as dark/light pairs).
-// Each card is one image (cyberpunk handheld screen above, edition label below) wrapped
+// assets/cv-fold-en.svg and assets/cv-fold-de.svg (written as dark/light pairs).
+// Each card is one image (an opened foldable phone above, edition label below) wrapped
 // in a clickable link to its PDF — GitHub strips inline SVG from READMEs, so the
 // icon must ship as an image file. 162×120 cards (1.5× the social cards).
 // Also writes the matching fading separators: cv-rule-v-* (vertical, between the
@@ -43,31 +43,38 @@ const LINK_D = "#58a6ff";
 const LINK_L = "#0969da";
 const [inkD, inkL] = PALETTE.ink;
 
-// Same CV mark drawn inline on the profile site: a cyberpunk handheld screen
-// device with EN / DE on its display, scan line, flicker and status light.
+// Same CV mark drawn inline on the profile site, redrawn as an opened foldable
+// phone: two displays around a center crease and hinge caps, a mini CV page on
+// the left half, and the EN / DE edition mark on the right half. Scan line,
+// text flicker and status light animate on a 4s loop.
 const glyphParts = (mark) => `
-    <path class="cv-screen-antenna" d="M16.4 2V1.2"/>
-    <path class="cv-screen-body" d="M6.4 2.2H17.6L19.8 4.4V19.6L17.6 21.8H6.4L4.2 19.6V4.4Z"/>
-    <rect class="cv-screen-display" x="6.4" y="4.3" width="11.2" height="10.7" rx=".9"/>
-    <path class="cv-screen-lines" d="M7.3 5.6H16.7M7.3 8.4H16.7M7.3 11.4H16.7M7.3 14H16.7"/>
-    <path class="cv-screen-hud" d="M7.3 6.5V5.3H8.6M16.7 12.8V14H15.4"/>
-    <text class="cv-screen-text" x="12" y="11.45" text-anchor="middle">${mark}</text>
-    <path class="cv-screen-beam-glow" d="M7.1 5.1H16.9"/>
-    <path class="cv-screen-beam" d="M7.1 5.1H16.9"/>
-    <rect class="cv-screen-panel" x="7.5" y="16.7" width="9" height="2.9" rx="1.45"/>
-    <path class="cv-screen-key" d="M10.1 18.15H13.9"/>
-    <circle class="cv-screen-led" cx="17.4" cy="3.3" r=".55"/>`;
+    <rect class="cv-fold-hinge" x="11.25" y="3" width="1.5" height="0.85" rx="0.42"/>
+    <rect class="cv-fold-hinge" x="11.25" y="20.05" width="1.5" height="0.85" rx="0.42"/>
+    <path class="cv-fold-body" d="M3.3 3.7H10.6Q12 3.7 12 4.25Q12 3.7 13.4 3.7H20.7Q22.8 3.7 22.8 5.8V18.2Q22.8 20.3 20.7 20.3H13.4Q12 20.3 12 19.75Q12 20.3 10.6 20.3H3.3Q1.2 20.3 1.2 18.2V5.8Q1.2 3.7 3.3 3.7Z"/>
+    <rect class="cv-fold-page" x="2.35" y="5.25" width="8.9" height="13.5" rx="1"/>
+    <rect class="cv-fold-display" x="12.75" y="5.25" width="8.9" height="13.5" rx="1"/>
+    <path class="cv-fold-crease" d="M12 4.75V19.25"/>
+    <rect class="cv-fold-frame" x="4.6" y="7.3" width="4.4" height="5.2" rx="0.7"/>
+    <circle class="cv-fold-frame" cx="6.8" cy="9.45" r="0.95"/>
+    <path class="cv-fold-frame" d="M5.15 11.85Q5.6 10.55 6.8 10.55Q8 10.55 8.45 11.85"/>
+    <path class="cv-fold-lines" d="M4.3 14.55H9.7M4.3 16H8.5M4.3 17.45H7.1"/>
+    <path class="cv-fold-hud" d="M14.2 7.2V6.5H15M20.2 16.8V17.5H19.4"/>
+    <text class="cv-fold-text" x="17.2" y="13" text-anchor="middle">${mark}</text>
+    <path class="cv-fold-bar" d="M15.2 14.15H19.2"/>
+    <circle class="cv-fold-led" cx="20.55" cy="6.35" r="0.32"/>
+    <path class="cv-fold-beam-glow" d="M2.75 6.1H21.25"/>
+    <path class="cv-fold-beam" d="M2.75 6.1H21.25"/>`;
 
 const CARDS = [
   {
-    file: "cv-pda-en",
+    file: "cv-fold-en",
     mark: "EN",
     label: "English CV",
     title: "Sepehr Mahmoudian — English Curriculum Vitae (PDF)",
     accent: ["#22d3ee", "#0e7490"],
   },
   {
-    file: "cv-pda-de",
+    file: "cv-fold-de",
     mark: "DE",
     label: "Lebenslauf",
     title: "Sepehr Mahmoudian — Deutscher Lebenslauf (PDF)",
@@ -96,29 +103,31 @@ function render(card) {
     .badge-group { color: ${aD}; }
     .tile  { fill: ${panelD.fill}; fill-opacity: ${panelD.fillOpacity}; }
     .seat  { fill: currentColor; fill-opacity: 0.14; }
-    .cv-screen-body { fill: currentColor; fill-opacity: 0.08; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
-    .cv-screen-antenna { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; opacity: 0.85; }
-    .cv-screen-display { fill: currentColor; fill-opacity: 0.2; stroke: currentColor; stroke-width: 1.15; animation: cvScreen 4s ease-in-out infinite; }
-    .cv-screen-lines { fill: none; stroke: currentColor; stroke-width: 0.65; opacity: 0.32; }
-    .cv-screen-hud { fill: none; stroke: currentColor; stroke-width: 0.85; stroke-linecap: round; opacity: 0.85; animation: cvHud 4s ease-in-out infinite; }
-    .cv-screen-text { fill: currentColor; font: 800 6.6px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.15px; animation: cvText 4s linear infinite; }
-    .cv-screen-panel { fill: none; stroke: currentColor; stroke-width: 1.15; stroke-linejoin: round; opacity: 0.8; }
-    .cv-screen-key { fill: none; stroke: currentColor; stroke-width: 0.95; stroke-linecap: round; opacity: 0.85; }
-    .cv-screen-led { fill: currentColor; animation: cvLed 4s ease-in-out infinite; }
-    .cv-screen-beam-glow { fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; opacity: 0; animation: cvScanGlow 4s ease-in-out infinite; }
-    .cv-screen-beam { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; opacity: 0; animation: cvScan 4s ease-in-out infinite; }
+    .cv-fold-body { fill: currentColor; fill-opacity: 0.08; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+    .cv-fold-hinge { fill: currentColor; opacity: 0.6; }
+    .cv-fold-page { fill: currentColor; fill-opacity: 0.12; stroke: currentColor; stroke-width: 1.1; }
+    .cv-fold-display { fill: currentColor; fill-opacity: 0.2; stroke: currentColor; stroke-width: 1.15; animation: cvScreen 4s ease-in-out infinite; }
+    .cv-fold-crease { fill: none; stroke: currentColor; stroke-width: 0.9; stroke-linecap: round; stroke-dasharray: 1.1 1; opacity: 0.5; }
+    .cv-fold-frame { fill: none; stroke: currentColor; stroke-width: 0.85; stroke-linejoin: round; stroke-linecap: round; opacity: 0.85; }
+    .cv-fold-lines { fill: none; stroke: currentColor; stroke-width: 0.7; stroke-linecap: round; opacity: 0.5; }
+    .cv-fold-hud { fill: none; stroke: currentColor; stroke-width: 0.85; stroke-linecap: round; opacity: 0.85; animation: cvHud 4s ease-in-out infinite; }
+    .cv-fold-text { fill: currentColor; font: 800 6px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.18px; animation: cvText 4s linear infinite; }
+    .cv-fold-bar { fill: none; stroke: currentColor; stroke-width: 1.05; stroke-linecap: round; opacity: 0.75; }
+    .cv-fold-led { fill: currentColor; animation: cvLed 4s ease-in-out infinite; }
+    .cv-fold-beam-glow { fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; opacity: 0; animation: cvScanGlow 4s ease-in-out infinite; }
+    .cv-fold-beam { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; opacity: 0; animation: cvScan 4s ease-in-out infinite; }
     .name  { font: 600 ${LABEL_PX}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: ${LINK_D}; }
     @keyframes cvScan {
       0%, 4% { transform: translateY(0); opacity: 0; }
       10% { opacity: 0.95; }
-      34% { transform: translateY(9px); opacity: 0.95; }
-      42%, 100% { transform: translateY(9px); opacity: 0; }
+      34% { transform: translateY(11.6px); opacity: 0.95; }
+      42%, 100% { transform: translateY(11.6px); opacity: 0; }
     }
     @keyframes cvScanGlow {
       0%, 4% { transform: translateY(0); opacity: 0; }
       10% { opacity: 0.24; }
-      34% { transform: translateY(9px); opacity: 0.24; }
-      42%, 100% { transform: translateY(9px); opacity: 0; }
+      34% { transform: translateY(11.6px); opacity: 0.24; }
+      42%, 100% { transform: translateY(11.6px); opacity: 0; }
     }
     @keyframes cvText {
       0%, 100% { opacity: 1; }
@@ -146,13 +155,13 @@ function render(card) {
       60% { opacity: 1; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .cv-screen-display, .cv-screen-hud, .cv-screen-text, .cv-screen-led,
-      .cv-screen-beam, .cv-screen-beam-glow { animation: none; }
-      .cv-screen-display { fill-opacity: 0.2; }
-      .cv-screen-hud { opacity: 0.85; }
-      .cv-screen-text { opacity: 1; }
-      .cv-screen-led { opacity: 1; }
-      .cv-screen-beam, .cv-screen-beam-glow { opacity: 0; }
+      .cv-fold-display, .cv-fold-hud, .cv-fold-text, .cv-fold-led,
+      .cv-fold-beam, .cv-fold-beam-glow { animation: none; }
+      .cv-fold-display { fill-opacity: 0.2; }
+      .cv-fold-hud { opacity: 0.85; }
+      .cv-fold-text { opacity: 1; }
+      .cv-fold-led { opacity: 1; }
+      .cv-fold-beam, .cv-fold-beam-glow { opacity: 0; }
     }
     @media (prefers-color-scheme: light) {
       .badge-group { color: ${aL}; }
