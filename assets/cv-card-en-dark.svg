@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 80" width="108" height="80" role="img" aria-label="Sepehr Mahmoudian — English Curriculum Vitae (PDF)">
+  <title>Sepehr Mahmoudian — English Curriculum Vitae (PDF)</title>
+  <defs>
+    <radialGradient id="wash" cx="50%" cy="30%" r="85%">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.24"/>
+      <stop offset="70%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .tile  { fill: #ffffff; fill-opacity: 0.022; }
+    .seat  { fill: #22d3ee; fill-opacity: 0.14; }
+    .sheet { fill: #22d3ee; fill-opacity: 0.08; stroke: #22d3ee; stroke-width: 1.45; stroke-linejoin: round; }
+    .ring  { fill: none; stroke: #22d3ee; stroke-width: 1.25; }
+    .dot   { fill: #22d3ee; }
+    .line  { fill: none; stroke: #22d3ee; stroke-width: 1.35; stroke-linecap: round; }
+    .tick  { fill: none; stroke: #22d3ee; stroke-width: 1.05; stroke-linecap: round; opacity: 0.72; }
+    .scan  { fill: none; stroke: #22d3ee; stroke-width: 1.1; stroke-linecap: round; opacity: 0; animation: cvScan 3.4s ease-in-out infinite; }
+    .name  { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #58a6ff; }
+    @keyframes cvScan {
+      0%, 8% { transform: translateY(0); opacity: 0; }
+      18% { opacity: 0.55; }
+      68% { opacity: 0.55; }
+      86%, 100% { transform: translateY(11.4px); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scan { animation: none; opacity: 0; }
+    }
+  </style>
+  <g class="badge-group">
+    <rect x="29" y="1" width="50" height="50" rx="16" class="tile"/>
+    <rect x="29" y="1" width="50" height="50" rx="16" fill="url(#wash)" class="wash"/>
+    <rect x="30" y="2" width="48" height="48" rx="12" class="seat"/>
+    <g transform="translate(39 11) scale(1.2500)">
+    <path class="sheet" d="M5.7 2.5H14.4L20 8.1V18.2L17.2 21.5H6L3 18.5V5.2Z"/>
+    <circle class="ring" cx="8.1" cy="8.4" r="2.15"/>
+    <circle class="dot" cx="8.1" cy="8.4" r="0.8"/>
+    <path class="tick" d="M8.1 5.5v-.75M8.1 11.3v.75M5.15 8.4h-.75M11.05 8.4h.75"/>
+    <path class="line" d="M11.9 7.4h4.9M11.9 10.2h3.2"/>
+    <path class="line" d="M6.3 14.1h11.2M6.3 16.7h8.9"/>
+    <path class="line" d="M6.3 19.2h5.9"/>
+    <circle class="dot" cx="14.1" cy="19.2" r="0.85"/>
+    <path class="tick" d="M20 12.2h1.35M20 15h1.35"/>
+    <circle class="dot" cx="21.55" cy="12.2" r="0.5"/>
+    <circle class="dot" cx="21.55" cy="15" r="0.5"/>
+    <path class="scan" d="M6.2 5.2h11.4"/>
+    </g>
+    <text x="54" y="71" text-anchor="middle" class="name">English CV ↗</text>
+  </g>
+</svg>
