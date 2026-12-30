@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Bluesky — @sepahead.bsky.social">
+  <title>Bluesky — @sepahead.bsky.social</title>
+  <defs>
+    <radialGradient id="wash" cx="50%" cy="30%" r="85%">
+      <stop offset="0" stop-color="#6bb3ff" stop-opacity="0.22"/>
+      <stop offset="70%" stop-color="#6bb3ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .tile  { fill: #ffffff; fill-opacity: 0.022; stroke: #ffffff; stroke-opacity: 0.07; stroke-width: 1; }
+    .seat  { fill: #6bb3ff; fill-opacity: 0.16; stroke: #6bb3ff; stroke-opacity: 0.9; stroke-width: 1.5; }
+    .glyph { fill: #6bb3ff; }
+  </style>
+  <g class="badge-group">
+    <rect x="1.5" y="1.5" width="61" height="61" rx="16" class="tile"/>
+    <rect x="1.5" y="1.5" width="61" height="61" rx="16" fill="url(#wash)" class="wash"/>
+    <rect x="10" y="10" width="44" height="44" rx="12" class="seat"/>
+    <g transform="translate(19 19) scale(1.0833)" class="glyph"><path fill-rule="evenodd" d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/></g>
+  </g>
+</svg>

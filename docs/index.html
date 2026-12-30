@@ -15,6 +15,7 @@
 <link rel="me" href="https://substack.com/@torusprime">
 <link rel="me" href="https://huggingface.co/torusprime">
 <link rel="me" href="https://x.com/SepAhead">
+<link rel="me" href="https://bsky.app/profile/sepahead.bsky.social">
 <link rel="alternate" type="text/plain" href="https://sepahead.github.io/sepahead/llms.txt" title="Plain-text profile summary">
 <link rel="sitemap" type="application/xml" href="https://sepahead.github.io/sepahead/sitemap.xml">
 
@@ -95,19 +96,6 @@
   }
   .ecosystem-figure a[target="_blank"]::after,
   .cv-card[target="_blank"]::after { content: none; }
-  .cv-card strong::after {
-    content: "↗";
-    display: inline-block;
-    margin-left: 0.34em;
-    font-size: 0.8em;
-    color: var(--accent);
-    opacity: 0.82;
-    transition: transform 140ms ease, opacity 140ms ease;
-  }
-  .cv-card:hover strong::after {
-    transform: translate(1.5px, -1.5px);
-    opacity: 1;
-  }
   a:focus-visible, button:focus-visible, summary:focus-visible {
     outline: 2px solid #fbbf24;
     outline-offset: 3px;
@@ -148,6 +136,21 @@
   }
   .topnav a { color: var(--muted); }
   .topnav a:hover { color: var(--ink); text-decoration: none; }
+  .topnav a.nav-cv {
+    color: var(--ink);
+    font-weight: 600;
+    padding: 5px 11px;
+    margin: -5px 0;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 168, 83, 0.5);
+    background: rgba(212, 168, 83, 0.12);
+    transition: border-color 140ms ease, background 140ms ease;
+  }
+  .topnav a.nav-cv:hover {
+    color: var(--ink);
+    border-color: var(--gold);
+    background: rgba(212, 168, 83, 0.22);
+  }
 
   main {
     max-width: 960px;
@@ -235,6 +238,46 @@
   .btn-ghost:hover {
     border-color: var(--line);
     color: var(--ink);
+  }
+  .cv-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-right: 4px;
+  }
+  .btn-icon { flex: none; }
+  .btn-cv {
+    padding: 12px 20px;
+    border-color: #f0cd82;
+    background: linear-gradient(180deg, #f6d88f 0%, #ddb15c 58%, #cf9f48 100%);
+    color: #0d1117;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 10px 28px -12px rgba(212, 168, 83, 0.95), 0 0 0 1px rgba(212, 168, 83, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(120, 80, 15, 0.28);
+    transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease, border-color 140ms ease;
+  }
+  .btn-cv:hover {
+    border-color: #fbe3a8;
+    background: linear-gradient(180deg, #fde6ab 0%, #e8bf69 58%, #d8a84f 100%);
+    color: #0d1117;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px -12px rgba(212, 168, 83, 1), 0 0 24px -8px rgba(212, 168, 83, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(120, 80, 15, 0.28);
+  }
+  .btn-cv-alt {
+    padding: 12px 18px;
+    border-color: rgba(212, 168, 83, 0.5);
+    background: rgba(212, 168, 83, 0.1);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+  }
+  .btn-cv-alt:hover {
+    border-color: var(--gold);
+    background: rgba(212, 168, 83, 0.2);
+    color: var(--ink);
+    transform: translateY(-1px);
   }
 
   /* Sections */
@@ -542,23 +585,106 @@
   }
 
   /* CV chooser cards */
+  .cv-lead {
+    margin: 0 0 18px;
+    max-width: 68ch;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
   .cv-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: 16px;
   }
   .cv-card {
-    display: block;
-    padding: 18px 20px;
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px 14px;
+    padding: 20px 22px;
     border-radius: var(--radius);
-    border: 1px solid var(--line);
-    background: var(--surface);
+    border: 1px solid rgba(212, 168, 83, 0.34);
+    background:
+      radial-gradient(130% 110% at 0% 0%, rgba(212, 168, 83, 0.13), transparent 55%),
+      linear-gradient(180deg, var(--surface-2), var(--surface));
     color: var(--ink);
-    transition: border-color 140ms ease;
+    transition: border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
   }
-  .cv-card:hover { border-color: var(--accent); text-decoration: none; }
-  .cv-card strong { display: block; font-size: 15.5px; margin-bottom: 4px; color: var(--ink); }
-  .cv-card span { font: 400 12.5px/1.4 var(--mono); color: var(--muted); }
+  .cv-card:hover {
+    border-color: var(--gold);
+    text-decoration: none;
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px -20px rgba(212, 168, 83, 0.85), 0 0 0 1px rgba(212, 168, 83, 0.22);
+  }
+  .cv-card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    border: 1px solid rgba(212, 168, 83, 0.55);
+    background: linear-gradient(145deg, rgba(212, 168, 83, 0.26), rgba(212, 168, 83, 0.07));
+    color: var(--gold);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 18px -12px rgba(212, 168, 83, 0.9);
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+  }
+  .cv-card:hover .cv-card-icon {
+    border-color: var(--gold);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 22px -10px rgba(212, 168, 83, 1);
+  }
+  .cv-card-copy { display: block; min-width: 0; }
+  .cv-card strong { display: block; font: 600 17px/1.3 var(--sans); margin-bottom: 3px; color: var(--ink); }
+  .cv-card-sub { display: block; font: 400 12.5px/1.45 var(--mono); color: var(--muted); }
+  .cv-card-cta {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(212, 168, 83, 0.55);
+    background: linear-gradient(180deg, rgba(212, 168, 83, 0.2), rgba(212, 168, 83, 0.09));
+    color: var(--ink);
+    font: 600 13px/1.2 var(--mono);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: background 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+  }
+  .cv-card-arrow { display: inline-block; transition: transform 140ms ease; }
+  .cv-card:hover .cv-card-cta {
+    border-color: #f0cd82;
+    background: linear-gradient(180deg, #f6d88f, #d4a853);
+    color: #0d1117;
+    box-shadow: 0 6px 18px -10px rgba(212, 168, 83, 1), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+  .cv-card:hover .cv-card-arrow { transform: translate(1.5px, -1.5px); }
+  .cv-more { margin: 14px 0 0; font: 500 12.5px/1.4 var(--mono); }
+  .cv-more a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--accent);
+  }
+  .links a.link-cv {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    margin: -4px 0;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 168, 83, 0.5);
+    background: rgba(212, 168, 83, 0.1);
+    color: var(--ink);
+    font-weight: 600;
+    transition: border-color 140ms ease, background 140ms ease;
+  }
+  .links a.link-cv:hover {
+    border-color: var(--gold);
+    background: rgba(212, 168, 83, 0.2);
+    text-decoration: none;
+  }
 
   /* Contact & anti-spam reveal */
   .contact-card {
@@ -672,6 +798,73 @@
     .btn-primary:hover {
       border-color: var(--gold);
       background: rgba(138, 93, 23, 0.13);
+    }
+    .btn-cv {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, #9b6b22, #8a5d17);
+      color: #fff;
+      box-shadow: 0 8px 22px -12px rgba(138, 93, 23, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .btn-cv:hover {
+      border-color: #6f4a12;
+      background: linear-gradient(180deg, #a87527, #7a5113);
+      color: #fff;
+      box-shadow: 0 10px 26px -12px rgba(138, 93, 23, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    .btn-cv-alt {
+      border-color: rgba(138, 93, 23, 0.45);
+      background: rgba(138, 93, 23, 0.07);
+    }
+    .btn-cv-alt:hover {
+      border-color: var(--gold);
+      background: rgba(138, 93, 23, 0.15);
+      color: var(--ink);
+    }
+    .topnav a.nav-cv {
+      border-color: rgba(138, 93, 23, 0.4);
+      background: rgba(138, 93, 23, 0.08);
+    }
+    .topnav a.nav-cv:hover {
+      border-color: var(--gold);
+      background: rgba(138, 93, 23, 0.16);
+    }
+    .cv-card {
+      border-color: rgba(138, 93, 23, 0.3);
+      background:
+        radial-gradient(130% 110% at 0% 0%, rgba(138, 93, 23, 0.09), transparent 55%),
+        linear-gradient(180deg, var(--surface-2), var(--surface));
+    }
+    .cv-card:hover {
+      box-shadow: 0 18px 40px -20px rgba(138, 93, 23, 0.45), 0 0 0 1px rgba(138, 93, 23, 0.16);
+    }
+    .cv-card-icon {
+      border-color: rgba(138, 93, 23, 0.45);
+      background: linear-gradient(145deg, rgba(138, 93, 23, 0.18), rgba(138, 93, 23, 0.05));
+      color: var(--gold);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 18px -12px rgba(138, 93, 23, 0.65);
+    }
+    .cv-card:hover .cv-card-icon {
+      border-color: var(--gold);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 10px 22px -10px rgba(138, 93, 23, 0.75);
+    }
+    .cv-card-cta {
+      border-color: rgba(138, 93, 23, 0.45);
+      background: linear-gradient(180deg, rgba(138, 93, 23, 0.13), rgba(138, 93, 23, 0.06));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+    .cv-card:hover .cv-card-cta {
+      border-color: #6f4a12;
+      background: linear-gradient(180deg, #b47a26, #8a5d17);
+      color: #fff;
+      box-shadow: 0 6px 18px -10px rgba(138, 93, 23, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .links a.link-cv {
+      border-color: rgba(138, 93, 23, 0.45);
+      background: rgba(138, 93, 23, 0.08);
+    }
+    .links a.link-cv:hover {
+      border-color: var(--gold);
+      background: rgba(138, 93, 23, 0.16);
     }
     .email-pill {
       border-color: rgba(9, 105, 218, 0.3);
@@ -841,7 +1034,8 @@
         "https://scholar.google.com/citations?user=t3PSg8kAAAAJ",
         "https://substack.com/@torusprime",
         "https://huggingface.co/torusprime",
-        "https://x.com/SepAhead"
+        "https://x.com/SepAhead",
+        "https://bsky.app/profile/sepahead.bsky.social"
       ],
       "subjectOf": [
         {
@@ -1291,7 +1485,7 @@
       <a href="#work">Work</a>
       <a href="#research">Research</a>
       <a href="#background">Background</a>
-      <a href="#cv">CV</a>
+      <a class="nav-cv" href="#cv">CV</a>
       <a href="#contact">Contact</a>
     </div>
   </div>
@@ -1317,8 +1511,16 @@
       plus open-source software contributions including peer-reviewed NESTML and NEST as well as oMLX (v0.8.9).
     </p>
     <div class="action-bar">
-      <a class="btn btn-primary" href="https://sepahead.github.io/sepahead/cv/001_Sepehr_Mahmoudian_CV_EN.pdf" type="application/pdf" target="_blank" rel="noopener noreferrer">English CV (PDF)</a>
-      <a class="btn" href="https://sepahead.github.io/sepahead/cv/001_Sepehr_Mahmoudian_CV_DE.pdf" type="application/pdf" lang="de" target="_blank" rel="noopener noreferrer">Lebenslauf (PDF)</a>
+      <div class="cv-actions" role="group" aria-label="Download CV">
+        <a class="btn btn-cv" href="https://sepahead.github.io/sepahead/cv/001_Sepehr_Mahmoudian_CV_EN.pdf" type="application/pdf" target="_blank" rel="noopener noreferrer">
+          <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v5h5M12 11v7m0 0-2.5-2.5M12 18l2.5-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          English CV (PDF)
+        </a>
+        <a class="btn btn-cv-alt" href="https://sepahead.github.io/sepahead/cv/001_Sepehr_Mahmoudian_CV_DE.pdf" type="application/pdf" lang="de" target="_blank" rel="noopener noreferrer">
+          <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v5h5M12 11v7m0 0-2.5-2.5M12 18l2.5-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Lebenslauf (PDF)
+        </a>
+      </div>
       <a class="btn btn-ghost" href="https://github.com/sepahead" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a class="btn btn-ghost" href="https://scholar.google.com/citations?user=t3PSg8kAAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a>
       <a class="btn btn-ghost" href="https://www.linkedin.com/in/sepehr-mahmoudian-99367516/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -1660,16 +1862,30 @@
       <h2 id="cv-heading">Curriculum vitae</h2>
       <span class="sec-note">Public four-page editions · PDF</span>
     </div>
+    <p class="cv-lead">Full professional record, education, publications, and research outputs — ready to download in one click.</p>
     <div class="cv-grid">
       <a class="cv-card" href="https://sepahead.github.io/sepahead/cv/001_Sepehr_Mahmoudian_CV_EN.pdf" type="application/pdf" hreflang="en" target="_blank" rel="noopener noreferrer">
-        <strong>English Curriculum Vitae</strong>
-        <span>Four-page public edition · incl. publications · PDF</span>
+        <span class="cv-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v5h5M12 11v7m0 0-2.5-2.5M12 18l2.5-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="cv-card-copy">
+          <strong>English Curriculum Vitae</strong>
+          <span class="cv-card-sub">Four-page public edition · incl. publications · PDF</span>
+        </span>
+        <span class="cv-card-cta">Download English CV <span class="cv-card-arrow" aria-hidden="true">↗</span></span>
       </a>
       <a class="cv-card" href="https://sepahead.github.io/sepahead/cv/001_Sepehr_Mahmoudian_CV_DE.pdf" type="application/pdf" hreflang="de" lang="de" target="_blank" rel="noopener noreferrer">
-        <strong>Deutscher Lebenslauf</strong>
-        <span>Öffentliche Fassung · 4 Seiten · inkl. Publikationen · PDF</span>
+        <span class="cv-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v5h5M12 11v7m0 0-2.5-2.5M12 18l2.5-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="cv-card-copy">
+          <strong>Deutscher Lebenslauf</strong>
+          <span class="cv-card-sub">Öffentliche Fassung · 4 Seiten · inkl. Publikationen · PDF</span>
+        </span>
+        <span class="cv-card-cta">Lebenslauf herunterladen <span class="cv-card-arrow" aria-hidden="true">↗</span></span>
       </a>
     </div>
+    <p class="cv-more"><a href="https://sepahead.github.io/sepahead/cv/" target="_blank" rel="noopener noreferrer">Open the CV page to compare both editions</a></p>
   </section>
 
   <section id="contact" aria-labelledby="contact-heading">
@@ -1702,7 +1918,8 @@
       <a href="https://huggingface.co/torusprime" target="_blank" rel="noopener noreferrer">Hugging Face</a>
       <a href="https://substack.com/@torusprime" target="_blank" rel="noopener noreferrer">Substack</a>
       <a href="https://x.com/SepAhead" target="_blank" rel="noopener noreferrer">X</a>
-      <a href="https://sepahead.github.io/sepahead/cv/" target="_blank" rel="noopener noreferrer">CV Chooser</a>
+      <a href="https://bsky.app/profile/sepahead.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a>
+      <a class="link-cv" href="https://sepahead.github.io/sepahead/cv/" target="_blank" rel="noopener noreferrer">CV Chooser</a>
     </nav>
   </section>
 

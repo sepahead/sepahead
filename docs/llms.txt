@@ -120,5 +120,6 @@ NCP repository and release status: https://github.com/sepahead/NCP
 - Substack: https://substack.com/@torusprime
 - Hugging Face: https://huggingface.co/torusprime
 - X: https://x.com/SepAhead
+- Bluesky: https://bsky.app/profile/sepahead.bsky.social
 - GitHub: https://github.com/sepahead
 - Contact: sepmhn [at] gmail [dot] com (interactive reveal and copy at https://sepahead.github.io/sepahead/#contact)
