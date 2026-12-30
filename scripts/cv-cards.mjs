@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // scripts/cv-cards.mjs
 // Generates the self-hosted CV / Lebenslauf cards used by the profile README:
-// assets/cv-handheld-en.svg and assets/cv-handheld-de.svg (written as dark/light pairs).
+// assets/cv-pda-en.svg and assets/cv-pda-de.svg (written as dark/light pairs).
 // Each card is one image (cyberpunk handheld screen above, edition label below) wrapped
 // in a clickable link to its PDF — GitHub strips inline SVG from READMEs, so the
-// icon must ship as an image file. 216×160 cards (2× the social cards).
-// Also writes the matching fading separators: cv-sep-* (vertical, between the two
-// cards) and cv-sep-h-* (horizontal, below the two CV items).
+// icon must ship as an image file. 162×120 cards (1.5× the social cards).
+// Also writes the matching fading separators: cv-rule-v-* (vertical, between the
+// two CV cards) and cv-rule-h-* (horizontal, under the social strip above the CVs).
 // Zero deps. Run: `node scripts/cv-cards.mjs`.
 
 import { mkdirSync } from "node:fs";
@@ -18,22 +18,23 @@ import { PALETTE, escapeXML } from "./tokens.mjs";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ASSETS = resolve(__dirname, "..", "assets");
 
-const W = 216;
-const H = 160;
-const SEAT = 96;
-const SEAT_RX = 24;
-const SEAT_X = (W - SEAT) / 2;           // 60
-const SEAT_Y = 4;
-const GLYPH = 68;
-const RX = 32;
-const LABEL_Y = 142;
-const LABEL_PX = 22;
+const W = 162;
+const H = 120;
+const SEAT = 72;
+const SEAT_RX = 18;
+const SEAT_X = (W - SEAT) / 2;           // 45
+const SEAT_Y = 3;
+const GLYPH = 52;
+const RX = 24;
+const LABEL_Y = 107;
+const LABEL_PX = 16;
 
-// Separator geometry: vertical rule between the two cards (H matches the
-// cards) and a horizontal rule under the pair (W matches the two-card strip).
-const SEP_W = 32;
+// Separator geometry: vertical rule between the two CV cards (H matches the
+// cards) and a horizontal rule under the social strip above them (W matches
+// the 6 social cards + 5 vertical separators = 738).
+const SEP_W = 27;
 const SEP_H = H;
-const SEP_H_W = W * 2 + SEP_W;            // 464
+const SEP_H_W = 6 * 108 + 5 * 18;         // 738
 const SEP_H_H = 18;
 
 const panelD = PALETTE.panel.dark;
@@ -59,14 +60,14 @@ const glyphParts = (mark) => `
 
 const CARDS = [
   {
-    file: "cv-handheld-en",
+    file: "cv-pda-en",
     mark: "EN",
     label: "English CV",
     title: "Sepehr Mahmoudian — English Curriculum Vitae (PDF)",
     accent: ["#22d3ee", "#0e7490"],
   },
   {
-    file: "cv-handheld-de",
+    file: "cv-pda-de",
     mark: "DE",
     label: "Lebenslauf",
     title: "Sepehr Mahmoudian — Deutscher Lebenslauf (PDF)",
@@ -236,9 +237,9 @@ for (const card of CARDS) {
   writeThemedPair(out, svg);
   console.log(`[cv-cards] wrote ${out} (${svg.length} bytes)`);
 }
-const sepV = resolve(ASSETS, "cv-sep.svg");
+const sepV = resolve(ASSETS, "cv-rule-v.svg");
 writeThemedPair(sepV, renderSepV());
 console.log(`[cv-cards] wrote ${sepV}`);
-const sepH = resolve(ASSETS, "cv-sep-h.svg");
+const sepH = resolve(ASSETS, "cv-rule-h.svg");
 writeThemedPair(sepH, renderSepH());
 console.log(`[cv-cards] wrote ${sepH}`);
