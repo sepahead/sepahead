@@ -30,13 +30,6 @@ function render(theme) {
   // dark, tint it bright ice-cyan with a soft glow to match the accent; on
   // light, keep its own ink colours.
   // Dual-tone art: amber-gold ink with a cyan rim glow, echoing the DXHR HUD.
-  const codexMatrix = dark
-    ? "0 0 0 0 0.94  0 0 0 0 0.72  0 0 0 0 0.32  -0.55 -0.55 -0.55 1.15 0"
-    : "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -0.55 -0.55 -0.55 1.15 0";
-  const codexCyanMatrix = dark
-    ? "0 0 0 0 0.16  0 0 0 0 0.80  0 0 0 0 0.96  -0.55 -0.55 -0.55 1.15 0"
-    : "";
-  const codexOpacity = dark ? 0.86 : 0.78;
   // Art sits 4px higher so it breathes above the meta line.
   const artY = 0;
   const animations = lines.map((line, index) => {
@@ -96,19 +89,45 @@ ${clips}
     <clipPath id="underline"><rect x="40" y="83" width="500" height="6" rx="3"/></clipPath>
     <linearGradient id="sweep"><stop offset="0" stop-color="${dark ? "#f2c86b" : accent}" stop-opacity="0"/><stop offset=".5" stop-color="${dark ? "#f2c86b" : accent}"/><stop offset="1" stop-color="${dark ? "#f2c86b" : accent}" stop-opacity="0"/></linearGradient>
     <pattern id="hudScan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#e8b24a"/></pattern>
-    <filter id="codexCyan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${codexCyanMatrix || codexMatrix}"/></filter>
     <radialGradient id="codexFade" gradientUnits="userSpaceOnUse" cx="800" cy="84" r="320">
       <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
       <stop offset="0.62" stop-color="#ffffff" stop-opacity="0.72"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
     <mask id="codexMask"><rect x="0" y="0" width="860" height="176" fill="url(#codexFade)"/></mask>
-    <filter id="codexInk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${codexMatrix}"/></filter>
+    <filter id="inkSolid" x="-6%" y="-8%" width="112%" height="116%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -0.4 -0.4 -0.2 1 0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="5" intercept="-1.6"/></feComponentTransfer>
+      <feMorphology operator="dilate" radius="1.75"/>
+    </filter>
+    <filter id="inkSpeck" x="-10%" y="-12%" width="120%" height="124%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -0.4 -0.4 -0.2 1 0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="5" intercept="-1.6"/></feComponentTransfer>
+      <feMorphology operator="dilate" radius="3.6" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="1" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 7 -3.1" result="sp"/>
+      <feComposite in="sp" in2="d" operator="in"/>
+    </filter>
+    <mask id="artMask" maskUnits="userSpaceOnUse" x="0" y="0" width="860" height="176">
+      <image href="${codexUri}" x="566" y="${artY}" width="410" height="168" preserveAspectRatio="xMidYMid meet" filter="url(#inkSolid)"/>
+    </mask>
+    <mask id="speckMask" maskUnits="userSpaceOnUse" x="0" y="0" width="860" height="176">
+      <image href="${codexUri}" x="566" y="${artY}" width="410" height="168" preserveAspectRatio="xMidYMid meet" filter="url(#inkSpeck)"/>
+    </mask>
+    <linearGradient id="artShade" x1="0" y1="0" x2="0.35" y2="1">
+      ${dark
+        ? `<stop offset="0" stop-color="#ffe7a8"/><stop offset="0.32" stop-color="#f0bd58"/><stop offset="0.68" stop-color="#cf8730"/><stop offset="1" stop-color="#84450f"/>`
+        : `<stop offset="0" stop-color="#1f2328"/><stop offset="0.45" stop-color="#2f3b45"/><stop offset="1" stop-color="#0b5c70"/>`}
+    </linearGradient>
+    <linearGradient id="artCyan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9beaf8"/><stop offset="0.6" stop-color="#22d3ee"/><stop offset="1" stop-color="#0e7490"/></linearGradient>
     <filter id="codexGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4.5"/></filter>
   </defs>
-  ${dark ? `<g opacity="0.38" filter="url(#codexGlow)"><image href="${codexUri}" x="566" y="${artY}" width="410" height="168" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexCyan)"/></g>` : ""}
-  <image href="${codexUri}" x="566" y="${artY}" width="410" height="168" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexInk)" opacity="${codexOpacity}"/>
-  ${dark ? `<rect x="566" y="${artY}" width="294" height="168" fill="url(#hudScan)" class="scanlines" mask="url(#codexMask)" pointer-events="none"/>` : ""}
+  <g mask="url(#codexMask)">
+    ${dark ? `<g opacity="0.42" filter="url(#codexGlow)"><rect x="566" y="${artY}" width="410" height="168" fill="url(#artCyan)" mask="url(#artMask)"/></g>` : ""}
+    <rect x="566" y="${artY}" width="410" height="168" fill="url(#artShade)" mask="url(#artMask)" opacity="${dark ? 0.92 : 0.86}"/>
+    <rect x="566" y="${artY}" width="410" height="168" fill="url(#artShade)" mask="url(#speckMask)" opacity="${dark ? 0.6 : 0.42}"/>
+    ${dark ? `<rect x="566" y="${artY}" width="410" height="168" fill="url(#hudScan)" class="scanlines" mask="url(#artMask)" pointer-events="none"/>` : ""}
+  </g>
   <text x="40" y="68" class="wordmark" textLength="500" lengthAdjust="spacingAndGlyphs">Sepehr Mahmoudian</text>
   <line x1="40" y1="86" x2="540" y2="86" stroke="${rule}" stroke-width="2"/>
   <g clip-path="url(#underline)"><rect x="0" y="83" width="120" height="6" fill="url(#sweep)" class="sweep"/></g>
@@ -122,12 +141,6 @@ ${roles}
 // CSS backdrop, one file per theme so no in-image media query is needed.
 function renderCodexStrip(theme) {
   const dark = theme === "dark";
-  const matrix = dark
-    ? "0 0 0 0 0.94  0 0 0 0 0.72  0 0 0 0 0.32  -0.55 -0.55 -0.55 1.15 0"
-    : "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -0.55 -0.55 -0.55 1.15 0";
-  const cyanMatrix = dark
-    ? "0 0 0 0 0.16  0 0 0 0 0.80  0 0 0 0 0.96  -0.55 -0.55 -0.55 1.15 0"
-    : matrix;
   const artY = -4;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190" width="900" height="190">
   <defs>
@@ -137,14 +150,40 @@ function renderCodexStrip(theme) {
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
     <mask id="codexMask"><rect x="0" y="0" width="900" height="190" fill="url(#codexFade)"/></mask>
-    <filter id="codexInk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${matrix}"/></filter>
+    <filter id="inkSolid" x="-4%" y="-8%" width="108%" height="116%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -0.4 -0.4 -0.2 1 0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="5" intercept="-1.6"/></feComponentTransfer>
+      <feMorphology operator="dilate" radius="2.3"/>
+    </filter>
+    <filter id="inkSpeck" x="-8%" y="-12%" width="116%" height="124%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -0.4 -0.4 -0.2 1 0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="5" intercept="-1.6"/></feComponentTransfer>
+      <feMorphology operator="dilate" radius="4.6" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="1" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 7 -3.1" result="sp"/>
+      <feComposite in="sp" in2="d" operator="in"/>
+    </filter>
+    <mask id="artMask" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="190">
+      <image href="${codexUri}" x="375" y="${artY}" width="730" height="190" preserveAspectRatio="xMidYMid meet" filter="url(#inkSolid)"/>
+    </mask>
+    <mask id="speckMask" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="190">
+      <image href="${codexUri}" x="375" y="${artY}" width="730" height="190" preserveAspectRatio="xMidYMid meet" filter="url(#inkSpeck)"/>
+    </mask>
+    <linearGradient id="artShade" x1="0" y1="0" x2="0.35" y2="1">
+      ${dark
+        ? `<stop offset="0" stop-color="#ffe7a8"/><stop offset="0.32" stop-color="#f0bd58"/><stop offset="0.68" stop-color="#cf8730"/><stop offset="1" stop-color="#84450f"/>`
+        : `<stop offset="0" stop-color="#1f2328"/><stop offset="0.45" stop-color="#2f3b45"/><stop offset="1" stop-color="#0b5c70"/>`}
+    </linearGradient>
+    <linearGradient id="artCyan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9beaf8"/><stop offset="0.6" stop-color="#22d3ee"/><stop offset="1" stop-color="#0e7490"/></linearGradient>
     <filter id="codexGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
-    <filter id="codexCyan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${cyanMatrix}"/></filter>
     <pattern id="hudScan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#e8b24a"/></pattern>
   </defs>
-  ${dark ? `<g opacity="0.38" filter="url(#codexGlow)"><image href="${codexUri}" x="375" y="${artY}" width="730" height="190" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexCyan)"/></g>` : ""}
-  <image href="${codexUri}" x="375" y="${artY}" width="730" height="190" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexInk)" opacity="${dark ? 0.86 : 0.82}"/>
-  ${dark ? `<rect x="375" y="${artY}" width="525" height="190" fill="url(#hudScan)" opacity="0.09" mask="url(#codexMask)"/>` : ""}
+  <g mask="url(#codexMask)">
+    ${dark ? `<g opacity="0.42" filter="url(#codexGlow)"><rect x="375" y="${artY}" width="730" height="190" fill="url(#artCyan)" mask="url(#artMask)"/></g>` : ""}
+    <rect x="375" y="${artY}" width="730" height="190" fill="url(#artShade)" mask="url(#artMask)" opacity="${dark ? 0.9 : 0.82}"/>
+    <rect x="375" y="${artY}" width="730" height="190" fill="url(#artShade)" mask="url(#speckMask)" opacity="${dark ? 0.55 : 0.4}"/>
+    ${dark ? `<rect x="375" y="${artY}" width="730" height="190" fill="url(#hudScan)" opacity="0.09" mask="url(#artMask)"/>` : ""}
+  </g>
 </svg>
 `;
 }
