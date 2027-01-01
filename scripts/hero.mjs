@@ -31,7 +31,7 @@ function render(theme) {
   // light, keep its own ink colours.
   // Dual-tone art: amber-gold ink with a cyan rim glow, echoing the DXHR HUD.
   // Art sits 4px higher so it breathes above the meta line.
-  const artY = 0;
+  const artY = -3;
   const animations = lines.map((line, index) => {
     const n = index + 1;
     const start = index * 5;
@@ -94,7 +94,7 @@ ${clips}
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
     <mask id="codexMask"><rect x="0" y="0" width="860" height="176" fill="url(#codexFade)"/></mask>
-    <filter id="paperOut" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${dark ? "0.62 0 0 0 0.4  0 0.62 0 0 0.4  0 0 0.62 0 0.4  -0.4 -0.4 -0.2 1 0" : "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -0.4 -0.4 -0.2 1 0"}"/><feComponentTransfer><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer></filter>
+    <filter id="paperOut" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${dark ? "0.62 0 0 0 0.4  0 0.62 0 0 0.4  0 0 0.62 0 0.4  -0.4 -0.4 -0.2 1 0" : "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -0.4 -0.4 -0.2 1 0"}"/><feComponentTransfer><feFuncA type="linear" slope="2.4" intercept="-0.55"/></feComponentTransfer></filter>
   </defs>
   <image href="${codexUri}" x="566" y="${artY}" width="410" height="168" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#paperOut)"/>
   <text x="40" y="68" class="wordmark" textLength="500" lengthAdjust="spacingAndGlyphs">Sepehr Mahmoudian</text>
@@ -110,7 +110,7 @@ ${roles}
 // CSS backdrop, one file per theme so no in-image media query is needed.
 function renderCodexStrip(theme) {
   const dark = theme === "dark";
-  const artY = -4;
+  const artY = -7;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190" width="900" height="190">
   <defs>
     <radialGradient id="codexFade" gradientUnits="userSpaceOnUse" cx="760" cy="95" r="420">
@@ -119,7 +119,7 @@ function renderCodexStrip(theme) {
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
     <mask id="codexMask"><rect x="0" y="0" width="900" height="190" fill="url(#codexFade)"/></mask>
-    <filter id="paperOut" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${dark ? "0.62 0 0 0 0.4  0 0.62 0 0 0.4  0 0 0.62 0 0.4  -0.4 -0.4 -0.2 1 0" : "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -0.4 -0.4 -0.2 1 0"}"/><feComponentTransfer><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer></filter>
+    <filter id="paperOut" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${dark ? "0.62 0 0 0 0.4  0 0.62 0 0 0.4  0 0 0.62 0 0.4  -0.4 -0.4 -0.2 1 0" : "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -0.4 -0.4 -0.2 1 0"}"/><feComponentTransfer><feFuncA type="linear" slope="2.4" intercept="-0.55"/></feComponentTransfer></filter>
   </defs>
   <image href="${codexUri}" x="375" y="${artY}" width="730" height="190" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#paperOut)"/>
 </svg>
