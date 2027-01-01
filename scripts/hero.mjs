@@ -31,7 +31,7 @@ function render(theme) {
   // light, keep its own ink colours.
   // Dual-tone art: amber-gold ink with a cyan rim glow, echoing the DXHR HUD.
   // Art sits 4px higher so it breathes above the meta line.
-  const artY = -3;
+  const artY = -7;
   const animations = lines.map((line, index) => {
     const n = index + 1;
     const start = index * 5;
@@ -110,7 +110,7 @@ ${roles}
 // CSS backdrop, one file per theme so no in-image media query is needed.
 function renderCodexStrip(theme) {
   const dark = theme === "dark";
-  const artY = -7;
+  const artY = -11;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190" width="900" height="190">
   <defs>
     <radialGradient id="codexFade" gradientUnits="userSpaceOnUse" cx="760" cy="95" r="420">

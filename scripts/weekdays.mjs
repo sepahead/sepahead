@@ -342,8 +342,34 @@ const VORTEX_H = 286;
 const VORTEX_X = VORTEX_CX - VORTEX_W / 2;
 const VORTEX_Y = VORTEX_CY - VORTEX_H / 2;
 const VORTEX_FADE_R = VORTEX_H / 2 + 10;
-// Starfield to the right of the galaxy so the space beside it and behind the
-// legend is not empty. Deterministic (seeded) so every run makes the same art.
+// Starfield to the right of the galaxy. Rethought as the galaxy's spiral arm
+// trailing off to the upper right: faint dust stars follow a curving band that
+// rises above the legend, a few bright halo stars mark the arm, and two short
+// constellation lines sit in the clear corners. Deterministic (seeded).
+const LEGEND_X0 = 380;
+const LEGEND_X1 = 596;
+const LEGEND_Y0 = 104;
+const LEGEND_Y1 = 290;
+const inLegend = (x, y) =>
+  x > LEGEND_X0 && x < LEGEND_X1 && y > LEGEND_Y0 && y < LEGEND_Y1;
+const STAR_BRIGHT = [
+  { x: 348, y: 112, r: 1.5, o: 0.95 },
+  { x: 364, y: 258, r: 1.3, o: 0.9 },
+  { x: 430, y: 62, r: 1.6, o: 0.95 },
+  { x: 494, y: 84, r: 1.3, o: 0.9 },
+  { x: 556, y: 56, r: 1.7, o: 1 },
+  { x: 614, y: 78, r: 1.4, o: 0.9 },
+  { x: 664, y: 304, r: 1.5, o: 0.9 },
+  { x: 706, y: 262, r: 1.3, o: 0.85 },
+  { x: 728, y: 320, r: 1.2, o: 0.8 },
+];
+const STAR_LINKS = [
+  [2, 3],
+  [3, 4],
+  [4, 5],
+  [6, 7],
+  [7, 8],
+];
 const STARS = (() => {
   let seed = 0x5ea9;
   const rnd = () => {
@@ -351,36 +377,49 @@ const STARS = (() => {
     return seed / 4294967296;
   };
   const out = [];
-  const fromX = VORTEX_CX + VORTEX_W / 2 - 24;
-  const toX = W - 26;
-  // Keep the legend block clear so no star sits behind a legend label.
-  const inLegend = (x, y) => x > 380 && x < 596 && y > 104 && y < 290;
-  for (let tries = 0; out.length < 90 && tries < 4000; tries += 1) {
-    // Denser near the galaxy, thinning out to the right.
-    const t = Math.pow(rnd(), 1.7);
-    const x = fromX + t * (toX - fromX);
-    const y = 34 + rnd() * (H - 68);
+  // Spiral arm band: rises from the galaxy's right edge toward the top right.
+  for (let tries = 0; out.length < 78 && tries < 6000; tries += 1) {
+    const t = Math.pow(rnd(), 1.15);
+    const x = 338 + t * 400;
+    const yc = 186 - 290 * Math.pow(t, 0.8);
+    const sigma = 9 + 26 * t;
+    const y = yc + (rnd() + rnd() - 1) * sigma * 1.7;
+    if (y < 28 || y > H - 28 || inLegend(x, y)) continue;
+    const r = 0.35 + rnd() * (rnd() < 0.1 ? 0.75 : 0.4);
+    const o = 0.2 + rnd() * 0.5 * (1 - t * 0.45);
+    out.push({ x, y, r, o });
+  }
+  // Sparse dust in the open right margin and below the legend.
+  for (let tries = 0; out.length < 104 && tries < 6000; tries += 1) {
+    const x = 344 + rnd() * 392;
+    const y = 32 + rnd() * (H - 64);
     if (inLegend(x, y)) continue;
-    const r = 0.45 + rnd() * (rnd() < 0.12 ? 1.5 : 0.95);
-    const o = 0.25 + rnd() * 0.65 * (1 - t * 0.55);
+    if (x < 610 && y < 300 && y > 40) continue;
+    const r = 0.3 + rnd() * 0.4;
+    const o = 0.14 + rnd() * 0.3;
     out.push({ x, y, r, o });
   }
   return out;
 })();
-const STAR_SPARKLES = [
-  { x: VORTEX_CX + VORTEX_W / 2 - 24, y: CY - 74, s: 6.5, o: 0.9 },
-  { x: VORTEX_CX + VORTEX_W / 2 + 236, y: CY - 124, s: 4.6, o: 0.8 },
-  { x: VORTEX_CX + VORTEX_W / 2 + 300, y: CY + 84, s: 3.6, o: 0.65 },
-];
 const renderStars = () => {
   const dots = STARS.map(
     (s) =>
       `<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${s.r.toFixed(2)}" opacity="${s.o.toFixed(2)}"/>`
   ).join("");
-  const sparkles = STAR_SPARKLES.map((sp) => {
-    return `<g opacity="${sp.o}"><circle cx="${sp.x}" cy="${sp.y}" r="${(sp.s * 0.28).toFixed(2)}"/><path d="M ${sp.x - sp.s} ${sp.y} H ${sp.x + sp.s} M ${sp.x} ${sp.y - sp.s} V ${sp.y + sp.s}" stroke-width="0.9" stroke-linecap="round" fill="none"/></g>`;
+  const links = STAR_LINKS.map(([i, j]) => {
+    const a = STAR_BRIGHT[i];
+    const b = STAR_BRIGHT[j];
+    return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" class="star-link"/>`;
   }).join("");
-  return `<g class="starfield" mask="url(#starMask)">${dots}${sparkles}</g>`;
+  const bright = STAR_BRIGHT.map(
+    (sp) =>
+      `<g opacity="${sp.o}"><circle cx="${sp.x}" cy="${sp.y}" r="${(sp.r * 2.2).toFixed(1)}" class="star-halo"/><circle cx="${sp.x}" cy="${sp.y}" r="${sp.r}"/></g>`
+  ).join("");
+  return `<g class="starfield" mask="url(#starMask)">
+    <ellipse cx="566" cy="112" rx="176" ry="66" transform="rotate(-16 566 112)" class="star-haze" filter="url(#starHaze)"/>
+    <ellipse cx="690" cy="292" rx="66" ry="38" transform="rotate(-22 690 292)" class="star-haze" filter="url(#starHaze)"/>
+    ${links}${dots}${bright}
+  </g>`;
 };
 
 // Convert a % position around the ring (0..1, 0 = 12 o'clock, clockwise) to
@@ -557,6 +596,8 @@ function renderSVG(model) {
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
     <mask id="vortexMask" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="0" y="0" width="${W}" height="${H}" fill="url(#vortexFade)"/></mask>
+    <filter id="starHaze" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="starHalo" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="1.8"/></filter>
     <filter id="vortexInk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -0.3 -0.3 -0.3 0.85 0"/></filter>
     <filter id="vortexGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
     <filter id="vortexNebula" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1.02 0 0 0 0.04  0 1.10 0 0 0.06  0 0 1.22 0 0.10  0 0 0 1 0"/></filter>
@@ -576,10 +617,13 @@ function renderSVG(model) {
     .swatch-peak { fill-opacity: 1; }
     .slice-label { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0b1f24; stroke: none; }
     .warning { font: 500 10px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #fbbf24; }
-    .plot-backdrop { pointer-events: none; opacity: 0.85; }
+    .plot-backdrop { pointer-events: none; opacity: 0.55; }
     .plot-backdrop .glow { display: inline; }
     .plot-backdrop .vortex-light { display: none; }
     .starfield { fill: #d7f3fb; stroke: #d7f3fb; }
+    .starfield .star-halo { opacity: 0.55; }
+    .starfield .star-haze { fill: #22d3ee; opacity: 0.07; stroke: none; }
+    .starfield .star-link { stroke: #8fdcef; stroke-width: 0.7; stroke-opacity: 0.28; fill: none; }
     .slice { fill: #22d3ee; fill-opacity: 0.82; }
     .slice-peak { fill: #22d3ee; fill-opacity: 1; filter: url(#glow); }
     text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
@@ -594,11 +638,13 @@ function renderSVG(model) {
       .legend-label { fill: #1f2328; }
       .legend-peak { fill: #0891b2; }
       .warning { fill: #b45309; }
-      .plot-backdrop { opacity: 0.5; }
+      .plot-backdrop { opacity: 0.32; }
       .plot-backdrop .glow { display: none; }
       .plot-backdrop .vortex-dark { display: none; }
       .plot-backdrop .vortex-light { display: inline; }
       .starfield { fill: #0e7490; stroke: #0e7490; }
+      .starfield .star-haze { fill: #0891b2; opacity: 0.06; }
+      .starfield .star-link { stroke: #0e7490; stroke-opacity: 0.22; }
       /* Slice/swatch fills come from per-day inline colours (same in both
          themes), so no fill override here. Keep slice labels dark for contrast
          on the colourful slices. */
