@@ -9,10 +9,11 @@ const lines = [
 ];
 const description = "Sepehr Mahmoudian is a Senior Research Scientist in Berlin working across formal methods and verification (Lean, SMT), computational neuroscience, and applied AI: domain-specific AI agents and custom harnesses, knowledge graphs, Graph RAG, LLM/VLM and world-model evaluation, Partial Information Decomposition, data provenance, model validation, robotics, and multimodal 3D perception. Primary languages: Rust and Python. Building on GitHub since 2014.";
 const advance = 11;
-// CV codex panorama (neuron -> human/robot hands -> knowledge graph -> Persian
-// scholar), used as a quiet blended backdrop behind the right side of the hero.
+// CV neuron -> human/robot hands art (scholar cropped out), used as a quiet
+// blended backdrop behind the right side of the hero. The scholar lives on the
+// charts instead.
 const codexUri = `data:image/jpeg;base64,${readFileSync(
-  new URL("../assets/profile-codex.jpg", import.meta.url)
+  new URL("../assets/motif-neuron.jpg", import.meta.url)
 ).toString("base64")}`;
 
 function render(theme) {
@@ -90,7 +91,7 @@ ${clips}
     <mask id="codexMask"><rect x="0" y="0" width="860" height="176" fill="url(#codexFade)"/></mask>
     <filter id="codexInk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${codexMatrix}"/></filter>
   </defs>
-  <image href="${codexUri}" x="300" y="0" width="560" height="176" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexInk)" opacity="${codexOpacity}"/>
+  <image href="${codexUri}" x="360" y="8" width="460" height="160" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexInk)" opacity="${codexOpacity}"/>
   <text x="40" y="68" class="wordmark" textLength="500" lengthAdjust="spacingAndGlyphs">Sepehr Mahmoudian</text>
   <line x1="40" y1="86" x2="540" y2="86" stroke="${rule}" stroke-width="2"/>
   <g clip-path="url(#underline)"><rect x="0" y="83" width="120" height="6" fill="url(#sweep)" class="sweep"/></g>
