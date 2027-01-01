@@ -407,7 +407,6 @@ function renderJsonLd() {
         "Synthetic 3D data generation pipelines",
         "Multimodal 3D perception",
         "3D Gaussian splatting",
-        "Data provenance",
         "Model validation",
         "Multi-cloud and edge computing",
         "Cloudflare Workers",
@@ -566,7 +565,7 @@ observability (Langfuse), knowledge graphs, Graph RAG, Partial Information
 Decomposition (PID — discrete, continuous, and curved-space/hyperbolic),
 information-theoretic representation analysis, computational neuroscience,
 embodied agents, physical intelligence, robotics, synthetic 3D data generation
-pipelines, multimodal 3D perception, 3D Gaussian splatting, data provenance,
+pipelines, multimodal 3D perception, 3D Gaussian splatting,
 model validation, multi-cloud and edge computing (Cloudflare Workers, GCP, AWS,
 Azure), open-source scientific & AI software (peer-reviewed NESTML, NEST; oMLX), Rust,
 Python, TypeScript, C++, and Tauri.

@@ -4,10 +4,10 @@ import { escapeXML, MONO } from "./tokens.mjs";
 
 const lines = [
   "Formal Verification · Knowledge Graphs · Agent Harnesses",
-  "LLM/VLM Evaluation · World Models · Data Provenance",
+  "LLM/VLM Evaluation · World Models",
   "PID · Computational Neuroscience · Robotics · 3D",
 ];
-const description = "Sepehr Mahmoudian is a Senior Research Scientist in Berlin working across formal methods and verification (Lean, SMT), computational neuroscience, and applied AI: domain-specific AI agents and custom harnesses, knowledge graphs, Graph RAG, LLM/VLM and world-model evaluation, Partial Information Decomposition, data provenance, model validation, robotics, and multimodal 3D perception. Primary languages: Rust and Python. Building on GitHub since 2014.";
+const description = "Sepehr Mahmoudian is a Senior Research Scientist in Berlin working across formal methods and verification (Lean, SMT), computational neuroscience, and applied AI: domain-specific AI agents and custom harnesses, knowledge graphs, Graph RAG, LLM/VLM and world-model evaluation, Partial Information Decomposition, model validation, robotics, and multimodal 3D perception. Primary languages: Rust and Python. Building on GitHub since 2014.";
 const advance = 11;
 // CV neuron -> human/robot hands art (scholar cropped out), used as a quiet
 // blended backdrop behind the right side of the hero. The scholar lives on the

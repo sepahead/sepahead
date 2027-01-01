@@ -20,7 +20,7 @@ const CV_FILES = [
 ];
 const HERO_LINES = [
   "Formal Verification · Knowledge Graphs · Agent Harnesses",
-  "LLM/VLM Evaluation · World Models · Data Provenance",
+  "LLM/VLM Evaluation · World Models",
   "PID · Computational Neuroscience · Robotics · 3D",
 ];
 const HERO_CURSOR_X = HERO_LINES.map((line) => 40 + line.length * 11);
@@ -328,7 +328,6 @@ test("professional title and answer-engine topics remain synchronized", () => {
     "Information-theoretic representation analysis",
     "Computational neuroscience",
     "Multimodal 3D perception",
-    "Data provenance",
     "Model validation",
   ];
   for (const topic of requiredTopics) assert.ok(person.knowsAbout.includes(topic), `missing ${topic}`);
@@ -378,7 +377,7 @@ test("animated hero themes show only current, evidence-backed focus terms", () =
 
     assert.match(hero, /<title>Sepehr Mahmoudian — Senior Research Scientist, Berlin<\/title>/);
     const description = hero.match(/<desc>([^<]+)<\/desc>/)?.[1] ?? "";
-    for (const term of ["Partial Information Decomposition", "data provenance", "model validation"]) {
+    for (const term of ["Partial Information Decomposition", "model validation"]) {
       assert.ok(description.toLowerCase().includes(term.toLowerCase()), `${filename} description omits ${term}`);
     }
     assert.match(hero, /\.seq1 \{ animation: seq1 15s linear infinite; \}/);
