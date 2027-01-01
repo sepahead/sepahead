@@ -21,15 +21,24 @@ function render(theme) {
   const ink = dark ? "#c9d1d9" : "#1f2328";
   const muted = dark ? "#8b949e" : "#57606a";
   const accent = dark ? "#22d3ee" : "#0891b2";
-  const rule = dark ? "#30363d" : "#d0d7de";
+  // Wordmark accent: dark uses the Deus Ex: Human Revolution amber-gold with a
+  // cyan cursor and meta, plus a faint HUD scanline texture over the art.
+  const mark = dark ? "#e8b24a" : accent;
+  const rule = dark ? "#3a4350" : "#d0d7de";
   const pct = (seconds) => `${Number((seconds / 15 * 100).toFixed(4))}%`;
   // Knock the white paper out of the codex JPEG so only the ink remains. On
   // dark, tint it bright ice-cyan with a soft glow to match the accent; on
   // light, keep its own ink colours.
+  // Dual-tone art: amber-gold ink with a cyan rim glow, echoing the DXHR HUD.
   const codexMatrix = dark
-    ? "0 0 0 0 0.42  0 0 0 0 0.91  0 0 0 0 1.00  -0.55 -0.55 -0.55 1.15 0"
+    ? "0 0 0 0 0.94  0 0 0 0 0.72  0 0 0 0 0.32  -0.55 -0.55 -0.55 1.15 0"
     : "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -0.55 -0.55 -0.55 1.15 0";
-  const codexOpacity = dark ? 0.82 : 0.78;
+  const codexCyanMatrix = dark
+    ? "0 0 0 0 0.16  0 0 0 0 0.80  0 0 0 0 0.96  -0.55 -0.55 -0.55 1.15 0"
+    : "";
+  const codexOpacity = dark ? 0.86 : 0.78;
+  // Art sits 4px higher so it breathes above the meta line.
+  const artY = 0;
   const animations = lines.map((line, index) => {
     const n = index + 1;
     const start = index * 5;
@@ -66,10 +75,12 @@ function render(theme) {
   <title>Sepehr Mahmoudian — Senior Research Scientist, Berlin</title>
   <desc>${escapeXML(description)}</desc>
   <style>
-    .wordmark { font: 700 40px ${MONO}; fill: ${accent}; letter-spacing: -1px; }
+    .wordmark { font: 700 40px ${MONO}; fill: ${mark}; letter-spacing: -1px; }
+    .scanlines { opacity: 0; }
+    @media (prefers-color-scheme: dark) { .scanlines { opacity: 0.09; } }
     .role { font: 500 19px ${MONO}; fill: ${ink}; }
     .meta { font: 400 13px ${MONO}; fill: ${muted}; }
-    .role-cur { visibility: hidden; fill: ${ink}; }
+    .role-cur { visibility: hidden; fill: ${dark ? "#22d3ee" : ink}; }
     .sweep { transform: translateX(0); animation: sweep 3.2s linear infinite; }
     @keyframes sweep { from { transform: translateX(-100px); } to { transform: translateX(620px); } }
     @keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
@@ -83,8 +94,10 @@ ${animations}
   <defs>
 ${clips}
     <clipPath id="underline"><rect x="40" y="83" width="500" height="6" rx="3"/></clipPath>
-    <linearGradient id="sweep"><stop offset="0" stop-color="${accent}" stop-opacity="0"/><stop offset=".5" stop-color="${accent}"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></linearGradient>
-    <radialGradient id="codexFade" gradientUnits="userSpaceOnUse" cx="800" cy="86" r="320">
+    <linearGradient id="sweep"><stop offset="0" stop-color="${dark ? "#f2c86b" : accent}" stop-opacity="0"/><stop offset=".5" stop-color="${dark ? "#f2c86b" : accent}"/><stop offset="1" stop-color="${dark ? "#f2c86b" : accent}" stop-opacity="0"/></linearGradient>
+    <pattern id="hudScan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#e8b24a"/></pattern>
+    <filter id="codexCyan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${codexCyanMatrix || codexMatrix}"/></filter>
+    <radialGradient id="codexFade" gradientUnits="userSpaceOnUse" cx="800" cy="84" r="320">
       <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
       <stop offset="0.62" stop-color="#ffffff" stop-opacity="0.72"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
@@ -93,8 +106,9 @@ ${clips}
     <filter id="codexInk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${codexMatrix}"/></filter>
     <filter id="codexGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4.5"/></filter>
   </defs>
-  ${dark ? `<g opacity="0.42" filter="url(#codexGlow)"><image href="${codexUri}" x="566" y="4" width="410" height="168" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexInk)"/></g>` : ""}
-  <image href="${codexUri}" x="566" y="4" width="410" height="168" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexInk)" opacity="${codexOpacity}"/>
+  ${dark ? `<g opacity="0.38" filter="url(#codexGlow)"><image href="${codexUri}" x="566" y="${artY}" width="410" height="168" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexCyan)"/></g>` : ""}
+  <image href="${codexUri}" x="566" y="${artY}" width="410" height="168" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexInk)" opacity="${codexOpacity}"/>
+  ${dark ? `<rect x="566" y="${artY}" width="294" height="168" fill="url(#hudScan)" class="scanlines" mask="url(#codexMask)" pointer-events="none"/>` : ""}
   <text x="40" y="68" class="wordmark" textLength="500" lengthAdjust="spacingAndGlyphs">Sepehr Mahmoudian</text>
   <line x1="40" y1="86" x2="540" y2="86" stroke="${rule}" stroke-width="2"/>
   <g clip-path="url(#underline)"><rect x="0" y="83" width="120" height="6" fill="url(#sweep)" class="sweep"/></g>
@@ -109,8 +123,12 @@ ${roles}
 function renderCodexStrip(theme) {
   const dark = theme === "dark";
   const matrix = dark
-    ? "0 0 0 0 0.42  0 0 0 0 0.91  0 0 0 0 1.00  -0.55 -0.55 -0.55 1.15 0"
+    ? "0 0 0 0 0.94  0 0 0 0 0.72  0 0 0 0 0.32  -0.55 -0.55 -0.55 1.15 0"
     : "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -0.55 -0.55 -0.55 1.15 0";
+  const cyanMatrix = dark
+    ? "0 0 0 0 0.16  0 0 0 0 0.80  0 0 0 0 0.96  -0.55 -0.55 -0.55 1.15 0"
+    : matrix;
+  const artY = -4;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190" width="900" height="190">
   <defs>
     <radialGradient id="codexFade" gradientUnits="userSpaceOnUse" cx="760" cy="95" r="420">
@@ -121,9 +139,12 @@ function renderCodexStrip(theme) {
     <mask id="codexMask"><rect x="0" y="0" width="900" height="190" fill="url(#codexFade)"/></mask>
     <filter id="codexInk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${matrix}"/></filter>
     <filter id="codexGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="codexCyan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${cyanMatrix}"/></filter>
+    <pattern id="hudScan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#e8b24a"/></pattern>
   </defs>
-  ${dark ? `<g opacity="0.42" filter="url(#codexGlow)"><image href="${codexUri}" x="375" y="0" width="730" height="190" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexInk)"/></g>` : ""}
-  <image href="${codexUri}" x="375" y="0" width="730" height="190" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexInk)" opacity="${dark ? 0.86 : 0.82}"/>
+  ${dark ? `<g opacity="0.38" filter="url(#codexGlow)"><image href="${codexUri}" x="375" y="${artY}" width="730" height="190" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexCyan)"/></g>` : ""}
+  <image href="${codexUri}" x="375" y="${artY}" width="730" height="190" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexInk)" opacity="${dark ? 0.86 : 0.82}"/>
+  ${dark ? `<rect x="375" y="${artY}" width="525" height="190" fill="url(#hudScan)" opacity="0.09" mask="url(#codexMask)"/>` : ""}
 </svg>
 `;
 }

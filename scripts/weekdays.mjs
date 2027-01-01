@@ -331,6 +331,17 @@ const LEGEND_X = 388;
 // 7 rows × 24px = 168px tall; centered on CY means top = CY - 84 + 12.
 const LEGEND_TOP = 120;
 const LEGEND_ROW_H = 24;
+// Galaxy vortex backdrop: centered on the donut center so its core sits in the
+// hole, and stretched wider than tall so the spiral reads as a flattened
+// galaxy behind the ring. It is wider than the ring and fades out before the
+// panel edges; the center text keeps its halo stroke so the total stays crisp.
+const VORTEX_CX = CX;
+const VORTEX_CY = CY;
+const VORTEX_W = 352;
+const VORTEX_H = 286;
+const VORTEX_X = VORTEX_CX - VORTEX_W / 2;
+const VORTEX_Y = VORTEX_CY - VORTEX_H / 2;
+const VORTEX_FADE_R = VORTEX_H / 2 + 10;
 
 // Convert a % position around the ring (0..1, 0 = 12 o'clock, clockwise) to
 // a point on the circle of radius `rad` centered at (CX, CY).
@@ -493,7 +504,7 @@ function renderSVG(model) {
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     <clipPath id="panelClip"><rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16"/></clipPath>
-    <radialGradient id="vortexFade" gradientUnits="userSpaceOnUse" cx="658" cy="148" r="115">
+    <radialGradient id="vortexFade" gradientUnits="userSpaceOnUse" cx="${VORTEX_CX}" cy="${VORTEX_CY}" r="${VORTEX_FADE_R}">
       <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
       <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.9"/>
       <stop offset="0.85" stop-color="#ffffff" stop-opacity="0.45"/>
@@ -502,6 +513,8 @@ function renderSVG(model) {
     <mask id="vortexMask" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="0" y="0" width="${W}" height="${H}" fill="url(#vortexFade)"/></mask>
     <filter id="vortexInk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -0.3 -0.3 -0.3 0.85 0"/></filter>
     <filter id="vortexGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="vortexNebula" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1.02 0 0 0 0.04  0 1.10 0 0 0.06  0 0 1.22 0 0.10  0 0 0 1 0"/></filter>
+    <filter id="vortexBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
   </defs>
   <style>
     :root { color-scheme: light dark; }
@@ -517,8 +530,9 @@ function renderSVG(model) {
     .swatch-peak { fill-opacity: 1; }
     .slice-label { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0b1f24; stroke: none; }
     .warning { font: 500 10px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #fbbf24; }
-    .plot-backdrop { pointer-events: none; opacity: 0.55; }
+    .plot-backdrop { pointer-events: none; opacity: 0.85; }
     .plot-backdrop .glow { display: inline; }
+    .plot-backdrop .vortex-light { display: none; }
     .slice { fill: #22d3ee; fill-opacity: 0.82; }
     .slice-peak { fill: #22d3ee; fill-opacity: 1; filter: url(#glow); }
     text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
@@ -533,8 +547,10 @@ function renderSVG(model) {
       .legend-label { fill: #1f2328; }
       .legend-peak { fill: #0891b2; }
       .warning { fill: #b45309; }
-      .plot-backdrop { opacity: 0.48; }
+      .plot-backdrop { opacity: 0.5; }
       .plot-backdrop .glow { display: none; }
+      .plot-backdrop .vortex-dark { display: none; }
+      .plot-backdrop .vortex-light { display: inline; }
       /* Slice/swatch fills come from per-day inline colours (same in both
          themes), so no fill override here. Keep slice labels dark for contrast
          on the colourful slices. */
@@ -545,10 +561,15 @@ function renderSVG(model) {
   </style>
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" class="panel"/>
   <g class="plot-backdrop" clip-path="url(#panelClip)" aria-hidden="true">
-    <g transform="rotate(0 658 148)">
-      <animateTransform attributeName="transform" type="rotate" from="0 658 148" to="360 658 148" dur="150s" repeatCount="indefinite"/>
-      <image class="glow" href="${VORTEX_URI}" x="558" y="48" width="200" height="200" preserveAspectRatio="xMidYMid slice" mask="url(#vortexMask)" filter="url(#vortexInk) url(#vortexGlow)" opacity="0.6"/>
-      <image href="${VORTEX_URI}" x="558" y="48" width="200" height="200" preserveAspectRatio="xMidYMid slice" mask="url(#vortexMask)" filter="url(#vortexInk)"/>
+    <g transform="rotate(0 ${VORTEX_CX} ${VORTEX_CY})">
+      <animateTransform attributeName="transform" type="rotate" from="0 ${VORTEX_CX} ${VORTEX_CY}" to="360 ${VORTEX_CX} ${VORTEX_CY}" dur="150s" repeatCount="indefinite"/>
+      <g class="vortex-dark">
+        <image class="glow" href="${VORTEX_URI}" x="${VORTEX_X}" y="${VORTEX_Y}" width="${VORTEX_W}" height="${VORTEX_H}" preserveAspectRatio="none" mask="url(#vortexMask)" filter="url(#vortexNebula) url(#vortexBlur)" opacity="0.7"/>
+        <image href="${VORTEX_URI}" x="${VORTEX_X}" y="${VORTEX_Y}" width="${VORTEX_W}" height="${VORTEX_H}" preserveAspectRatio="none" mask="url(#vortexMask)" filter="url(#vortexNebula)" opacity="0.82"/>
+      </g>
+      <g class="vortex-light">
+        <image href="${VORTEX_URI}" x="${VORTEX_X}" y="${VORTEX_Y}" width="${VORTEX_W}" height="${VORTEX_H}" preserveAspectRatio="none" mask="url(#vortexMask)" filter="url(#vortexInk)" opacity="0.9"/>
+      </g>
     </g>
   </g>
   ${title}
