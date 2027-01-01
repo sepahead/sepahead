@@ -5,9 +5,9 @@ import { escapeXML, MONO } from "./tokens.mjs";
 const lines = [
   "Formal Verification · Knowledge Graphs · Agent Harnesses",
   "LLM/VLM Evaluation · World Models",
-  "PID · Computational Neuroscience · Robotics · 3D",
+  "PID · Computational Neuroscience · Robotics",
 ];
-const description = "Sepehr Mahmoudian is a Senior Research Scientist in Berlin working across formal methods and verification (Lean, SMT), computational neuroscience, and applied AI: domain-specific AI agents and custom harnesses, knowledge graphs, Graph RAG, LLM/VLM and world-model evaluation, Partial Information Decomposition, model validation, robotics, and multimodal 3D perception. Primary languages: Rust and Python. Building on GitHub since 2014.";
+const description = "Sepehr Mahmoudian is a Senior Research Scientist in Berlin working across formal methods and verification (Lean, SMT), computational neuroscience, and applied AI: domain-specific AI agents and custom harnesses, knowledge graphs, Graph RAG, LLM/VLM and world-model evaluation, Partial Information Decomposition, model validation, robotics, and multimodal perception. Primary languages: Rust and Python. Building on GitHub since 2014.";
 const advance = 11;
 // CV neuron -> human/robot hands art (scholar cropped out), used as a quiet
 // blended backdrop behind the right side of the hero. The scholar lives on the
@@ -22,7 +22,7 @@ function render(theme) {
   const muted = dark ? "#8b949e" : "#57606a";
   const accent = dark ? "#22d3ee" : "#0891b2";
   // Wordmark accent: dark uses the Deus Ex: Human Revolution amber-gold with a
-  // cyan cursor and meta, plus a faint HUD scanline texture over the art.
+  // light-grey cursor and muted meta, plus a faint HUD scanline texture over the art.
   const mark = dark ? "#e8b24a" : accent;
   const rule = dark ? "#3a4350" : "#d0d7de";
   const pct = (seconds) => `${Number((seconds / 15 * 100).toFixed(4))}%`;
@@ -73,7 +73,7 @@ function render(theme) {
     @media (prefers-color-scheme: dark) { .scanlines { opacity: 0.09; } }
     .role { font: 500 19px ${MONO}; fill: ${ink}; }
     .meta { font: 400 13px ${MONO}; fill: ${muted}; }
-    .role-cur { visibility: hidden; fill: ${dark ? "#22d3ee" : ink}; }
+    .role-cur { visibility: hidden; fill: ${dark ? "#c9d1d9" : ink}; }
     .sweep { transform: translateX(0); animation: sweep 3.2s linear infinite; }
     @keyframes sweep { from { transform: translateX(-100px); } to { transform: translateX(620px); } }
     @keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }

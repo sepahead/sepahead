@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 176" width="860" height="176" role="img" aria-label="Sepehr Mahmoudian is a Senior Research Scientist in Berlin working across formal methods and verification (Lean, SMT), computational neuroscience, and applied AI: domain-specific AI agents and custom harnesses, knowledge graphs, Graph RAG, LLM/VLM and world-model evaluation, Partial Information Decomposition, model validation, robotics, and multimodal 3D perception. Primary languages: Rust and Python. Building on GitHub since 2014.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 176" width="860" height="176" role="img" aria-label="Sepehr Mahmoudian is a Senior Research Scientist in Berlin working across formal methods and verification (Lean, SMT), computational neuroscience, and applied AI: domain-specific AI agents and custom harnesses, knowledge graphs, Graph RAG, LLM/VLM and world-model evaluation, Partial Information Decomposition, model validation, robotics, and multimodal perception. Primary languages: Rust and Python. Building on GitHub since 2014.">
   <title>Sepehr Mahmoudian — Senior Research Scientist, Berlin</title>
-  <desc>Sepehr Mahmoudian is a Senior Research Scientist in Berlin working across formal methods and verification (Lean, SMT), computational neuroscience, and applied AI: domain-specific AI agents and custom harnesses, knowledge graphs, Graph RAG, LLM/VLM and world-model evaluation, Partial Information Decomposition, model validation, robotics, and multimodal 3D perception. Primary languages: Rust and Python. Building on GitHub since 2014.</desc>
+  <desc>Sepehr Mahmoudian is a Senior Research Scientist in Berlin working across formal methods and verification (Lean, SMT), computational neuroscience, and applied AI: domain-specific AI agents and custom harnesses, knowledge graphs, Graph RAG, LLM/VLM and world-model evaluation, Partial Information Decomposition, model validation, robotics, and multimodal perception. Primary languages: Rust and Python. Building on GitHub since 2014.</desc>
   <style>
     .wordmark { font: 700 40px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0891b2; letter-spacing: -1px; }
     .scanlines { opacity: 0; }
@@ -53,8 +53,8 @@
     }
 
     .seq3 { animation: seq3 15s linear infinite; }
-    .type3 { animation: type3 15s steps(48, end) infinite; }
-    .cur3 { animation: cursor3 15s steps(48, end) infinite, blink 1s steps(1) infinite; }
+    .type3 { animation: type3 15s steps(43, end) infinite; }
+    .cur3 { animation: cursor3 15s steps(43, end) infinite, blink 1s steps(1) infinite; }
     @keyframes seq3 {
       0%, 66.6667% { opacity: 0; }
       66.7333%, 97.3333% { opacity: 1; }
@@ -62,12 +62,12 @@
     }
     @keyframes type3 {
       0%, 66.6667% { width: 0; }
-      78.6667%, 99.3333% { width: 528px; }
+      78.6667%, 99.3333% { width: 473px; }
       99.9333%, 100% { width: 0; }
     }
     @keyframes cursor3 {
-      0%, 66.6667% { visibility: hidden; transform: translateX(-528px); }
-      66.7333% { visibility: visible; transform: translateX(-528px); }
+      0%, 66.6667% { visibility: hidden; transform: translateX(-473px); }
+      66.7333% { visibility: visible; transform: translateX(-473px); }
       78.6667%, 97.3333% { visibility: visible; transform: translateX(0); }
       99.3333%, 100% { visibility: hidden; transform: translateX(0); }
     }
@@ -80,7 +80,7 @@
   <defs>
     <clipPath id="typing-1" clipPathUnits="userSpaceOnUse"><rect x="40" y="96" width="616" height="36" class="type-window type1"/></clipPath>
     <clipPath id="typing-2" clipPathUnits="userSpaceOnUse"><rect x="40" y="96" width="363" height="36" class="type-window type2"/></clipPath>
-    <clipPath id="typing-3" clipPathUnits="userSpaceOnUse"><rect x="40" y="96" width="528" height="36" class="type-window type3"/></clipPath>
+    <clipPath id="typing-3" clipPathUnits="userSpaceOnUse"><rect x="40" y="96" width="473" height="36" class="type-window type3"/></clipPath>
     <clipPath id="underline"><rect x="40" y="83" width="500" height="6" rx="3"/></clipPath>
     <linearGradient id="sweep"><stop offset="0" stop-color="#0891b2" stop-opacity="0"/><stop offset=".5" stop-color="#0891b2"/><stop offset="1" stop-color="#0891b2" stop-opacity="0"/></linearGradient>
     <radialGradient id="codexFade" gradientUnits="userSpaceOnUse" cx="800" cy="84" r="320">
@@ -99,7 +99,7 @@
   <rect x="656" y="108" width="9" height="20" rx="1" visibility="hidden" class="role-cur cur1"/>
   <text x="40" y="124" textLength="363" lengthAdjust="spacingAndGlyphs" clip-path="url(#typing-2)" class="role seq2" opacity="0">LLM/VLM Evaluation · World Models</text>
   <rect x="403" y="108" width="9" height="20" rx="1" visibility="hidden" class="role-cur cur2"/>
-  <text x="40" y="124" textLength="528" lengthAdjust="spacingAndGlyphs" clip-path="url(#typing-3)" class="role seq3" opacity="0">PID · Computational Neuroscience · Robotics · 3D</text>
-  <rect x="568" y="108" width="9" height="20" rx="1" visibility="hidden" class="role-cur cur3"/>
+  <text x="40" y="124" textLength="473" lengthAdjust="spacingAndGlyphs" clip-path="url(#typing-3)" class="role seq3" opacity="0">PID · Computational Neuroscience · Robotics</text>
+  <rect x="513" y="108" width="9" height="20" rx="1" visibility="hidden" class="role-cur cur3"/>
   <text x="40" y="158" class="meta">High Energy  ·  High Agency  ·  Takes Initiative  ·  Consistent</text>
 </svg>

@@ -21,7 +21,7 @@ const CV_FILES = [
 const HERO_LINES = [
   "Formal Verification · Knowledge Graphs · Agent Harnesses",
   "LLM/VLM Evaluation · World Models",
-  "PID · Computational Neuroscience · Robotics · 3D",
+  "PID · Computational Neuroscience · Robotics",
 ];
 const HERO_CURSOR_X = HERO_LINES.map((line) => 40 + line.length * 11);
 
