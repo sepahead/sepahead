@@ -1,5 +1,5 @@
 // Self-contained character-step typing. SVG remains readable without animation.
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { escapeXML, MONO } from "./tokens.mjs";
 
 const lines = [
@@ -9,6 +9,11 @@ const lines = [
 ];
 const description = "Sepehr Mahmoudian is a Senior Research Scientist in Berlin working across formal methods and verification (Lean, SMT), computational neuroscience, and applied AI: domain-specific AI agents and custom harnesses, knowledge graphs, Graph RAG, LLM/VLM and world-model evaluation, Partial Information Decomposition, data provenance, model validation, robotics, and multimodal 3D perception. Primary languages: Rust and Python. Building on GitHub since 2014.";
 const advance = 11;
+// CV codex panorama (neuron -> human/robot hands -> knowledge graph -> Persian
+// scholar), used as a quiet blended backdrop behind the right side of the hero.
+const codexUri = `data:image/jpeg;base64,${readFileSync(
+  new URL("../assets/profile-codex.jpg", import.meta.url)
+).toString("base64")}`;
 
 function render(theme) {
   const dark = theme === "dark";
@@ -17,6 +22,12 @@ function render(theme) {
   const accent = dark ? "#22d3ee" : "#0891b2";
   const rule = dark ? "#30363d" : "#d0d7de";
   const pct = (seconds) => `${Number((seconds / 15 * 100).toFixed(4))}%`;
+  // Knock the white paper out of the codex JPEG so only the ink remains, then
+  // tint it warm gold on dark and keep its own colours on light.
+  const codexMatrix = dark
+    ? "0 0 0 0 0.80  0 0 0 0 0.66  0 0 0 0 0.40  -0.55 -0.55 -0.55 1.15 0"
+    : "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -0.55 -0.55 -0.55 1.15 0";
+  const codexOpacity = dark ? 0.62 : 0.55;
   const animations = lines.map((line, index) => {
     const n = index + 1;
     const start = index * 5;
@@ -71,7 +82,15 @@ ${animations}
 ${clips}
     <clipPath id="underline"><rect x="40" y="83" width="500" height="6" rx="3"/></clipPath>
     <linearGradient id="sweep"><stop offset="0" stop-color="${accent}" stop-opacity="0"/><stop offset=".5" stop-color="${accent}"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></linearGradient>
+    <radialGradient id="codexFade" gradientUnits="userSpaceOnUse" cx="690" cy="88" r="330">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="codexMask"><rect x="0" y="0" width="860" height="176" fill="url(#codexFade)"/></mask>
+    <filter id="codexInk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${codexMatrix}"/></filter>
   </defs>
+  <image href="${codexUri}" x="360" y="0" width="500" height="176" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexInk)" opacity="${codexOpacity}"/>
   <text x="40" y="68" class="wordmark" textLength="500" lengthAdjust="spacingAndGlyphs">Sepehr Mahmoudian</text>
   <line x1="40" y1="86" x2="540" y2="86" stroke="${rule}" stroke-width="2"/>
   <g clip-path="url(#underline)"><rect x="0" y="83" width="120" height="6" fill="url(#sweep)" class="sweep"/></g>
@@ -81,6 +100,32 @@ ${roles}
 `;
 }
 
+// Standalone transparent strip (same knocked-out codex art) for the Pages hero
+// CSS backdrop, one file per theme so no in-image media query is needed.
+function renderCodexStrip(theme) {
+  const dark = theme === "dark";
+  const matrix = dark
+    ? "0 0 0 0 0.80  0 0 0 0 0.66  0 0 0 0 0.40  -0.55 -0.55 -0.55 1.15 0"
+    : "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -0.55 -0.55 -0.55 1.15 0";
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190" width="900" height="190">
+  <defs>
+    <radialGradient id="codexFade" gradientUnits="userSpaceOnUse" cx="690" cy="95" r="460">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="codexMask"><rect x="0" y="0" width="900" height="190" fill="url(#codexFade)"/></mask>
+    <filter id="codexInk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${matrix}"/></filter>
+  </defs>
+  <image href="${codexUri}" x="0" y="0" width="900" height="190" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexInk)" opacity="${dark ? 0.62 : 0.55}"/>
+</svg>
+`;
+}
+
 for (const theme of ["light", "dark"]) {
   writeFileSync(new URL(`../assets/hero-${theme}.svg`, import.meta.url), render(theme));
+  writeFileSync(
+    new URL(`../assets/codex-strip-${theme}.svg`, import.meta.url),
+    renderCodexStrip(theme)
+  );
 }
