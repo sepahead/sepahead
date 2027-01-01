@@ -88,15 +88,15 @@ ${animations}
 ${clips}
     <clipPath id="underline"><rect x="40" y="83" width="500" height="6" rx="3"/></clipPath>
     <linearGradient id="sweep"><stop offset="0" stop-color="${dark ? "#f2c86b" : accent}" stop-opacity="0"/><stop offset=".5" stop-color="${dark ? "#f2c86b" : accent}"/><stop offset="1" stop-color="${dark ? "#f2c86b" : accent}" stop-opacity="0"/></linearGradient>
-    <radialGradient id="codexFade" gradientUnits="userSpaceOnUse" cx="800" cy="84" r="320">
+    <radialGradient id="codexFade" gradientUnits="userSpaceOnUse" cx="660" cy="84" r="210">
       <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="0.62" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="0.62" stop-color="#ffffff" stop-opacity="0.9"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
     <mask id="codexMask"><rect x="0" y="0" width="860" height="176" fill="url(#codexFade)"/></mask>
     <filter id="paperOut" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${dark ? "0.62 0 0 0 0.4  0 0.62 0 0 0.4  0 0 0.62 0 0.4  -0.4 -0.4 -0.2 1 0" : "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -0.4 -0.4 -0.2 1 0"}"/><feComponentTransfer><feFuncA type="linear" slope="2.4" intercept="-0.55"/></feComponentTransfer></filter>
   </defs>
-  <image href="${codexUri}" x="566" y="${artY}" width="410" height="168" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#paperOut)"/>
+  <image href="${codexUri}" x="560" y="${artY}" width="380" height="168" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#paperOut)"/>
   <text x="40" y="68" class="wordmark" textLength="500" lengthAdjust="spacingAndGlyphs">Sepehr Mahmoudian</text>
   <line x1="40" y1="86" x2="540" y2="86" stroke="${rule}" stroke-width="2"/>
   <g clip-path="url(#underline)"><rect x="0" y="83" width="120" height="6" fill="url(#sweep)" class="sweep"/></g>
