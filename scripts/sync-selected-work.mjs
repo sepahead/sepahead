@@ -102,6 +102,9 @@ const html = (value) => String(value).replace(/[&<>"']/g, (char) => ({
 })[char]);
 
 const repoUrl = (project) => `https://github.com/${project.repo}`;
+const ICON_BASE = "https://raw.githubusercontent.com/sepahead/sepahead/main/assets/project-icons";
+const projectIconHtml = (slug, cls = "work-icon") =>
+  `<img class="${cls}" src="${ICON_BASE}/${slug}.png" width="34" height="34" alt="" decoding="async" loading="lazy"/>`;
 const markerStart = (key) => `<!-- BEGIN GENERATED:${key} -->`;
 const markerEnd = (key) => `<!-- END GENERATED:${key} -->`;
 
@@ -186,7 +189,7 @@ function renderVisibleWork() {
       : "Core system";
     return `    <article class="work-card proj" id="work-${project.slug}" style="--card-accent-d:${project.accent};--card-accent-l:${project.light}">
       <div class="work-card-head">
-        <a class="work-title" href="${repoUrl(project)}" target="_blank" rel="noopener noreferrer"><b>${html(project.name)}</b></a>
+        <span class="work-head-left">${projectIconHtml(project.slug)}<a class="work-title" href="${repoUrl(project)}" target="_blank" rel="noopener noreferrer"><b>${html(project.name)}</b></a></span>
         <span class="work-badge">${html(badge)}</span>
       </div>
       <div class="work-headline">${html(project.headline)}</div>
@@ -213,11 +216,11 @@ function renderVisibleWork() {
       .join(" ");
     flagshipCards.push(`    <article class="work-card work-card-wide proj" id="work-atlas-datasets" style="--card-accent-d:#c084fc;--card-accent-l:#6b21a8">
       <div class="work-card-head">
-        <div class="work-title-group">
+        <span class="work-head-left">${projectIconHtml("cobot-atlas")}${projectIconHtml("relief-atlas")}<div class="work-title-group">
           <a class="work-title" href="https://github.com/sepahead/cobot-atlas" target="_blank" rel="noopener noreferrer"><b>cobot-atlas</b></a>
           <span class="dot" aria-hidden="true">·</span>
           <a class="work-title" href="https://github.com/sepahead/relief-atlas" target="_blank" rel="noopener noreferrer"><b>relief-atlas</b></a>
-        </div>
+        </div></span>
         <span class="work-badge">Synthetic 3D pipelines &amp; datasets</span>
       </div>
       <div class="work-headline">Synthetic 3D data generation pipelines &amp; datasets (robotics &amp; disaster relief)</div>
@@ -235,7 +238,7 @@ function renderVisibleWork() {
       : "";
     return `    <li class="tool-row proj" id="work-${project.slug}" style="--card-accent-d:${project.accent};--card-accent-l:${project.light}">
       <div class="tool-head">
-        <a class="tool-name" href="${repoUrl(project)}" target="_blank" rel="noopener noreferrer"><b>${html(project.name)}</b></a>
+        <span class="tool-id">${projectIconHtml(project.slug, "tool-icon")}<a class="tool-name" href="${repoUrl(project)}" target="_blank" rel="noopener noreferrer"><b>${html(project.name)}</b></a></span>
         ${langs}
       </div>
       <p class="tool-summary"><span>${html(project.summary)}</span></p>

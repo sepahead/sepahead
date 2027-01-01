@@ -179,6 +179,31 @@ const CHIP_BOTTOM = 22;  // gap from card bottom to chip baseline area
 const escapeXML = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]));
 
+// Branch project medallions from the CV (assets/project-icons/<slug>.png, 128px,
+// transparent). Embedded as data URIs so each card stays a standalone SVG that
+// renders inside an <img> on GitHub without any external request.
+const iconCache = new Map();
+function projectIconDataUri(slug) {
+  if (iconCache.has(slug)) return iconCache.get(slug);
+  let uri = null;
+  try {
+    const png = readFileSync(resolve(ASSETS_DIR, "project-icons", `${slug}.png`));
+    uri = `data:image/png;base64,${png.toString("base64")}`;
+  } catch {
+    uri = null; // no icon for this slug: the card renders without one
+  }
+  iconCache.set(slug, uri);
+  return uri;
+}
+
+// One circular-medallion icon at (x, y) with a square `size`. The PNG carries
+// its own transparent cut-out, so no clip path is needed.
+function projectIcon(slug, x, y, size) {
+  const uri = projectIconDataUri(slug);
+  if (!uri) return "";
+  return `<image x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${size}" height="${size}" href="${uri}" preserveAspectRatio="xMidYMid meet" class="project-icon"/>`;
+}
+
 // Greedy word-wrap to a pixel budget (monospace → char count × per-char px).
 function wrap(text, widthPx, maxLines) {
   const max = Math.floor(widthPx / DESC_PX);
@@ -317,12 +342,19 @@ function buildCard(p) {
       `<text x="${bx - 16}" y="${y + 27}" text-anchor="end" class="badge ${cls}">${p.stars}</text>`;
   }
 
+  // Branch medallion from the CV, seated left of the title. When present the
+  // title and its accent rule shift right to clear it.
+  const iconSize = 34;
+  const icon = projectIcon(p.slug, x + PADL - 2, 8, iconSize);
+  const headShift = icon ? iconSize + 8 : 0;
+  const titleX = x + PADL + headShift;
+
   // Title (accent-tinted). Reserve room on the right for the badge.
-  const titleMaxPx = CARD_W - PADL - PADR - 64;
-  const title = `<text x="${x + PADL}" y="${y + TITLE_Y}" class="title ${cls}" textLength="${Math.min(p.name.length * 13, titleMaxPx)}" lengthAdjust="spacingAndGlyphs">${escapeXML(p.name)}</text>`;
+  const titleMaxPx = CARD_W - PADL - PADR - 64 - headShift;
+  const title = `<text x="${titleX}" y="${y + TITLE_Y}" class="title ${cls}" textLength="${Math.min(p.name.length * 13, titleMaxPx)}" lengthAdjust="spacingAndGlyphs">${escapeXML(p.name)}</text>`;
 
   // Accent rule under the title: short, like the hero underline.
-  const rule = `<rect x="${x + PADL}" y="${y + TITLE_Y + 8}" width="34" height="2.5" rx="1.25" class="rule ${cls}"/>`;
+  const rule = `<rect x="${titleX}" y="${y + TITLE_Y + 8}" width="34" height="2.5" rx="1.25" class="rule ${cls}"/>`;
 
   // Description (2–3 wrapped lines), muted.
   const descW = CARD_W - PADL - PADR;
@@ -374,6 +406,7 @@ function buildCard(p) {
     <rect x="${x}" y="${y}" width="${CARD_W}" height="${CARD_H}" rx="14" class="card featured-card ${cls}"/>
     <rect x="${x}" y="${y}" width="${CARD_W}" height="${CARD_H}" rx="14" fill="url(#${gid})" class="wash"/>${sheenWash}
     ${spine}
+    ${icon}
     ${title}
     ${rule}
     ${badge}
@@ -418,15 +451,18 @@ function buildCompactRow(p) {
   }
 
   const spine = `<path d="M${x + 1.75} ${y + 9} v${ROW_H - 18}" class="spine ${cls}" stroke-width="3.5" stroke-linecap="round"/>`;
-  const title = `<text x="${x + 20}" y="${midY + 4.5}" class="row-title ${cls}">${escapeXML(p.name)}</text>`;
-  const divider = `<line x1="${x + 132}" y1="${y + 13}" x2="${x + 132}" y2="${y + ROW_H - 13}" class="row-divider"/>`;
+  const iconSize = 28;
+  const icon = projectIcon(p.slug, x + 13, y + (ROW_H - iconSize) / 2, iconSize);
+  const title = `<text x="${x + 47}" y="${midY + 4.5}" class="row-title ${cls}">${escapeXML(p.name)}</text>`;
+  const divider = `<line x1="${x + 136}" y1="${y + 13}" x2="${x + 136}" y2="${y + ROW_H - 13}" class="row-divider"/>`;
   const lines = wrap(p.desc, 585, 1);
-  const desc = `<text x="${x + 148}" y="${midY + 4}" class="desc">${richDesc(lines[0])}</text>`;
+  const desc = `<text x="${x + 150}" y="${midY + 4}" class="desc">${richDesc(lines[0])}</text>`;
 
   const body = `  <g class="card-group">
     <rect x="${x}" y="${y}" width="${ROW_W}" height="${ROW_H}" rx="10" class="card"/>
     <rect x="${x}" y="${y}" width="${ROW_W}" height="${ROW_H}" rx="10" fill="url(#${gid})" class="wash"/>
     ${spine}
+    ${icon}
     ${title}
     ${divider}
     ${desc}
@@ -502,8 +538,14 @@ function buildMergedDatasetCard(datasets) {
     datasetPlates(starAnchorX - 54, y + 23, cls) +
     `<text x="${starAnchorX - 64}" y="${y + 28}" text-anchor="end" class="badge ${cls}">datasets</text>`;
 
-  const title = `<text x="${x + PADL}" y="${y + 34}" class="title ${cls}">${escapeXML(titleText)}</text>`;
-  const rule = `<rect x="${x + PADL}" y="${y + 42}" width="44" height="2.5" rx="1.25" class="rule ${cls}"/>`;
+  // Both dataset medallions side by side at the head of the merged card.
+  const iconSize = 30;
+  const iconA = projectIcon("cobot-atlas", x + PADL - 2, 8, iconSize);
+  const iconB = projectIcon("relief-atlas", x + PADL - 2 + iconSize + 4, 8, iconSize);
+  const icons = iconA || iconB ? `${iconA}${iconB}` : "";
+  const titleX = x + PADL + (icons ? iconSize * 2 + 12 : 0);
+  const title = `<text x="${titleX}" y="${y + 34}" class="title ${cls}">${escapeXML(titleText)}</text>`;
+  const rule = `<rect x="${titleX}" y="${y + 42}" width="44" height="2.5" rx="1.25" class="rule ${cls}"/>`;
   const lines = wrap(descText, WIDE_W - PADL - PADR, 2);
   const desc = lines
     .map((ln, k) => `<text x="${x + PADL}" y="${y + 64 + k * 17}" class="desc">${richDesc(ln)}</text>`)
@@ -527,6 +569,7 @@ function buildMergedDatasetCard(datasets) {
     <rect x="${x}" y="${y}" width="${WIDE_W}" height="${WIDE_H}" rx="14" class="card featured-card ${cls}"/>
     <rect x="${x}" y="${y}" width="${WIDE_W}" height="${WIDE_H}" rx="14" fill="url(#${gid})" class="wash"/>
     ${spine}
+    ${icons}
     ${title}
     ${rule}
     ${badge}

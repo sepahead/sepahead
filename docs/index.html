@@ -163,6 +163,34 @@
     padding-bottom: 42px;
     border-bottom: 1px solid var(--line);
   }
+  .hero-portrait {
+    float: right;
+    display: block;
+    margin: 4px 0 14px 22px;
+    border-radius: 50%;
+  }
+  .hero-portrait img { display: block; width: 132px; height: 132px; }
+  .hero-codex {
+    margin: 30px 0 0;
+    padding: 0;
+  }
+  .hero-codex picture img {
+    display: block;
+    width: 100%;
+    max-width: 820px;
+    height: auto;
+    border-radius: 14px;
+  }
+  .hero-codex figcaption {
+    margin-top: 8px;
+    font: 500 11.5px/1.4 var(--mono);
+    color: var(--subtle);
+    letter-spacing: 0.04em;
+  }
+  @media (max-width: 600px) {
+    .hero-portrait { float: none; margin: 0 0 18px; }
+    .hero-portrait img { width: 96px; height: 96px; }
+  }
   .eyebrow {
     font: 600 11.5px/1.2 var(--mono);
     letter-spacing: 0.14em;
@@ -423,10 +451,28 @@
   }
   .work-card-head {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 10px;
     margin-bottom: 4px;
+  }
+  .work-head-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .work-icon, .tool-icon {
+    display: block;
+    flex: none;
+    border-radius: 50%;
+  }
+  .work-icon { width: 34px; height: 34px; }
+  .tool-icon { width: 28px; height: 28px; }
+  .tool-id {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
   }
   .work-title {
     font: 700 17px/1.25 var(--mono);
@@ -501,7 +547,7 @@
   .tool-row:last-child { border-bottom: none; }
   .tool-head {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 12px;
     margin-bottom: 4px;
@@ -1571,6 +1617,7 @@
 
 <main id="top">
   <header class="hero">
+    <a class="hero-portrait" href="/cv/" title="Curriculum Vitae editions"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sepahead/sepahead/main/assets/portrait-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/sepahead/sepahead/main/assets/portrait-light.svg"><img src="https://raw.githubusercontent.com/sepahead/sepahead/main/assets/portrait-light.svg" width="132" height="132" alt="Portrait of Sepehr Mahmoudian in a gold-ringed medallion"/></picture></a>
     <p class="eyebrow">Berlin · Germany · GitHub since 2014</p>
     <h1>Sepehr Mahmoudian</h1>
     <div class="meta-line">
@@ -1606,6 +1653,10 @@
       <a class="btn btn-ghost" href="https://bsky.app/profile/sepahead.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a>
       <a class="btn btn-ghost" href="#contact">Email</a>
     </div>
+    <figure class="hero-codex">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sepahead/sepahead/main/assets/codex-banner-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/sepahead/sepahead/main/assets/codex-banner-light.svg"><img src="https://raw.githubusercontent.com/sepahead/sepahead/main/assets/codex-banner-light.svg" width="820" height="126" decoding="async" alt="Profile codex: a pyramidal neuron reaches toward a human hand and a robot hand that meet over a knowledge graph and astrolabe, beside a Pre-Islamic Persian scholar at a carved study table of scrolls"/></picture>
+      <figcaption>from neuron to knowledge — computational neuroscience · formal verification · embodied AI</figcaption>
+    </figure>
   </header>
 
   <!-- The complete animated mural archive remains directly available at
@@ -1623,7 +1674,7 @@
   <div class="work-grid" role="list" aria-label="Featured projects and datasets">
     <article class="work-card proj" id="work-engram" style="--card-accent-d:#48b2c4;--card-accent-l:#1e5f74">
       <div class="work-card-head">
-        <a class="work-title" href="https://github.com/sepahead/engram" target="_blank" rel="noopener noreferrer"><b>engram</b></a>
+        <span class="work-head-left"><img class="work-icon" src="https://raw.githubusercontent.com/sepahead/sepahead/main/assets/project-icons/engram.png" width="34" height="34" alt="" decoding="async" loading="lazy"/><a class="work-title" href="https://github.com/sepahead/engram" target="_blank" rel="noopener noreferrer"><b>engram</b></a></span>
         <span class="work-badge">Research prototype</span>
       </div>
       <div class="work-headline">Evidence-linked neural modeling from papers</div>
@@ -1634,7 +1685,7 @@
     </article>
     <article class="work-card proj" id="work-pid-rs" style="--card-accent-d:#34d399;--card-accent-l:#047857">
       <div class="work-card-head">
-        <a class="work-title" href="https://github.com/sepahead/pid-rs" target="_blank" rel="noopener noreferrer"><b>pid-rs</b></a>
+        <span class="work-head-left"><img class="work-icon" src="https://raw.githubusercontent.com/sepahead/sepahead/main/assets/project-icons/pid-rs.png" width="34" height="34" alt="" decoding="async" loading="lazy"/><a class="work-title" href="https://github.com/sepahead/pid-rs" target="_blank" rel="noopener noreferrer"><b>pid-rs</b></a></span>
         <span class="work-badge">Core system</span>
       </div>
       <div class="work-headline">Verifiable Partial Information Decomposition in Rust</div>
@@ -1645,7 +1696,7 @@
     </article>
     <article class="work-card proj" id="work-crebain" style="--card-accent-d:#8fa868;--card-accent-l:#3f522a">
       <div class="work-card-head">
-        <a class="work-title" href="https://github.com/sepahead/crebain" target="_blank" rel="noopener noreferrer"><b>crebain</b></a>
+        <span class="work-head-left"><img class="work-icon" src="https://raw.githubusercontent.com/sepahead/sepahead/main/assets/project-icons/crebain.png" width="34" height="34" alt="" decoding="async" loading="lazy"/><a class="work-title" href="https://github.com/sepahead/crebain" target="_blank" rel="noopener noreferrer"><b>crebain</b></a></span>
         <span class="work-badge">Core system</span>
       </div>
       <div class="work-headline">Physical intelligence &amp; 3D embodied-agent simulator</div>
@@ -1656,7 +1707,7 @@
     </article>
     <article class="work-card proj" id="work-ncp" style="--card-accent-d:#fbbf24;--card-accent-l:#b45309">
       <div class="work-card-head">
-        <a class="work-title" href="https://github.com/sepahead/NCP" target="_blank" rel="noopener noreferrer"><b>NCP</b></a>
+        <span class="work-head-left"><img class="work-icon" src="https://raw.githubusercontent.com/sepahead/sepahead/main/assets/project-icons/ncp.png" width="34" height="34" alt="" decoding="async" loading="lazy"/><a class="work-title" href="https://github.com/sepahead/NCP" target="_blank" rel="noopener noreferrer"><b>NCP</b></a></span>
         <span class="work-badge">Core system</span>
       </div>
       <div class="work-headline">Modular microsecond-latency lockstep simulation protocol</div>
@@ -1667,11 +1718,11 @@
     </article>
     <article class="work-card work-card-wide proj" id="work-atlas-datasets" style="--card-accent-d:#c084fc;--card-accent-l:#6b21a8">
       <div class="work-card-head">
-        <div class="work-title-group">
+        <span class="work-head-left"><img class="work-icon" src="https://raw.githubusercontent.com/sepahead/sepahead/main/assets/project-icons/cobot-atlas.png" width="34" height="34" alt="" decoding="async" loading="lazy"/><img class="work-icon" src="https://raw.githubusercontent.com/sepahead/sepahead/main/assets/project-icons/relief-atlas.png" width="34" height="34" alt="" decoding="async" loading="lazy"/><div class="work-title-group">
           <a class="work-title" href="https://github.com/sepahead/cobot-atlas" target="_blank" rel="noopener noreferrer"><b>cobot-atlas</b></a>
           <span class="dot" aria-hidden="true">·</span>
           <a class="work-title" href="https://github.com/sepahead/relief-atlas" target="_blank" rel="noopener noreferrer"><b>relief-atlas</b></a>
-        </div>
+        </div></span>
         <span class="work-badge">Synthetic 3D pipelines &amp; datasets</span>
       </div>
       <div class="work-headline">Synthetic 3D data generation pipelines &amp; datasets (robotics &amp; disaster relief)</div>
@@ -1686,42 +1737,42 @@
   <ul class="tool-list" aria-label="Supporting tools and modules">
     <li class="tool-row proj" id="work-prisoma" style="--card-accent-d:#a78bfa;--card-accent-l:#58488a">
       <div class="tool-head">
-        <a class="tool-name" href="https://github.com/sepahead/prisoma" target="_blank" rel="noopener noreferrer"><b>prisoma</b></a>
+        <span class="tool-id"><img class="tool-icon" src="https://raw.githubusercontent.com/sepahead/sepahead/main/assets/project-icons/prisoma.png" width="34" height="34" alt="" decoding="async" loading="lazy"/><a class="tool-name" href="https://github.com/sepahead/prisoma" target="_blank" rel="noopener noreferrer"><b>prisoma</b></a></span>
         <span class="tool-lang">Rust · Python</span>
       </div>
       <p class="tool-summary"><span>Prisoma is a research harness for pre-registered, action-conditioned experiments. Its exact-fork reference commits candidate actions and forecasts before outcomes, executes the selected action through Agent Bridge, restores branch labels from one saved state, and verifies replay. An optional CREBAIN adapter records canonical commands alongside original NCP exchanges and reconstructs sensor observations; the pinned pid-rs submodule supplies run-log validation and opt-in PID analysis on declared datasets. These software paths are separate from scientific validation.</span></p>
     </li>
     <li class="tool-row proj" id="work-manwe" style="--card-accent-d:#38bdf8;--card-accent-l:#0369a1">
       <div class="tool-head">
-        <a class="tool-name" href="https://github.com/sepahead/manwe" target="_blank" rel="noopener noreferrer"><b>manwe</b></a>
+        <span class="tool-id"><img class="tool-icon" src="https://raw.githubusercontent.com/sepahead/sepahead/main/assets/project-icons/manwe.png" width="34" height="34" alt="" decoding="async" loading="lazy"/><a class="tool-name" href="https://github.com/sepahead/manwe" target="_blank" rel="noopener noreferrer"><b>manwe</b></a></span>
         <span class="tool-lang">Python · Rust</span>
       </div>
       <p class="tool-summary"><span>Manwe benchmarks vision and audio airspace trackers, multi-camera geometry, and multi-target tracking from a transparent Python numerical core with Rust/Candle inference benchmarks, producing candidate perception outputs for simulators like CREBAIN.</span></p>
     </li>
     <li class="tool-row proj" id="work-melkor" style="--card-accent-d:#fb923c;--card-accent-l:#7e5236">
       <div class="tool-head">
-        <a class="tool-name" href="https://github.com/sepahead/melkor" target="_blank" rel="noopener noreferrer"><b>melkor</b></a>
+        <span class="tool-id"><img class="tool-icon" src="https://raw.githubusercontent.com/sepahead/sepahead/main/assets/project-icons/melkor.png" width="34" height="34" alt="" decoding="async" loading="lazy"/><a class="tool-name" href="https://github.com/sepahead/melkor" target="_blank" rel="noopener noreferrer"><b>melkor</b></a></span>
         <span class="tool-lang">C++ · Python · JavaScript</span>
       </div>
       <p class="tool-summary"><span>Melkor provides 3D Gaussian-splat pipelines that validate and perform deterministic 3D Gaussian Splatting (3DGS) conversion across PLY, SPZ and glTF into one canonical model. Its inspection reports surface field provenance, bounds and numeric hazards, plus every representational loss without altering source files. The current release candidate is source-only; no production binary is currently supported.</span></p>
     </li>
     <li class="tool-row proj" id="work-galadriel" style="--card-accent-d:#eab308;--card-accent-l:#946616">
       <div class="tool-head">
-        <a class="tool-name" href="https://github.com/sepahead/galadriel" target="_blank" rel="noopener noreferrer"><b>galadriel</b></a>
+        <span class="tool-id"><img class="tool-icon" src="https://raw.githubusercontent.com/sepahead/sepahead/main/assets/project-icons/galadriel.png" width="34" height="34" alt="" decoding="async" loading="lazy"/><a class="tool-name" href="https://github.com/sepahead/galadriel" target="_blank" rel="noopener noreferrer"><b>galadriel</b></a></span>
         <span class="tool-lang">Rust</span>
       </div>
       <p class="tool-summary"><span>Galadriel is an optional Rust monitor that checks whether sensors agree over time and flags possible tampering or persistent anomalies. When evidence is thin, it says so instead of guessing a cause. Its NCP adapter only records assessments and holds zero command power; it uses pid-rs for information diagnostics.</span></p>
     </li>
     <li class="tool-row proj" id="work-cortexel" style="--card-accent-d:#c084fc;--card-accent-l:#744c84">
       <div class="tool-head">
-        <a class="tool-name" href="https://github.com/sepahead/cortexel" target="_blank" rel="noopener noreferrer"><b>cortexel</b></a>
+        <span class="tool-id"><img class="tool-icon" src="https://raw.githubusercontent.com/sepahead/sepahead/main/assets/project-icons/cortexel.png" width="34" height="34" alt="" decoding="async" loading="lazy"/><a class="tool-name" href="https://github.com/sepahead/cortexel" target="_blank" rel="noopener noreferrer"><b>cortexel</b></a></span>
         <span class="tool-lang">TypeScript</span>
       </div>
       <p class="tool-summary"><span>Cortexel is an unreleased TypeScript library and CLI for neural-simulation figures. It rejects ambiguous specifications, validates provenance, and emits deterministic SVGs alongside complete exact-value tables. Main is at 0.10.0-dev.0; v0.9.0 is the last tagged preview.</span></p>
     </li>
     <li class="tool-row proj" id="work-haldir" style="--card-accent-d:#2dd4bf;--card-accent-l:#0f766e">
       <div class="tool-head">
-        <a class="tool-name" href="https://github.com/sepahead/haldir" target="_blank" rel="noopener noreferrer"><b>haldir</b></a>
+        <span class="tool-id"><img class="tool-icon" src="https://raw.githubusercontent.com/sepahead/sepahead/main/assets/project-icons/haldir.png" width="34" height="34" alt="" decoding="async" loading="lazy"/><a class="tool-name" href="https://github.com/sepahead/haldir" target="_blank" rel="noopener noreferrer"><b>haldir</b></a></span>
         <span class="tool-lang">Rust</span>
       </div>
       <p class="tool-summary"><span>Haldir Gate is an experimental safety checkpoint that stops unauthorized or replayed actions until signed intent and rules pass. Every requested command is checked one at a time against signed operator intent, active authority, trusted state, replay history, and deterministic safety rules before an audited approval is issued (not certified or airworthy).</span></p>
