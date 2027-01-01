@@ -342,6 +342,46 @@ const VORTEX_H = 286;
 const VORTEX_X = VORTEX_CX - VORTEX_W / 2;
 const VORTEX_Y = VORTEX_CY - VORTEX_H / 2;
 const VORTEX_FADE_R = VORTEX_H / 2 + 10;
+// Starfield to the right of the galaxy so the space beside it and behind the
+// legend is not empty. Deterministic (seeded) so every run makes the same art.
+const STARS = (() => {
+  let seed = 0x5ea9;
+  const rnd = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const out = [];
+  const fromX = VORTEX_CX + VORTEX_W / 2 - 24;
+  const toX = W - 26;
+  // Keep the legend block clear so no star sits behind a legend label.
+  const inLegend = (x, y) => x > 380 && x < 596 && y > 104 && y < 290;
+  for (let tries = 0; out.length < 90 && tries < 4000; tries += 1) {
+    // Denser near the galaxy, thinning out to the right.
+    const t = Math.pow(rnd(), 1.7);
+    const x = fromX + t * (toX - fromX);
+    const y = 34 + rnd() * (H - 68);
+    if (inLegend(x, y)) continue;
+    const r = 0.45 + rnd() * (rnd() < 0.12 ? 1.5 : 0.95);
+    const o = 0.25 + rnd() * 0.65 * (1 - t * 0.55);
+    out.push({ x, y, r, o });
+  }
+  return out;
+})();
+const STAR_SPARKLES = [
+  { x: VORTEX_CX + VORTEX_W / 2 - 24, y: CY - 74, s: 6.5, o: 0.9 },
+  { x: VORTEX_CX + VORTEX_W / 2 + 236, y: CY - 124, s: 4.6, o: 0.8 },
+  { x: VORTEX_CX + VORTEX_W / 2 + 300, y: CY + 84, s: 3.6, o: 0.65 },
+];
+const renderStars = () => {
+  const dots = STARS.map(
+    (s) =>
+      `<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${s.r.toFixed(2)}" opacity="${s.o.toFixed(2)}"/>`
+  ).join("");
+  const sparkles = STAR_SPARKLES.map((sp) => {
+    return `<g opacity="${sp.o}"><circle cx="${sp.x}" cy="${sp.y}" r="${(sp.s * 0.28).toFixed(2)}"/><path d="M ${sp.x - sp.s} ${sp.y} H ${sp.x + sp.s} M ${sp.x} ${sp.y - sp.s} V ${sp.y + sp.s}" stroke-width="0.9" stroke-linecap="round" fill="none"/></g>`;
+  }).join("");
+  return `<g class="starfield" mask="url(#starMask)">${dots}${sparkles}</g>`;
+};
 
 // Convert a % position around the ring (0..1, 0 = 12 o'clock, clockwise) to
 // a point on the circle of radius `rad` centered at (CX, CY).
@@ -504,6 +544,12 @@ function renderSVG(model) {
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     <clipPath id="panelClip"><rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16"/></clipPath>
+    <radialGradient id="starFade" gradientUnits="userSpaceOnUse" cx="${VORTEX_CX + VORTEX_W / 2 - 10}" cy="${VORTEX_CY}" r="${W - VORTEX_CX - VORTEX_W / 2 + 30}">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="starMask" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="0" y="0" width="${W}" height="${H}" fill="url(#starFade)"/></mask>
     <radialGradient id="vortexFade" gradientUnits="userSpaceOnUse" cx="${VORTEX_CX}" cy="${VORTEX_CY}" r="${VORTEX_FADE_R}">
       <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
       <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.9"/>
@@ -533,6 +579,7 @@ function renderSVG(model) {
     .plot-backdrop { pointer-events: none; opacity: 0.85; }
     .plot-backdrop .glow { display: inline; }
     .plot-backdrop .vortex-light { display: none; }
+    .starfield { fill: #d7f3fb; stroke: #d7f3fb; }
     .slice { fill: #22d3ee; fill-opacity: 0.82; }
     .slice-peak { fill: #22d3ee; fill-opacity: 1; filter: url(#glow); }
     text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
@@ -551,6 +598,7 @@ function renderSVG(model) {
       .plot-backdrop .glow { display: none; }
       .plot-backdrop .vortex-dark { display: none; }
       .plot-backdrop .vortex-light { display: inline; }
+      .starfield { fill: #0e7490; stroke: #0e7490; }
       /* Slice/swatch fills come from per-day inline colours (same in both
          themes), so no fill override here. Keep slice labels dark for contrast
          on the colourful slices. */
@@ -572,6 +620,7 @@ function renderSVG(model) {
       </g>
     </g>
   </g>
+  ${renderStars()}
   ${title}
   ${subtitle}
   <g class="donut">
