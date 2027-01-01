@@ -84,7 +84,7 @@ ${animations}
 ${clips}
     <clipPath id="underline"><rect x="40" y="83" width="500" height="6" rx="3"/></clipPath>
     <linearGradient id="sweep"><stop offset="0" stop-color="${accent}" stop-opacity="0"/><stop offset=".5" stop-color="${accent}"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></linearGradient>
-    <radialGradient id="codexFade" gradientUnits="userSpaceOnUse" cx="735" cy="86" r="320">
+    <radialGradient id="codexFade" gradientUnits="userSpaceOnUse" cx="800" cy="86" r="320">
       <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
       <stop offset="0.62" stop-color="#ffffff" stop-opacity="0.72"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
@@ -93,8 +93,8 @@ ${clips}
     <filter id="codexInk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${codexMatrix}"/></filter>
     <filter id="codexGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4.5"/></filter>
   </defs>
-  ${dark ? `<g opacity="0.42" filter="url(#codexGlow)"><image href="${codexUri}" x="450" y="4" width="410" height="168" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexInk)"/></g>` : ""}
-  <image href="${codexUri}" x="450" y="4" width="410" height="168" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexInk)" opacity="${codexOpacity}"/>
+  ${dark ? `<g opacity="0.42" filter="url(#codexGlow)"><image href="${codexUri}" x="566" y="4" width="410" height="168" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexInk)"/></g>` : ""}
+  <image href="${codexUri}" x="566" y="4" width="410" height="168" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexInk)" opacity="${codexOpacity}"/>
   <text x="40" y="68" class="wordmark" textLength="500" lengthAdjust="spacingAndGlyphs">Sepehr Mahmoudian</text>
   <line x1="40" y1="86" x2="540" y2="86" stroke="${rule}" stroke-width="2"/>
   <g clip-path="url(#underline)"><rect x="0" y="83" width="120" height="6" fill="url(#sweep)" class="sweep"/></g>
@@ -122,8 +122,8 @@ function renderCodexStrip(theme) {
     <filter id="codexInk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${matrix}"/></filter>
     <filter id="codexGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
   </defs>
-  ${dark ? `<g opacity="0.42" filter="url(#codexGlow)"><image href="${codexUri}" x="170" y="0" width="730" height="190" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexInk)"/></g>` : ""}
-  <image href="${codexUri}" x="170" y="0" width="730" height="190" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexInk)" opacity="${dark ? 0.86 : 0.82}"/>
+  ${dark ? `<g opacity="0.42" filter="url(#codexGlow)"><image href="${codexUri}" x="375" y="0" width="730" height="190" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexInk)"/></g>` : ""}
+  <image href="${codexUri}" x="375" y="0" width="730" height="190" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexInk)" opacity="${dark ? 0.86 : 0.82}"/>
 </svg>
 `;
 }

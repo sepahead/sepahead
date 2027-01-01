@@ -42,16 +42,12 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_PATH = resolve(__dirname, "..", "assets", "weekdays.svg");
-// CV art reused as a quiet backdrop behind the donut: guiding waves, the
-// wandering man and the Persian scholar. Small committed JPEGs, embedded so
-// the SVG stays self-contained in <img>. Copied from the CV; never edited.
-const motifDataUri = (name) =>
-  `data:image/jpeg;base64,${readFileSync(
-    new URL(`../assets/${name}`, import.meta.url)
-  ).toString("base64")}`;
-const WAVES_URI = motifDataUri("motif-waves.jpg");
-const WANDERER_URI = motifDataUri("motif-wanderer.jpg");
-const SCHOLAR_URI = motifDataUri("motif-scholar.jpg");
+// CV art reused as a quiet backdrop behind the donut: the activity galaxy
+// vortex. Small committed JPEG, embedded so the SVG stays self-contained in
+// <img>. Copied from the CV; never edited.
+const VORTEX_URI = `data:image/jpeg;base64,${readFileSync(
+  new URL("../assets/motif-vortex.jpg", import.meta.url)
+).toString("base64")}`;
 const USERNAME = process.env.GH_USERNAME || "sepahead";
 // NO TOKEN by design. The public contributions fragment already INCLUDES this
 // user's private contributions (the profile has "Include private contributions
@@ -497,28 +493,15 @@ function renderSVG(model) {
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     <clipPath id="panelClip"><rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16"/></clipPath>
-    <radialGradient id="scholarFade" gradientUnits="userSpaceOnUse" cx="668" cy="88" r="108">
+    <radialGradient id="vortexFade" gradientUnits="userSpaceOnUse" cx="658" cy="148" r="115">
       <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.7"/>
+      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="0.85" stop-color="#ffffff" stop-opacity="0.45"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
-    <mask id="scholarMask" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="0" y="0" width="${W}" height="${H}" fill="url(#scholarFade)"/></mask>
-    <radialGradient id="wanderFade" gradientUnits="userSpaceOnUse" cx="632" cy="190" r="118">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.7"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </radialGradient>
-    <mask id="wanderMask" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="0" y="0" width="${W}" height="${H}" fill="url(#wanderFade)"/></mask>
-    <radialGradient id="wavesFade" gradientUnits="userSpaceOnUse" cx="530" cy="278" r="260">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.7"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </radialGradient>
-    <mask id="wavesMask" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="0" y="0" width="${W}" height="${H}" fill="url(#wavesFade)"/></mask>
-    <filter id="motifInkDark" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.49  0 0 0 0 0.83  0 0 0 0 0.99  -0.55 -0.55 -0.55 1.15 0"/></filter>
-    <filter id="motifInkLight" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.05  0 0 0 0 0.29  0 0 0 0 0.43  -0.55 -0.55 -0.55 1.15 0"/></filter>
-    <filter id="wavesInkDark" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.73  0 0 0 0 0.90  0 0 0 0 0.99  -1.25 -1.25 -1.25 2.4 0"/></filter>
-    <filter id="wavesInkLight" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.01  0 0 0 0 0.41  0 0 0 0 0.63  -1.25 -1.25 -1.25 2.4 0"/></filter>
+    <mask id="vortexMask" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="0" y="0" width="${W}" height="${H}" fill="url(#vortexFade)"/></mask>
+    <filter id="vortexInk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -0.3 -0.3 -0.3 0.85 0"/></filter>
+    <filter id="vortexGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
   </defs>
   <style>
     :root { color-scheme: light dark; }
@@ -534,10 +517,8 @@ function renderSVG(model) {
     .swatch-peak { fill-opacity: 1; }
     .slice-label { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0b1f24; stroke: none; }
     .warning { font: 500 10px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #fbbf24; }
-    .plot-backdrop { pointer-events: none; opacity: 0.15; }
-    .plot-backdrop .motif-waves { opacity: 0.9; }
-    .motif-dark { display: inline; }
-    .motif-light { display: none; }
+    .plot-backdrop { pointer-events: none; opacity: 0.55; }
+    .plot-backdrop .glow { display: inline; }
     .slice { fill: #22d3ee; fill-opacity: 0.82; }
     .slice-peak { fill: #22d3ee; fill-opacity: 1; filter: url(#glow); }
     text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
@@ -552,9 +533,8 @@ function renderSVG(model) {
       .legend-label { fill: #1f2328; }
       .legend-peak { fill: #0891b2; }
       .warning { fill: #b45309; }
-      .plot-backdrop { opacity: 0.17; }
-      .motif-dark { display: none; }
-      .motif-light { display: inline; }
+      .plot-backdrop { opacity: 0.48; }
+      .plot-backdrop .glow { display: none; }
       /* Slice/swatch fills come from per-day inline colours (same in both
          themes), so no fill override here. Keep slice labels dark for contrast
          on the colourful slices. */
@@ -565,15 +545,10 @@ function renderSVG(model) {
   </style>
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" class="panel"/>
   <g class="plot-backdrop" clip-path="url(#panelClip)" aria-hidden="true">
-    <g class="motif-dark">
-      <image class="motif-scholar" href="${SCHOLAR_URI}" x="610" y="42" width="118" height="92" preserveAspectRatio="xMidYMid meet" mask="url(#scholarMask)" filter="url(#motifInkDark)"/>
-      <image class="motif-wanderer" href="${WANDERER_URI}" x="545" y="152" width="180" height="87" preserveAspectRatio="xMidYMid meet" mask="url(#wanderMask)" filter="url(#motifInkDark)"/>
-      <image class="motif-waves" href="${WAVES_URI}" x="340" y="228" width="400" height="90" preserveAspectRatio="xMidYMid meet" mask="url(#wavesMask)" filter="url(#wavesInkDark)"/>
-    </g>
-    <g class="motif-light">
-      <image class="motif-scholar" href="${SCHOLAR_URI}" x="610" y="42" width="118" height="92" preserveAspectRatio="xMidYMid meet" mask="url(#scholarMask)" filter="url(#motifInkLight)"/>
-      <image class="motif-wanderer" href="${WANDERER_URI}" x="545" y="152" width="180" height="87" preserveAspectRatio="xMidYMid meet" mask="url(#wanderMask)" filter="url(#motifInkLight)"/>
-      <image class="motif-waves" href="${WAVES_URI}" x="340" y="228" width="400" height="90" preserveAspectRatio="xMidYMid meet" mask="url(#wavesMask)" filter="url(#wavesInkLight)"/>
+    <g transform="rotate(0 658 148)">
+      <animateTransform attributeName="transform" type="rotate" from="0 658 148" to="360 658 148" dur="150s" repeatCount="indefinite"/>
+      <image class="glow" href="${VORTEX_URI}" x="558" y="48" width="200" height="200" preserveAspectRatio="xMidYMid slice" mask="url(#vortexMask)" filter="url(#vortexInk) url(#vortexGlow)" opacity="0.6"/>
+      <image href="${VORTEX_URI}" x="558" y="48" width="200" height="200" preserveAspectRatio="xMidYMid slice" mask="url(#vortexMask)" filter="url(#vortexInk)"/>
     </g>
   </g>
   ${title}
