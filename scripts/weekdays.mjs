@@ -342,90 +342,6 @@ const VORTEX_H = 286;
 const VORTEX_X = VORTEX_CX - VORTEX_W / 2;
 const VORTEX_Y = VORTEX_CY - VORTEX_H / 2;
 const VORTEX_FADE_R = VORTEX_H / 2 + 10;
-// Stars to the right of the galaxy, rethought as one clean gesture: the
-// galaxy's arm streams up and over the legend and thins out toward the top
-// right corner. No haze, no random dust. Three small sparkles mark the arm.
-const LEGEND_X0 = 380;
-const LEGEND_X1 = 596;
-const LEGEND_Y0 = 104;
-const LEGEND_Y1 = 290;
-const inLegend = (x, y) =>
-  x > LEGEND_X0 && x < LEGEND_X1 && y > LEGEND_Y0 && y < LEGEND_Y1;
-// Cubic Bezier centerline of the arm, measured from the galaxy's right edge.
-const ARM = [
-  [340, 208],
-  [366, 58],
-  [556, 26],
-  [750, 58],
-];
-const armPoint = (t) => {
-  const u = 1 - t;
-  const b0 = u * u * u;
-  const b1 = 3 * u * u * t;
-  const b2 = 3 * u * t * t;
-  const b3 = t * t * t;
-  const x = b0 * ARM[0][0] + b1 * ARM[1][0] + b2 * ARM[2][0] + b3 * ARM[3][0];
-  const y = b0 * ARM[0][1] + b1 * ARM[1][1] + b2 * ARM[2][1] + b3 * ARM[3][1];
-  const dx =
-    b0 * 0 +
-    (b1 - b0) * 0; // derivative computed below
-  const d0 = [
-    3 * u * u * (ARM[1][0] - ARM[0][0]),
-    3 * u * u * (ARM[1][1] - ARM[0][1]),
-  ];
-  const d1 = [
-    6 * u * t * (ARM[2][0] - ARM[1][0]),
-    6 * u * t * (ARM[2][1] - ARM[1][1]),
-  ];
-  const d2 = [3 * t * t * (ARM[3][0] - ARM[2][0]), 3 * t * t * (ARM[3][1] - ARM[2][1])];
-  const tx = d0[0] + d1[0] + d2[0] + dx;
-  const ty = d0[1] + d1[1] + d2[1];
-  const len = Math.hypot(tx, ty) || 1;
-  return { x, y, nx: -ty / len, ny: tx / len };
-};
-const STARS = (() => {
-  let seed = 0x5ea9;
-  const rnd = () => {
-    seed = (seed * 1664525 + 1013904223) >>> 0;
-    return seed / 4294967296;
-  };
-  const out = [];
-  for (let tries = 0; out.length < 260 && tries < 12000; tries += 1) {
-    const t = Math.pow(rnd(), 1.25);
-    const p = armPoint(t);
-    const spread = 4 + 19 * t;
-    const off = (rnd() + rnd() + rnd() - 1.5) * spread;
-    const x = p.x + p.nx * off;
-    const y = p.y + p.ny * off;
-    if (x < 336 || x > W - 18 || y < 20 || y > H - 20) continue;
-    if (inLegend(x, y)) continue;
-    if (x > 600 && y > 100 && y < 300) continue;
-    const near = 1 - t;
-    const r = 0.3 + rnd() * (0.35 + 0.45 * near);
-    const o = 0.2 + rnd() * (0.3 + 0.4 * near);
-    out.push({ x, y, r, o });
-  }
-  return out;
-})();
-const STAR_SPARKLES = [
-  { t: 0.16, s: 5.6, o: 0.85 },
-  { t: 0.46, s: 4.2, o: 0.75 },
-  { t: 0.78, s: 3.2, o: 0.6 },
-];
-const renderStars = () => {
-  const dots = STARS.map(
-    (s) =>
-      `<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${s.r.toFixed(2)}" opacity="${s.o.toFixed(2)}"/>`
-  ).join("");
-  const sparkles = STAR_SPARKLES.map((sp) => {
-    const p = armPoint(sp.t);
-    const x = p.x.toFixed(1);
-    const y = p.y.toFixed(1);
-    return `<g opacity="${sp.o}"><circle cx="${x}" cy="${y}" r="${(sp.s * 0.24).toFixed(2)}"/><path d="M ${(p.x - sp.s).toFixed(1)} ${y} H ${(p.x + sp.s).toFixed(1)} M ${x} ${(p.y - sp.s).toFixed(1)} V ${(p.y + sp.s).toFixed(1)}" stroke-width="0.8" stroke-linecap="round" fill="none"/></g>`;
-  }).join("");
-  return `<g class="starfield" mask="url(#starMask)">${dots}${sparkles}</g>`;
-};
-
 // Convert a % position around the ring (0..1, 0 = 12 o'clock, clockwise) to
 // a point on the circle of radius `rad` centered at (CX, CY).
 const ringPoint = (frac, rad) => {
@@ -587,12 +503,6 @@ function renderSVG(model) {
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     <clipPath id="panelClip"><rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16"/></clipPath>
-    <radialGradient id="starFade" gradientUnits="userSpaceOnUse" cx="${VORTEX_CX + VORTEX_W / 2 - 10}" cy="${VORTEX_CY}" r="${W - VORTEX_CX - VORTEX_W / 2 + 30}">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.72"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </radialGradient>
-    <mask id="starMask" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="0" y="0" width="${W}" height="${H}" fill="url(#starFade)"/></mask>
     <radialGradient id="vortexFade" gradientUnits="userSpaceOnUse" cx="${VORTEX_CX}" cy="${VORTEX_CY}" r="${VORTEX_FADE_R}">
       <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
       <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.9"/>
@@ -622,7 +532,6 @@ function renderSVG(model) {
     .plot-backdrop { pointer-events: none; opacity: 0.55; }
     .plot-backdrop .glow { display: inline; }
     .plot-backdrop .vortex-light { display: none; }
-    .starfield { fill: #d7f3fb; stroke: #d7f3fb; }
     .slice { fill: #22d3ee; fill-opacity: 0.82; }
     .slice-peak { fill: #22d3ee; fill-opacity: 1; filter: url(#glow); }
     text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
@@ -641,7 +550,6 @@ function renderSVG(model) {
       .plot-backdrop .glow { display: none; }
       .plot-backdrop .vortex-dark { display: none; }
       .plot-backdrop .vortex-light { display: inline; }
-      .starfield { fill: #0e7490; stroke: #0e7490; }
       /* Slice/swatch fills come from per-day inline colours (same in both
          themes), so no fill override here. Keep slice labels dark for contrast
          on the colourful slices. */
@@ -663,7 +571,6 @@ function renderSVG(model) {
       </g>
     </g>
   </g>
-  ${renderStars()}
   ${title}
   ${subtitle}
   <g class="donut">
