@@ -144,7 +144,7 @@ test("the future runway outlines never exceed their honesty ceiling", () => {
   // fraction of the plot (12.6px) while a real year of 236 contributions
   // rendered 3.4px.
   const ghosts = tagsWithClass(render(), "rect", "future-ghost");
-  assert.equal(ghosts.length, 2, "expected one future-ghost rect per future slot");
+  assert.equal(ghosts.length, 1, "expected one future-ghost rect for the future slot");
 
   for (const [index, ghost] of ghosts.entries()) {
     const h = numAttr(ghost, "height");

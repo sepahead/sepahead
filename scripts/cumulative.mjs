@@ -51,6 +51,10 @@ const STACK_THROUGH_YEAR =
 // First year of the agentic-engineering era; the gold mirror seam sits in
 // the gap just before this year's bar.
 const SEAM_YEAR = Number(process.env.CUMULATIVE_SEAM_YEAR) || 2024;
+// The singularity portal is pinned to the gap just before this year's bar
+// (between 2025 and 2026), independent of the rolling current year.
+const SINGULARITY_YEAR =
+  Number(process.env.CUMULATIVE_SINGULARITY_YEAR) || 2026;
 
 // ---------------------------------------------------------------------------
 // 0. Helpers
@@ -232,20 +236,19 @@ function buildModel(years) {
     });
   }
 
-  // Post-current runway: two synthesized, non-measured slots. The first is
-  // next year's explicit empty placeholder; the second gives the final phase
-  // a real temporal boundary, exactly like the existing seams between bars.
-  // Neither year is fetched, counted, plotted on the cumulative curve, or
-  // allowed into peak/growth aggregates. The enlightenment phase lives in the
-  // gap BETWEEN these two slots: after 2027, before 2028.
-  for (const [futureIndex, year] of [thisYear + 1, thisYear + 2].entries()) {
+  // Post-current slot: ONE synthesized, non-measured placeholder for next
+  // year. No further year is emitted until the clock reaches it. It is never
+  // fetched, counted, plotted on the cumulative curve, or allowed into
+  // peak/growth aggregates. The enlightenment phase lives in the gap just
+  // before this slot: between the current year and next year.
+  for (const year of [thisYear + 1]) {
     rows.push({
       kind: "future",
       isStack: false,
       isCurrent: false,
       isFuture: true,
-      isRunway: futureIndex === 1,
-      futureIndex,
+      isRunway: false,
+      futureIndex: 0,
       year,
       total: 0,
       cumulative,
@@ -915,9 +918,6 @@ function enlightenmentMarkup(portalX) {
   <g class="narrative-enlightenment" filter="url(#goldenAgeGlow)">
     <title>the golden age: singularity projectiles shatter through glass into 20 rays</title>
     <g filter="url(#prismCaustic)">
-    <rect x="${(portalX - 3).toFixed(1)}" y="${(PLOT_TOP + 6).toFixed(1)}" width="6" height="${(PLOT_HEIGHT - 12).toFixed(1)}" rx="2" fill="url(#prismGlassGrad)" class="prism-body">
-      <animate attributeName="opacity" values="0.65;0.95;0.65" dur="1.8s" repeatCount="indefinite"/>
-    </rect>
     ${prismWaves()}
     </g>
     ${GOLDEN_AGE_RAYS.map(rayPolygon).join("\n    ")}
@@ -1738,15 +1738,22 @@ function renderSVG(model) {
     : "";
 
   const headlineNum = fmt(cumulative);
-  // Portal placement: the slot boundary between the in-progress year and the
-  // year before it (skipped when there's no current-year bar, e.g. placeholder).
-  const curIdx = rows.findIndex((r) => r.isCurrent);
-  const portalX = curIdx > 0 ? PLOT_LEFT + slot * curIdx : null;
+  // Portal placement: pinned to the slot boundary just before SINGULARITY_YEAR
+  // (between 2025 and 2026), independent of the rolling in-progress year.
+  const singularityIdx = rows.findIndex(
+    (r) => r.year === SINGULARITY_YEAR && !r.isFuture
+  );
+  const portalX =
+    singularityIdx > 0 ? PLOT_LEFT + slot * singularityIdx : null;
   const portalDefsStr = portalX != null ? portalDefs(portalX) : "";
   const portalField = portalX != null ? portalFieldMarkup(portalX) : "";
   const portal =
     portalX != null
-      ? portalMarkup(portalX, rows[curIdx - 1].label, rows[curIdx].label)
+      ? portalMarkup(
+          portalX,
+          rows[singularityIdx - 1].label,
+          rows[singularityIdx].label
+        )
       : "";
   // Gold mirror seam: gap before the agentic-engineering era's first year;
   // its band is ONE continuous gradient — gold at the seam, dimming
@@ -1762,14 +1769,11 @@ function renderSVG(model) {
   const mx = PLOT_LEFT + 5;
   const originDefsStr = seamX != null ? originDefs(mx, ox, seamX) : "";
   const origin = seamX != null ? membraneMarkup(mx) : "";
-  // Final authored phase: place its source at the boundary AFTER the first
-  // future slot (2027) and BEFORE the second (2028), never at the measured
-  // current-year singularity boundary.
+  // Final authored phase: place its source at the boundary BEFORE the future
+  // placeholder, i.e. between the current year and next year (2027 and 2028).
   const futureStartIdx = rows.findIndex((r) => r.isFuture);
   const enlightenmentBoundaryX =
-    futureStartIdx >= 0 && rows[futureStartIdx + 1]?.isFuture
-      ? PLOT_LEFT + slot * (futureStartIdx + 1)
-      : null;
+    futureStartIdx >= 0 ? PLOT_LEFT + slot * futureStartIdx : null;
   const enlightenment =
     enlightenmentBoundaryX != null
       ? enlightenmentMarkup(enlightenmentBoundaryX)
@@ -1840,9 +1844,12 @@ function renderSVG(model) {
     // axis label above, and the figure itself is shared so it cannot drift.
     growthRate ? `average growth ${growthRate}` : "",
     currentRow ? `${currentRow.label} is still in progress` : "",
-    futureRow ? `${futureRow.label} is an empty placeholder for the year ahead` : "",
-    futureRows.length > 1
-      ? `${futureRows[0].label} to ${futureRows[1].label} are an unstarted future runway; the enlightenment phase sits between them`
+    futureRow
+      ? `${futureRow.label} is an empty placeholder for the year ahead${
+          currentRow
+            ? `; the enlightenment phase sits between ${currentRow.label} and ${futureRow.label}`
+            : ""
+        }`
       : "",
     "the visual phase motif continues into 20 rays of light with spectral fringing and winged interference bands",
   ].filter(Boolean);
@@ -1986,7 +1993,6 @@ function renderSVG(model) {
     .golden-age-fringe { pointer-events: none; stroke-linejoin: round; }
     .golden-age-interference { pointer-events: none; stroke-linecap: butt; }
     .golden-age-text { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #fde68a; letter-spacing: 2px; }
-    .prism-body { fill: url(#prismGlassGrad); pointer-events: none; }
     .prism-wave { fill: none; stroke: #fef3c7; stroke-width: 1.1; stroke-linecap: round; pointer-events: none; }
     .grid { stroke: #21262d; stroke-width: 1; }
     .baseline { stroke: #30363d; stroke-width: 1; }
@@ -2151,7 +2157,6 @@ function renderSVG(model) {
       .golden-age-fringe { }
       .golden-age-interference { stroke: #fef3c7; }
       .golden-age-text { fill: #92400e; }
-      .prism-body { fill: url(#prismGlassGradLight); }
       .prism-wave { stroke: #b45309; }
       .headline, .sub, .value, .value-peak, .year, .portal-text, .seam-text, .origin-text, .golden-age-text { stroke: #ffffff; }
     }

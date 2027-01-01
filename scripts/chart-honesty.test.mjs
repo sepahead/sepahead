@@ -46,7 +46,11 @@ import {
 // what the old current-year-relative arithmetic produced, so pinning it changes
 // no assertion's numbers today.
 const GROUPED_TOTALS = [1, 4, 32, 19, 0, 0, 234, 61, 188];
-const COMPLETE_RECENT_TOTALS = [236, 1676, 2027];
+// Four complete years so the recent half stays contiguous with the grouped
+// half (2023 onward) as the clock rolls forward, keeping the boundary-year
+// perturbation test below able to address the year right before the first
+// individually plotted bar.
+const COMPLETE_RECENT_TOTALS = [61, 236, 1676, 2027];
 
 function fixture(currentTotal = 6240) {
   const now = new Date().getUTCFullYear();
@@ -140,7 +144,7 @@ test("the future runway slots never out-tower a measured bar", () => {
     const bars = heightsOfClass(svg, "bar");
     const ghosts = heightsOfClass(svg, "future-ghost");
 
-    assert.equal(ghosts.length, 2, `expected one runway outline per future slot (${current})`);
+    assert.equal(ghosts.length, 1, `expected one runway outline for the future slot (${current})`);
     assertMeasured(bars, `measured bars (${current})`);
     assertMeasured(ghosts, `runway outlines (${current})`);
     for (const [index, ghost] of ghosts.entries()) {
@@ -244,8 +248,8 @@ test("segment tooltips agree with their count in number", () => {
   }
   assert.equal(
     uncounted.length,
-    2,
-    `both unstarted future slots must omit counts, got ${uncounted.join(" | ")}`
+    1,
+    `the unstarted future slot must omit counts, got ${uncounted.join(" | ")}`
   );
 
   // Pin every shape by structure instead of a bare non-empty guard: a bare
