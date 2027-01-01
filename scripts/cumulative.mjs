@@ -385,20 +385,14 @@ const BAR_RADIUS = 5;
 const BAR_CAP_DASH = 5;
 const BAR_CAP_GAP = 3;
 const BAR_CAP_PERIOD = BAR_CAP_DASH + BAR_CAP_GAP;
-// Minimum bar height that can carry the in-progress cap. The cap is a 2px
-// stroke centred ON the bar's top edge, so it consumes ~2px of the bar's own
-// height. On a bar at or near the 2px minimum floor - every January, when the
-// current year has only a handful of contributions - the cap would cover
-// essentially the whole bar and read AS the bar rather than as a marker on it.
-// Below this height the cue is simply not emitted (no dead markup, no dead
-// SMIL); the dimmed year label and the hover tooltip still say the year is in
-// progress, so nothing is actually lost.
+// Minimum bar height that can carry the in-progress cap INSIDE the bar. The cap
+// is a 2px stroke centred on the bar's top edge, so it consumes ~2px of the
+// bar's own height. On a bar at or near the 2px minimum floor - every January,
+// when the current year has only a handful of contributions - the cap would
+// cover essentially the whole bar and read AS the bar rather than as a marker
+// on it. Below this height the cue is still emitted, but floated just ABOVE
+// the bar top so the current year always keeps its visible indicator.
 const BAR_CAP_WIDTH = 2;
-// Suppress the cap on a near-empty bar. DERIVED from the cap's own stroke
-// width: the cap is centred on the bar's top edge, so it consumes about
-// BAR_CAP_WIDTH of the bar's height; below twice that the cap would cover
-// essentially the whole bar and read as the bar itself rather than as a cue.
-// The year label and the tooltip still say "in progress" when it is suppressed.
 const BAR_CAP_MIN_H = BAR_CAP_WIDTH * 2;
 
 // FUTURE RUNWAY. Each trailing placeholder is drawn as a short dashed ghost
@@ -447,8 +441,12 @@ const GHOST_RX_MAX = 2;
 // GHOST_MAX_H]; at GHOST_STROKE (1.5px) the top and bottom strokes still leave a
 // gap even at 2px, so the hollow never fills in and reads as a solid sliver.
 const ghostHeightFor = (rows, yMax) => {
+  // The in-progress year is a partial total, not a finished measured bar: a
+  // freshly started January can be a 2px sliver. Letting that sliver cap the
+  // outline would collapse the next-year indicator to an invisible 2px line,
+  // so the ceiling comes from COMPLETED measured bars only.
   const measured = rows
-    .filter((row) => !row.isFuture && row.total > 0)
+    .filter((row) => !row.isFuture && !row.isCurrent && row.total > 0)
     .map((row) => scaledBarHeight(row.total, yMax));
   const h = measured.length ? Math.min(GHOST_MAX_H, ...measured) : GHOST_MAX_H;
   // TRUNCATE, do not round. Rounding to 1dp can push the outline a hair ABOVE
@@ -1593,13 +1591,15 @@ function renderSVG(model) {
       // one bar is visually muddy — the pulse is the one that can go).
       // barW guard: the cap spans x + BAR_RADIUS .. x + barW - BAR_RADIUS, which
       // inverts if a bar is ever narrower than two corner radii.
-      const hasCap =
-        row.isCurrent && h >= BAR_CAP_MIN_H && barW > 2 * BAR_RADIUS;
+      const hasCap = row.isCurrent && barW > 2 * BAR_RADIUS;
       // Inset the cap fully ONTO the bar instead of centring it on the top edge.
       // Centred, half the stroke hung over the background and the on-bar half
       // was a near-invisible 1.45:1 against the bar's own cyan; sitting fully on
       // the bar lets one dark stroke carry real contrast (see .bar-cap).
-      const capY = y + BAR_CAP_WIDTH / 2;
+      // On a sliver bar (January) the cap floats just above the bar top so the
+      // current year keeps a visible in-progress indicator instead of none.
+      const capY =
+        h >= BAR_CAP_MIN_H ? y + BAR_CAP_WIDTH / 2 : y - BAR_CAP_WIDTH;
       const title = `${row.label}: ${contributionCount(row.total)}${
         row.isCurrent ? " (year in progress)" : ""
       } · cumulative ${fmt(row.cumulative)}`;

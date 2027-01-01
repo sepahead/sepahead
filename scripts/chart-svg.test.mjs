@@ -355,7 +355,7 @@ test("future runway slots render on every branch", () => {
   }
 });
 
-test("in-progress cap renders when the bar is tall and is suppressed when it is not", () => {
+test("in-progress cap renders on every current-year bar height", () => {
   const capMarker = 'class="bar-cap"';
 
   for (const total of [6240, 6000]) {
@@ -365,17 +365,16 @@ test("in-progress cap renders when the bar is tall and is suppressed when it is 
     );
   }
 
-  // On the minimum-height floor the cap would be as thick as the bar itself and
-  // would read as the bar rather than as a cue, so it is intentionally dropped.
-  // The year label and the tooltip still say "in progress".
+  // On a near-empty January bar the cap is not dropped: it floats just above
+  // the bar top so the current year keeps a visible indicator.
   const tiny = render(1);
   assert.ok(
-    !tiny.includes(capMarker),
-    "cap must be suppressed on a near-empty in-progress bar"
+    tiny.includes(capMarker),
+    "expected an in-progress cap even on a near-empty in-progress bar"
   );
   assert.ok(
     tiny.includes("(year in progress)"),
-    "the tooltip must still mark the year as in progress when the cap is dropped"
+    "the tooltip must mark the year as in progress"
   );
 });
 

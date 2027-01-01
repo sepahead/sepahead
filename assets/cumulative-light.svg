@@ -1004,7 +1004,11 @@
       <animate attributeName="y" from="260" to="258.0" begin="0.80s" dur="0.7s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/>
 
     </rect>
-
+    <line x1="607.3" y1="256.0" x2="661.3" y2="256.0" class="bar-cap">
+      <animate attributeName="y1" from="260" to="256.0" begin="0.80s" dur="0.7s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/>
+      <animate attributeName="y2" from="260" to="256.0" begin="0.80s" dur="0.7s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/>
+      <animate attributeName="stroke-dashoffset" from="0" to="8" begin="1.50s" dur="2s" repeatCount="indefinite"/>
+    </line>
     <g class="bar-label">
       <text x="634.3" y="250.0" text-anchor="middle" class="value">1
         <animate attributeName="y" from="260" to="250.0" begin="0.80s" dur="0.7s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.2 0.8 0.2 1"/>
@@ -1015,7 +1019,7 @@
   </g>
   <g class="future-slot">
     <title>2028: not started yet</title>
-    <rect x="707.4" y="258.0" width="64.0" height="2.0" rx="0.7" class="future-ghost"/>
+    <rect x="707.4" y="256.7" width="64.0" height="3.3" rx="1.1" class="future-ghost"/>
     <text x="739.4" y="282" text-anchor="middle" class="year year-future">2028</text>
   </g>
 
