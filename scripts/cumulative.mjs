@@ -55,6 +55,10 @@ const SEAM_YEAR = Number(process.env.CUMULATIVE_SEAM_YEAR) || 2024;
 // (between 2025 and 2026), independent of the rolling current year.
 const SINGULARITY_YEAR =
   Number(process.env.CUMULATIVE_SINGULARITY_YEAR) || 2026;
+// The golden age is pinned to the gap just before this year's bar
+// (between 2027 and 2028). Later years append after it without moving it.
+const GOLDEN_AGE_YEAR =
+  Number(process.env.CUMULATIVE_GOLDEN_AGE_YEAR) || 2028;
 
 // ---------------------------------------------------------------------------
 // 0. Helpers
@@ -239,8 +243,8 @@ function buildModel(years) {
   // Post-current slot: ONE synthesized, non-measured placeholder for next
   // year. No further year is emitted until the clock reaches it. It is never
   // fetched, counted, plotted on the cumulative curve, or allowed into
-  // peak/growth aggregates. The enlightenment phase lives in the gap just
-  // before this slot: between the current year and next year.
+  // peak/growth aggregates. The enlightenment phase is pinned to the gap
+  // before GOLDEN_AGE_YEAR; new years append after it.
   for (const year of [thisYear + 1]) {
     rows.push({
       kind: "future",
@@ -1769,11 +1773,17 @@ function renderSVG(model) {
   const mx = PLOT_LEFT + 5;
   const originDefsStr = seamX != null ? originDefs(mx, ox, seamX) : "";
   const origin = seamX != null ? membraneMarkup(mx) : "";
-  // Final authored phase: place its source at the boundary BEFORE the future
-  // placeholder, i.e. between the current year and next year (2027 and 2028).
+  // Final authored phase: pinned to the slot boundary just before
+  // GOLDEN_AGE_YEAR (between 2027 and 2028), independent of the rolling
+  // current year. In 2027 that year is the future placeholder; from 2028 on it
+  // is a measured bar, and newer years append after it without moving the phase.
+  // If the pinned year is not in the rows yet, fall back to the future slot.
+  const goldenAgeIdx = rows.findIndex((r) => r.year === GOLDEN_AGE_YEAR);
   const futureStartIdx = rows.findIndex((r) => r.isFuture);
+  const enlightenmentIdx =
+    goldenAgeIdx > 0 ? goldenAgeIdx : futureStartIdx;
   const enlightenmentBoundaryX =
-    futureStartIdx >= 0 ? PLOT_LEFT + slot * futureStartIdx : null;
+    enlightenmentIdx > 0 ? PLOT_LEFT + slot * enlightenmentIdx : null;
   const enlightenment =
     enlightenmentBoundaryX != null
       ? enlightenmentMarkup(enlightenmentBoundaryX)
@@ -1846,8 +1856,8 @@ function renderSVG(model) {
     currentRow ? `${currentRow.label} is still in progress` : "",
     futureRow
       ? `${futureRow.label} is an empty placeholder for the year ahead${
-          currentRow
-            ? `; the enlightenment phase sits between ${currentRow.label} and ${futureRow.label}`
+          enlightenmentBoundaryX != null
+            ? `; the enlightenment phase sits between ${GOLDEN_AGE_YEAR - 1} and ${GOLDEN_AGE_YEAR}`
             : ""
         }`
       : "",
