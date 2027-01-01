@@ -27,13 +27,22 @@
 // per-day <tool-tip> counts for that year instead (same regex pair weekdays.mjs
 // uses), so the bar still renders with accurate data.
 
-import { writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { writeThemedPair } from "./theme-split.mjs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_PATH = resolve(__dirname, "..", "assets", "cumulative.svg");
+// CV art reused as quiet plot backdrop: guiding waves + the wandering man on
+// the ridge. Kept as small committed JPEGs and embedded as base64 so the SVG
+// stays self-contained in <img> on GitHub. Copied from the CV; never edited.
+const motifDataUri = (name) =>
+  `data:image/jpeg;base64,${readFileSync(
+    new URL(`../assets/${name}`, import.meta.url)
+  ).toString("base64")}`;
+const WAVES_URI = motifDataUri("motif-waves.jpg");
+const WANDERER_URI = motifDataUri("motif-wanderer.jpg");
 const USERNAME = process.env.GH_USERNAME || "sepahead";
 // NO TOKEN by design. The public per-year <h2> total already INCLUDES this
 // user's private contributions (the profile has "Include private contributions
@@ -1933,6 +1942,23 @@ function renderSVG(model) {
     ${seamDefsStr}
     ${originDefsStr}
     ${portalX != null ? enlightenmentDefs() : ""}
+    <clipPath id="plotClip"><rect x="${PLOT_LEFT}" y="${PLOT_TOP - 4}" width="${PLOT_WIDTH}" height="${PLOT_HEIGHT + 8}"/></clipPath>
+    <radialGradient id="wanderFade" gradientUnits="userSpaceOnUse" cx="285" cy="195" r="235">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.62" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="wanderMask" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="0" y="0" width="${W}" height="${H}" fill="url(#wanderFade)"/></mask>
+    <radialGradient id="wavesFade" gradientUnits="userSpaceOnUse" cx="230" cy="215" r="300">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="wavesMask" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="0" y="0" width="${W}" height="${H}" fill="url(#wavesFade)"/></mask>
+    <filter id="motifInkDark" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.49  0 0 0 0 0.83  0 0 0 0 0.99  -0.55 -0.55 -0.55 1.15 0"/></filter>
+    <filter id="motifInkLight" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.05  0 0 0 0 0.29  0 0 0 0 0.43  -0.55 -0.55 -0.55 1.15 0"/></filter>
+    <filter id="wavesInkDark" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.49  0 0 0 0 0.83  0 0 0 0 0.99  -0.9 -0.9 -0.9 1.8 0"/></filter>
+    <filter id="wavesInkLight" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.05  0 0 0 0 0.29  0 0 0 0 0.43  -0.9 -0.9 -0.9 1.8 0"/></filter>
   </defs>
   <style>
     :root { color-scheme: light dark; }
@@ -2004,6 +2030,12 @@ function renderSVG(model) {
     .golden-age-interference { pointer-events: none; stroke-linecap: butt; }
     .golden-age-text { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #fde68a; letter-spacing: 2px; }
     .prism-wave { fill: none; stroke: #fef3c7; stroke-width: 1.1; stroke-linecap: round; pointer-events: none; }
+    /* Quiet plot backdrop: the CV waves and the wandering man, ink only, held
+       well below the bars so they read as atmosphere, not data. */
+    .plot-backdrop { pointer-events: none; opacity: 0.26; }
+    .plot-backdrop .motif-wanderer { opacity: 0.78; }
+    .motif-dark { display: inline; }
+    .motif-light { display: none; }
     .grid { stroke: #21262d; stroke-width: 1; }
     .baseline { stroke: #30363d; stroke-width: 1; }
     .bar { fill: url(#barGrad); }
@@ -2168,6 +2200,9 @@ function renderSVG(model) {
       .golden-age-interference { stroke: #fef3c7; }
       .golden-age-text { fill: #92400e; }
       .prism-wave { stroke: #b45309; }
+      .plot-backdrop { opacity: 0.25; }
+      .motif-dark { display: none; }
+      .motif-light { display: inline; }
       .headline, .sub, .value, .value-peak, .year, .portal-text, .seam-text, .origin-text, .golden-age-text { stroke: #ffffff; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -2186,6 +2221,16 @@ function renderSVG(model) {
     : ""}
   ${gridlines}
   <line x1="${PLOT_LEFT}" y1="${PLOT_BOTTOM}" x2="${PLOT_RIGHT}" y2="${PLOT_BOTTOM}" class="baseline"/>
+  <g class="plot-backdrop" clip-path="url(#plotClip)" aria-hidden="true">
+    <g class="motif-dark">
+      <image class="motif-wanderer" href="${WANDERER_URI}" x="55" y="98" width="390" height="188" preserveAspectRatio="xMidYMid meet" mask="url(#wanderMask)" filter="url(#motifInkDark)"/>
+      <image href="${WAVES_URI}" x="-30" y="138" width="490" height="110" preserveAspectRatio="xMidYMid meet" mask="url(#wavesMask)" filter="url(#wavesInkDark)"/>
+    </g>
+    <g class="motif-light">
+      <image class="motif-wanderer" href="${WANDERER_URI}" x="55" y="98" width="390" height="188" preserveAspectRatio="xMidYMid meet" mask="url(#wanderMask)" filter="url(#motifInkLight)"/>
+      <image href="${WAVES_URI}" x="-30" y="138" width="490" height="110" preserveAspectRatio="xMidYMid meet" mask="url(#wavesMask)" filter="url(#wavesInkLight)"/>
+    </g>
+  </g>
   ${originBandRect}
   ${seamField}
   ${portalField}

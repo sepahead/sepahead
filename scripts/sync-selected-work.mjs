@@ -103,8 +103,10 @@ const html = (value) => String(value).replace(/[&<>"']/g, (char) => ({
 
 const repoUrl = (project) => `https://github.com/${project.repo}`;
 const ICON_BASE = "https://raw.githubusercontent.com/sepahead/sepahead/main/assets/project-icons";
-const projectIconHtml = (slug, cls = "work-icon") =>
-  `<img class="${cls}" src="${ICON_BASE}/${slug}.png" width="34" height="34" alt="" decoding="async" loading="lazy"/>`;
+const projectIconHtml = (slug, cls = "work-icon") => {
+  const size = cls === "tool-icon" ? 34 : 42;
+  return `<img class="${cls}" src="${ICON_BASE}/${slug}.png" width="${size}" height="${size}" alt="" decoding="async" loading="lazy"/>`;
+};
 const markerStart = (key) => `<!-- BEGIN GENERATED:${key} -->`;
 const markerEnd = (key) => `<!-- END GENERATED:${key} -->`;
 

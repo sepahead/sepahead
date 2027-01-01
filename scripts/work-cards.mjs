@@ -344,8 +344,8 @@ function buildCard(p) {
 
   // Branch medallion from the CV, seated left of the title. When present the
   // title and its accent rule shift right to clear it.
-  const iconSize = 34;
-  const icon = projectIcon(p.slug, x + PADL - 2, 8, iconSize);
+  const iconSize = 42;
+  const icon = projectIcon(p.slug, x + PADL - 2, 3, iconSize);
   const headShift = icon ? iconSize + 8 : 0;
   const titleX = x + PADL + headShift;
 
@@ -451,12 +451,12 @@ function buildCompactRow(p) {
   }
 
   const spine = `<path d="M${x + 1.75} ${y + 9} v${ROW_H - 18}" class="spine ${cls}" stroke-width="3.5" stroke-linecap="round"/>`;
-  const iconSize = 28;
-  const icon = projectIcon(p.slug, x + 13, y + (ROW_H - iconSize) / 2, iconSize);
-  const title = `<text x="${x + 47}" y="${midY + 4.5}" class="row-title ${cls}">${escapeXML(p.name)}</text>`;
-  const divider = `<line x1="${x + 136}" y1="${y + 13}" x2="${x + 136}" y2="${y + ROW_H - 13}" class="row-divider"/>`;
+  const iconSize = 36;
+  const icon = projectIcon(p.slug, x + 10, y + (ROW_H - iconSize) / 2, iconSize);
+  const title = `<text x="${x + 54}" y="${midY + 4.5}" class="row-title ${cls}">${escapeXML(p.name)}</text>`;
+  const divider = `<line x1="${x + 142}" y1="${y + 13}" x2="${x + 142}" y2="${y + ROW_H - 13}" class="row-divider"/>`;
   const lines = wrap(p.desc, 585, 1);
-  const desc = `<text x="${x + 150}" y="${midY + 4}" class="desc">${richDesc(lines[0])}</text>`;
+  const desc = `<text x="${x + 154}" y="${midY + 4}" class="desc">${richDesc(lines[0])}</text>`;
 
   const body = `  <g class="card-group">
     <rect x="${x}" y="${y}" width="${ROW_W}" height="${ROW_H}" rx="10" class="card"/>
@@ -539,11 +539,11 @@ function buildMergedDatasetCard(datasets) {
     `<text x="${starAnchorX - 64}" y="${y + 28}" text-anchor="end" class="badge ${cls}">datasets</text>`;
 
   // Both dataset medallions side by side at the head of the merged card.
-  const iconSize = 30;
-  const iconA = projectIcon("cobot-atlas", x + PADL - 2, 8, iconSize);
-  const iconB = projectIcon("relief-atlas", x + PADL - 2 + iconSize + 4, 8, iconSize);
+  const iconSize = 38;
+  const iconA = projectIcon("cobot-atlas", x + PADL - 3, 4, iconSize);
+  const iconB = projectIcon("relief-atlas", x + PADL - 3 + iconSize + 5, 4, iconSize);
   const icons = iconA || iconB ? `${iconA}${iconB}` : "";
-  const titleX = x + PADL + (icons ? iconSize * 2 + 12 : 0);
+  const titleX = x + PADL + (icons ? iconSize * 2 + 16 : 0);
   const title = `<text x="${titleX}" y="${y + 34}" class="title ${cls}">${escapeXML(titleText)}</text>`;
   const rule = `<rect x="${titleX}" y="${y + 42}" width="44" height="2.5" rx="1.25" class="rule ${cls}"/>`;
   const lines = wrap(descText, WIDE_W - PADL - PADR, 2);
