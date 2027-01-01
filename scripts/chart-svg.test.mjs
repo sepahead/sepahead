@@ -222,8 +222,11 @@ for (const [label, currentTotal] of CASES) {
     const svg = render(currentTotal);
     const bad = svg.match(/&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9A-Fa-f]+);)/g);
     assert.equal(bad, null, `unescaped ampersand(s): ${bad?.join(", ")}`);
-    assert.ok(!svg.includes("NaN"), "NaN leaked into the SVG");
-    assert.ok(!svg.includes("undefined"), "undefined leaked into the SVG");
+    // Embedded base64 art can contain the letters "NaN" by chance; strip data
+    // URIs so this checks the markup and CSS, not the image payload.
+    const markup = svg.replace(/data:image\/[a-z+]+;base64,[A-Za-z0-9+/=]+/g, "data:image/...");
+    assert.ok(!markup.includes("NaN"), "NaN leaked into the SVG");
+    assert.ok(!markup.includes("undefined"), "undefined leaked into the SVG");
   });
 }
 

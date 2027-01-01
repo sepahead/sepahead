@@ -179,7 +179,7 @@ const CHIP_BOTTOM = 22;  // gap from card bottom to chip baseline area
 const escapeXML = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]));
 
-// Branch project medallions from the CV (assets/project-icons/<slug>.png, 128px,
+// Branch project medallions from the CV (assets/project-icons/<slug>.png, 256px,
 // transparent). Embedded as data URIs so each card stays a standalone SVG that
 // renders inside an <img> on GitHub without any external request.
 const iconCache = new Map();
@@ -345,7 +345,7 @@ function buildCard(p) {
   // Branch medallion from the CV, seated left of the title. When present the
   // title and its accent rule shift right to clear it.
   const iconSize = 42;
-  const icon = projectIcon(p.slug, x + PADL - 2, 3, iconSize);
+  const icon = projectIcon(p.slug, x + PADL - 2, 10, iconSize);
   const headShift = icon ? iconSize + 8 : 0;
   const titleX = x + PADL + headShift;
 
@@ -540,8 +540,8 @@ function buildMergedDatasetCard(datasets) {
 
   // Both dataset medallions side by side at the head of the merged card.
   const iconSize = 38;
-  const iconA = projectIcon("cobot-atlas", x + PADL - 3, 4, iconSize);
-  const iconB = projectIcon("relief-atlas", x + PADL - 3 + iconSize + 5, 4, iconSize);
+  const iconA = projectIcon("cobot-atlas", x + PADL - 3, 8, iconSize);
+  const iconB = projectIcon("relief-atlas", x + PADL - 3 + iconSize + 5, 8, iconSize);
   const icons = iconA || iconB ? `${iconA}${iconB}` : "";
   const titleX = x + PADL + (icons ? iconSize * 2 + 16 : 0);
   const title = `<text x="${titleX}" y="${y + 34}" class="title ${cls}">${escapeXML(titleText)}</text>`;
