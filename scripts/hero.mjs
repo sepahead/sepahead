@@ -27,7 +27,7 @@ function render(theme) {
   const codexMatrix = dark
     ? "0 0 0 0 0.80  0 0 0 0 0.66  0 0 0 0 0.40  -0.55 -0.55 -0.55 1.15 0"
     : "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -0.55 -0.55 -0.55 1.15 0";
-  const codexOpacity = dark ? 0.62 : 0.55;
+  const codexOpacity = dark ? 0.9 : 0.78;
   const animations = lines.map((line, index) => {
     const n = index + 1;
     const start = index * 5;
@@ -82,15 +82,15 @@ ${animations}
 ${clips}
     <clipPath id="underline"><rect x="40" y="83" width="500" height="6" rx="3"/></clipPath>
     <linearGradient id="sweep"><stop offset="0" stop-color="${accent}" stop-opacity="0"/><stop offset=".5" stop-color="${accent}"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></linearGradient>
-    <radialGradient id="codexFade" gradientUnits="userSpaceOnUse" cx="690" cy="88" r="330">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.5"/>
+    <radialGradient id="codexFade" gradientUnits="userSpaceOnUse" cx="650" cy="88" r="400">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.62" stop-color="#ffffff" stop-opacity="0.72"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
     <mask id="codexMask"><rect x="0" y="0" width="860" height="176" fill="url(#codexFade)"/></mask>
     <filter id="codexInk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${codexMatrix}"/></filter>
   </defs>
-  <image href="${codexUri}" x="360" y="0" width="500" height="176" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexInk)" opacity="${codexOpacity}"/>
+  <image href="${codexUri}" x="300" y="0" width="560" height="176" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexInk)" opacity="${codexOpacity}"/>
   <text x="40" y="68" class="wordmark" textLength="500" lengthAdjust="spacingAndGlyphs">Sepehr Mahmoudian</text>
   <line x1="40" y1="86" x2="540" y2="86" stroke="${rule}" stroke-width="2"/>
   <g clip-path="url(#underline)"><rect x="0" y="83" width="120" height="6" fill="url(#sweep)" class="sweep"/></g>
@@ -109,15 +109,15 @@ function renderCodexStrip(theme) {
     : "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -0.55 -0.55 -0.55 1.15 0";
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190" width="900" height="190">
   <defs>
-    <radialGradient id="codexFade" gradientUnits="userSpaceOnUse" cx="690" cy="95" r="460">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.5"/>
+    <radialGradient id="codexFade" gradientUnits="userSpaceOnUse" cx="690" cy="95" r="520">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="0.62" stop-color="#ffffff" stop-opacity="0.72"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
     <mask id="codexMask"><rect x="0" y="0" width="900" height="190" fill="url(#codexFade)"/></mask>
     <filter id="codexInk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${matrix}"/></filter>
   </defs>
-  <image href="${codexUri}" x="0" y="0" width="900" height="190" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexInk)" opacity="${dark ? 0.62 : 0.55}"/>
+  <image href="${codexUri}" x="0" y="0" width="900" height="190" preserveAspectRatio="xMidYMid meet" mask="url(#codexMask)" filter="url(#codexInk)" opacity="${dark ? 0.92 : 0.82}"/>
 </svg>
 `;
 }
