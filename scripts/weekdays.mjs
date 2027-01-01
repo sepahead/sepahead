@@ -342,34 +342,47 @@ const VORTEX_H = 286;
 const VORTEX_X = VORTEX_CX - VORTEX_W / 2;
 const VORTEX_Y = VORTEX_CY - VORTEX_H / 2;
 const VORTEX_FADE_R = VORTEX_H / 2 + 10;
-// Starfield to the right of the galaxy. Rethought as the galaxy's spiral arm
-// trailing off to the upper right: faint dust stars follow a curving band that
-// rises above the legend, a few bright halo stars mark the arm, and two short
-// constellation lines sit in the clear corners. Deterministic (seeded).
+// Stars to the right of the galaxy, rethought as one clean gesture: the
+// galaxy's arm streams up and over the legend and thins out toward the top
+// right corner. No haze, no random dust. Three small sparkles mark the arm.
 const LEGEND_X0 = 380;
 const LEGEND_X1 = 596;
 const LEGEND_Y0 = 104;
 const LEGEND_Y1 = 290;
 const inLegend = (x, y) =>
   x > LEGEND_X0 && x < LEGEND_X1 && y > LEGEND_Y0 && y < LEGEND_Y1;
-const STAR_BRIGHT = [
-  { x: 348, y: 112, r: 1.5, o: 0.95 },
-  { x: 364, y: 258, r: 1.3, o: 0.9 },
-  { x: 430, y: 62, r: 1.6, o: 0.95 },
-  { x: 494, y: 84, r: 1.3, o: 0.9 },
-  { x: 556, y: 56, r: 1.7, o: 1 },
-  { x: 614, y: 78, r: 1.4, o: 0.9 },
-  { x: 664, y: 304, r: 1.5, o: 0.9 },
-  { x: 706, y: 262, r: 1.3, o: 0.85 },
-  { x: 728, y: 320, r: 1.2, o: 0.8 },
+// Cubic Bezier centerline of the arm, measured from the galaxy's right edge.
+const ARM = [
+  [340, 208],
+  [366, 58],
+  [556, 26],
+  [750, 58],
 ];
-const STAR_LINKS = [
-  [2, 3],
-  [3, 4],
-  [4, 5],
-  [6, 7],
-  [7, 8],
-];
+const armPoint = (t) => {
+  const u = 1 - t;
+  const b0 = u * u * u;
+  const b1 = 3 * u * u * t;
+  const b2 = 3 * u * t * t;
+  const b3 = t * t * t;
+  const x = b0 * ARM[0][0] + b1 * ARM[1][0] + b2 * ARM[2][0] + b3 * ARM[3][0];
+  const y = b0 * ARM[0][1] + b1 * ARM[1][1] + b2 * ARM[2][1] + b3 * ARM[3][1];
+  const dx =
+    b0 * 0 +
+    (b1 - b0) * 0; // derivative computed below
+  const d0 = [
+    3 * u * u * (ARM[1][0] - ARM[0][0]),
+    3 * u * u * (ARM[1][1] - ARM[0][1]),
+  ];
+  const d1 = [
+    6 * u * t * (ARM[2][0] - ARM[1][0]),
+    6 * u * t * (ARM[2][1] - ARM[1][1]),
+  ];
+  const d2 = [3 * t * t * (ARM[3][0] - ARM[2][0]), 3 * t * t * (ARM[3][1] - ARM[2][1])];
+  const tx = d0[0] + d1[0] + d2[0] + dx;
+  const ty = d0[1] + d1[1] + d2[1];
+  const len = Math.hypot(tx, ty) || 1;
+  return { x, y, nx: -ty / len, ny: tx / len };
+};
 const STARS = (() => {
   let seed = 0x5ea9;
   const rnd = () => {
@@ -377,49 +390,40 @@ const STARS = (() => {
     return seed / 4294967296;
   };
   const out = [];
-  // Spiral arm band: rises from the galaxy's right edge toward the top right.
-  for (let tries = 0; out.length < 78 && tries < 6000; tries += 1) {
-    const t = Math.pow(rnd(), 1.15);
-    const x = 338 + t * 400;
-    const yc = 186 - 290 * Math.pow(t, 0.8);
-    const sigma = 9 + 26 * t;
-    const y = yc + (rnd() + rnd() - 1) * sigma * 1.7;
-    if (y < 28 || y > H - 28 || inLegend(x, y)) continue;
-    const r = 0.35 + rnd() * (rnd() < 0.1 ? 0.75 : 0.4);
-    const o = 0.2 + rnd() * 0.5 * (1 - t * 0.45);
-    out.push({ x, y, r, o });
-  }
-  // Sparse dust in the open right margin and below the legend.
-  for (let tries = 0; out.length < 104 && tries < 6000; tries += 1) {
-    const x = 344 + rnd() * 392;
-    const y = 32 + rnd() * (H - 64);
+  for (let tries = 0; out.length < 260 && tries < 12000; tries += 1) {
+    const t = Math.pow(rnd(), 1.25);
+    const p = armPoint(t);
+    const spread = 4 + 19 * t;
+    const off = (rnd() + rnd() + rnd() - 1.5) * spread;
+    const x = p.x + p.nx * off;
+    const y = p.y + p.ny * off;
+    if (x < 336 || x > W - 18 || y < 20 || y > H - 20) continue;
     if (inLegend(x, y)) continue;
-    if (x < 610 && y < 300 && y > 40) continue;
-    const r = 0.3 + rnd() * 0.4;
-    const o = 0.14 + rnd() * 0.3;
+    if (x > 600 && y > 100 && y < 300) continue;
+    const near = 1 - t;
+    const r = 0.3 + rnd() * (0.35 + 0.45 * near);
+    const o = 0.2 + rnd() * (0.3 + 0.4 * near);
     out.push({ x, y, r, o });
   }
   return out;
 })();
+const STAR_SPARKLES = [
+  { t: 0.16, s: 5.6, o: 0.85 },
+  { t: 0.46, s: 4.2, o: 0.75 },
+  { t: 0.78, s: 3.2, o: 0.6 },
+];
 const renderStars = () => {
   const dots = STARS.map(
     (s) =>
       `<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${s.r.toFixed(2)}" opacity="${s.o.toFixed(2)}"/>`
   ).join("");
-  const links = STAR_LINKS.map(([i, j]) => {
-    const a = STAR_BRIGHT[i];
-    const b = STAR_BRIGHT[j];
-    return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" class="star-link"/>`;
+  const sparkles = STAR_SPARKLES.map((sp) => {
+    const p = armPoint(sp.t);
+    const x = p.x.toFixed(1);
+    const y = p.y.toFixed(1);
+    return `<g opacity="${sp.o}"><circle cx="${x}" cy="${y}" r="${(sp.s * 0.24).toFixed(2)}"/><path d="M ${(p.x - sp.s).toFixed(1)} ${y} H ${(p.x + sp.s).toFixed(1)} M ${x} ${(p.y - sp.s).toFixed(1)} V ${(p.y + sp.s).toFixed(1)}" stroke-width="0.8" stroke-linecap="round" fill="none"/></g>`;
   }).join("");
-  const bright = STAR_BRIGHT.map(
-    (sp) =>
-      `<g opacity="${sp.o}"><circle cx="${sp.x}" cy="${sp.y}" r="${(sp.r * 2.2).toFixed(1)}" class="star-halo"/><circle cx="${sp.x}" cy="${sp.y}" r="${sp.r}"/></g>`
-  ).join("");
-  return `<g class="starfield" mask="url(#starMask)">
-    <ellipse cx="566" cy="112" rx="176" ry="66" transform="rotate(-16 566 112)" class="star-haze" filter="url(#starHaze)"/>
-    <ellipse cx="690" cy="292" rx="66" ry="38" transform="rotate(-22 690 292)" class="star-haze" filter="url(#starHaze)"/>
-    ${links}${dots}${bright}
-  </g>`;
+  return `<g class="starfield" mask="url(#starMask)">${dots}${sparkles}</g>`;
 };
 
 // Convert a % position around the ring (0..1, 0 = 12 o'clock, clockwise) to
@@ -596,8 +600,6 @@ function renderSVG(model) {
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
     <mask id="vortexMask" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="0" y="0" width="${W}" height="${H}" fill="url(#vortexFade)"/></mask>
-    <filter id="starHaze" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="18"/></filter>
-    <filter id="starHalo" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="1.8"/></filter>
     <filter id="vortexInk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -0.3 -0.3 -0.3 0.85 0"/></filter>
     <filter id="vortexGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
     <filter id="vortexNebula" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1.02 0 0 0 0.04  0 1.10 0 0 0.06  0 0 1.22 0 0.10  0 0 0 1 0"/></filter>
@@ -621,9 +623,6 @@ function renderSVG(model) {
     .plot-backdrop .glow { display: inline; }
     .plot-backdrop .vortex-light { display: none; }
     .starfield { fill: #d7f3fb; stroke: #d7f3fb; }
-    .starfield .star-halo { opacity: 0.55; }
-    .starfield .star-haze { fill: #22d3ee; opacity: 0.07; stroke: none; }
-    .starfield .star-link { stroke: #8fdcef; stroke-width: 0.7; stroke-opacity: 0.28; fill: none; }
     .slice { fill: #22d3ee; fill-opacity: 0.82; }
     .slice-peak { fill: #22d3ee; fill-opacity: 1; filter: url(#glow); }
     text { paint-order: stroke; stroke: #0d1117; stroke-width: 2.6; stroke-linejoin: round; }
@@ -643,8 +642,6 @@ function renderSVG(model) {
       .plot-backdrop .vortex-dark { display: none; }
       .plot-backdrop .vortex-light { display: inline; }
       .starfield { fill: #0e7490; stroke: #0e7490; }
-      .starfield .star-haze { fill: #0891b2; opacity: 0.06; }
-      .starfield .star-link { stroke: #0e7490; stroke-opacity: 0.22; }
       /* Slice/swatch fills come from per-day inline colours (same in both
          themes), so no fill override here. Keep slice labels dark for contrast
          on the colourful slices. */
