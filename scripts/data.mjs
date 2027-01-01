@@ -200,7 +200,7 @@ export const REPOS = [
   { name: "brojapid-activationfunctions", area: "v2.0.0 · BROJA-PID activation analysis (Zenodo)", full: "Standalone target-correct BROJA-PID analysis of binary contextual neural activation functions (v2.0.0, sole author Sepehr Mahmoudian, Zenodo doi:10.5281/zenodo.25132267)", repo: "sepahead/brojapid-activationfunctions", metric: "stars", count: 4 },
   { name: "mahmoudian-2020-rescience",    area: "ReScience C: info-theoretic transfer fn",          full: "ReScience C info-theoretic transfer-function analysis", repo: "sepahead/mahmoudian-2020-rescience", metric: "forks", count: 3 },
   { name: "nest-simulator",               area: "NEST simulator fork: orig. contributions",         full: "NEST simulator fork with original contributions" },
-  { name: "relief-atlas",                 area: "10,079-item 3D mesh & splat pipeline",             full: "Manifest-driven local/cloud synthetic 3D data generation pipeline (10,079 planned items) for disaster-relief meshes and Gaussian splats" },
+  { name: "nestml",                       area: "NESTML fork: neuron & synapse DSL",              full: "Fork of NESTML, a domain-specific language for neuron and synapse models in spiking neural network simulation" },
   { name: "silmaril-vision-studio",       area: "computer-vision studio & testbed",                 full: "computer-vision studio and testbed" },
 ];
 

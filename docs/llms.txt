@@ -84,6 +84,7 @@ NCP repository and release status: https://github.com/sepahead/NCP
 - [brojapid-activationfunctions](https://github.com/sepahead/brojapid-activationfunctions): Standalone target-correct BROJA-PID analysis of binary contextual neural activation functions (v2.0.0, sole author Sepehr Mahmoudian, Zenodo doi:10.5281/zenodo.25132267).
 - [mahmoudian-2020-rescience](https://github.com/sepahead/mahmoudian-2020-rescience): ReScience C info-theoretic transfer-function analysis.
 - [nest-simulator](https://github.com/sepahead/nest-simulator): NEST simulator fork with original contributions.
+- [nestml](https://github.com/sepahead/nestml): Fork of NESTML, a domain-specific language for neuron and synapse models in spiking neural network simulation.
 - [silmaril-vision-studio](https://github.com/sepahead/silmaril-vision-studio): computer-vision studio and testbed.
 
 ## Background
